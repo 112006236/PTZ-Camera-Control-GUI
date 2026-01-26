@@ -1,0 +1,17 @@
+{
+  "visca": {
+    "ip": "192.168.1.10",
+    "port": 1259,
+    "auto_connect": false,
+    "last_connected": "2026-01-26T11:43:23.016468"
+  },
+  "usb_camera": {
+    "device_index": 0,
+    "resolution_width": 640,
+    "resolution_height": 480
+  },
+  "calibration": {
+    "last_intrinsic_date": null,
+    "last_extrinsic_date": null
+  }
+}

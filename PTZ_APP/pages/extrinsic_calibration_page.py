@@ -6,7 +6,7 @@ import cv2
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QGroupBox, QScrollArea, QGridLayout, QMessageBox,
-    QListWidget, QListWidgetItem, QSpinBox
+    QListWidget, QListWidgetItem, QSpinBox, QDialog
 )
 from PyQt6.QtCore import QTimer, Qt, pyqtSignal
 from PyQt6.QtGui import QImage, QPixmap, QFont, QPainter, QPen, QColor
@@ -26,6 +26,76 @@ class ClickableImageLabel(QLabel):
             self.clicked.emit(event.pos().x(), event.pos().y())
 
 
+class VerificationDialog(QDialog):
+    """Custom dialog to show verification results with larger image"""
+    def __init__(self, vis_frame, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Calibration Verification")
+        self.setModal(True)
+        self.resize(1000, 800)
+        
+        layout = QVBoxLayout(self)
+        
+        # Instructions
+        instructions = QLabel(
+            "<h3>Verification Results</h3>"
+            "<p><b>🟢 Green dots:</b> All 14 court points projected using calibration</p>"
+            "<p><b>🔵 Blue circles:</b> Your manually marked points</p>"
+            "<p><b>🟡 Yellow boundary:</b> Court outline</p>"
+            "<hr>"
+            "<p><b>Check:</b> Do the green dots align well with your blue marks?</p>"
+            "<p>If yes → Calibration is accurate!</p>"
+            "<p>If no → Consider recalibrating with more/better points</p>"
+        )
+        instructions.setWordWrap(True)
+        instructions.setStyleSheet("background: #ecf0f1; padding: 15px; border-radius: 5px;")
+        
+        # Image display
+        self.image_label = QLabel()
+        self.image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.image_label.setStyleSheet("background: black; border: 2px solid #3498db;")
+        
+        # Convert frame to QPixmap
+        rgb = cv2.cvtColor(vis_frame, cv2.COLOR_BGR2RGB)
+        h, w, ch = rgb.shape
+        qt_image = QImage(rgb.data, w, h, ch * w, QImage.Format.Format_RGB888)
+        pixmap = QPixmap.fromImage(qt_image)
+        
+        # Scale to fit dialog
+        scaled_pixmap = pixmap.scaled(950, 600, Qt.AspectRatioMode.KeepAspectRatio, 
+                                      Qt.TransformationMode.SmoothTransformation)
+        self.image_label.setPixmap(scaled_pixmap)
+        
+        # Buttons
+        btn_layout = QHBoxLayout()
+        
+        self.btn_save = QPushButton("💾 Save Image")
+        self.btn_save.setStyleSheet("padding: 10px; font-size: 14px;")
+        self.btn_save.clicked.connect(lambda: self.save_image(vis_frame))
+        
+        self.btn_close = QPushButton("✓ Close")
+        self.btn_close.setStyleSheet("padding: 10px; font-size: 14px; background: #27ae60; color: white;")
+        self.btn_close.clicked.connect(self.accept)
+        
+        btn_layout.addWidget(self.btn_save)
+        btn_layout.addStretch()
+        btn_layout.addWidget(self.btn_close)
+        
+        layout.addWidget(instructions)
+        layout.addWidget(self.image_label, 1)
+        layout.addLayout(btn_layout)
+    
+    def save_image(self, frame):
+        """Save verification image to file"""
+        filename = "extrinsic_verification.jpg"
+        cv2.imwrite(filename, frame)
+        QMessageBox.information(
+            self,
+            "Image Saved",
+            f"Verification image saved as:\n{filename}"
+        )
+
+
 class ExtrinsicCalibrationPage(QWidget):
     """
     Extrinsic Calibration Page
@@ -35,7 +105,7 @@ class ExtrinsicCalibrationPage(QWidget):
     2. Mark 2D-3D point correspondences by clicking on the image
     3. Calculate extrinsic parameters (rvec, tvec)
     4. Save calibration to camera.json
-    5. Visualize verification results
+    5. Visualize verification results in popup window
     """
 
     def __init__(self, usb_controller, visca_controller, go_back_callback=None):
@@ -187,8 +257,9 @@ class ExtrinsicCalibrationPage(QWidget):
             "1. Lock camera position first\n"
             "2. Select a point from the list\n"
             "3. Click on its location in the image\n"
-            "4. Mark at least 4 points\n"
-            "5. Calculate calibration"
+            "4. Mark at least 4 points (6-10 recommended)\n"
+            "5. Calculate calibration\n"
+            "6. Review popup verification window"
         )
         instructions.setStyleSheet("background:#2c3e50; color:white; padding:10px;")
         instructions.setWordWrap(True)
@@ -604,7 +675,7 @@ class ExtrinsicCalibrationPage(QWidget):
             # Show results
             self.show_results()
             
-            # Visualize
+            # Visualize in popup window
             self.visualize_results()
             
         except Exception as e:
@@ -633,15 +704,25 @@ class ExtrinsicCalibrationPage(QWidget):
         """Display calibration results"""
         R, _ = cv2.Rodrigues(self.rvec)
         
+        # Calculate camera height and position
+        camera_height = abs(self.tvec[1, 0])
+        camera_x = self.tvec[0, 0]
+        camera_z = self.tvec[2, 0]
+        
         results_text = "Extrinsic Calibration Complete!\n\n"
         results_text += f"Points Used: {len(self.points_2d)}\n"
         results_text += f"Camera Angle: {self.camera_angle:.2f}°\n\n"
+        results_text += "Camera Position:\n"
+        results_text += f"  Height: {camera_height:.2f}m above court\n"
+        results_text += f"  X-offset: {camera_x:.2f}m along court\n"
+        results_text += f"  Z-offset: {camera_z:.2f}m across court\n\n"
         results_text += "Rotation Vector (rvec):\n"
         results_text += f"  [{self.rvec[0,0]:.4f}, {self.rvec[1,0]:.4f}, {self.rvec[2,0]:.4f}]\n\n"
         results_text += "Translation Vector (tvec):\n"
         results_text += f"  [{self.tvec[0,0]:.4f}, {self.tvec[1,0]:.4f}, {self.tvec[2,0]:.4f}]\n\n"
         results_text += "Files saved:\n"
-        results_text += "  • camera.json (complete calibration data)"
+        results_text += "  • camera.json (complete calibration data)\n\n"
+        results_text += "Next: Review the verification window to check accuracy."
         
         QMessageBox.information(
             self,
@@ -650,7 +731,7 @@ class ExtrinsicCalibrationPage(QWidget):
         )
 
     def visualize_results(self):
-        """Visualize calibration by projecting points back"""
+        """Visualize calibration by projecting points back in popup window"""
         if self.current_frame is None:
             return
         
@@ -658,64 +739,58 @@ class ExtrinsicCalibrationPage(QWidget):
         vis_frame = self.current_frame.copy()
         
         # Project all 14 points
-        projected_points, _ = cv2.projectPoints(
-            self.points_3d_all, self.rvec, self.tvec, self.K, self.dist
-        )
-        projected_points = projected_points.reshape(-1, 2)
-        
-        # Draw projected points (green)
-        for i, pt_proj in enumerate(projected_points):
-            pt = tuple(map(int, pt_proj))
-            cv2.circle(vis_frame, pt, 4, (0, 255, 0), -1)
-            cv2.putText(
-                vis_frame,
-                str(i),
-                (pt[0] + 5, pt[1] - 5),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.5,
-                (0, 255, 0),
-                1
+        try:
+            projected_points, _ = cv2.projectPoints(
+                self.points_3d_all, self.rvec, self.tvec, self.K, self.dist
             )
+            projected_points = projected_points.reshape(-1, 2)
+            
+            # Draw projected points (green)
+            for i, pt_proj in enumerate(projected_points):
+                pt = tuple(map(int, pt_proj))
+                # Check if point is within frame bounds
+                if 0 <= pt[0] < vis_frame.shape[1] and 0 <= pt[1] < vis_frame.shape[0]:
+                    cv2.circle(vis_frame, pt, 6, (0, 255, 0), -1)
+                    cv2.putText(
+                        vis_frame,
+                        str(i),
+                        (pt[0] + 8, pt[1] - 8),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.6,
+                        (0, 255, 0),
+                        2
+                    )
+        except:
+            pass  # If projection fails, just show marked points
         
-        # Draw marked points (blue)
+        # Draw marked points (blue circles)
         for i, pt_2d in enumerate(self.points_2d):
             pt = tuple(map(int, pt_2d))
-            cv2.circle(vis_frame, pt, 6, (255, 0, 0), 2)
+            cv2.circle(vis_frame, pt, 8, (255, 0, 0), 2)
+            cv2.circle(vis_frame, pt, 3, (255, 255, 255), -1)
         
         # Draw court boundary
-        boundary_pts = self.get_boundary_points()
-        if len(boundary_pts) > 0:
-            boundary_pts = np.array(boundary_pts, dtype=np.int32).reshape((-1, 1, 2))
-            cv2.polylines(vis_frame, [boundary_pts], True, (0, 255, 255), 2)
+        try:
+            boundary_pts = self.get_boundary_points()
+            if len(boundary_pts) > 0:
+                boundary_pts = np.array(boundary_pts, dtype=np.int32).reshape((-1, 1, 2))
+                cv2.polylines(vis_frame, [boundary_pts], True, (0, 255, 255), 3)
+        except:
+            pass  # If boundary drawing fails, continue
         
-        # Show in a message box with image
-        cv2.imwrite("/tmp/extrinsic_verification.jpg", vis_frame)
-        
-        # Display the verification image
-        self.show_verification_window(vis_frame)
-
-    def show_verification_window(self, vis_frame):
-        """Show verification results in a popup window"""
-        dialog = QMessageBox(self)
-        dialog.setWindowTitle("Calibration Verification")
-        dialog.setText(
-            "Verification Results:\n\n"
-            "🟢 Green dots: All 14 court points projected\n"
-            "🔵 Blue circles: Your marked points\n"
-            "🟡 Yellow lines: Court boundary\n\n"
-            "If projection matches your marks, calibration is good!"
+        # Add text overlay
+        cv2.putText(
+            vis_frame,
+            f"Points: {len(self.points_2d)} | Green=Projected | Blue=Marked | Yellow=Boundary",
+            (10, 30),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.6,
+            (255, 255, 255),
+            2
         )
         
-        # Convert frame to QPixmap
-        rgb = cv2.cvtColor(vis_frame, cv2.COLOR_BGR2RGB)
-        h, w, ch = rgb.shape
-        qt_image = QImage(rgb.data, w, h, ch * w, QImage.Format.Format_RGB888)
-        pixmap = QPixmap.fromImage(qt_image)
-        
-        # Scale to reasonable size
-        scaled_pixmap = pixmap.scaled(800, 600, Qt.AspectRatioMode.KeepAspectRatio)
-        dialog.setIconPixmap(scaled_pixmap)
-        
+        # Show in custom dialog window
+        dialog = VerificationDialog(vis_frame, self)
         dialog.exec()
 
     def get_boundary_points(self, samples_per_edge=50):
@@ -739,10 +814,16 @@ class ExtrinsicCalibrationPage(QWidget):
                 if point_cam[2] <= 0:
                     continue  # Skip points behind camera
                 
-                point_2d, _ = cv2.projectPoints(
-                    point_3d.reshape(1, 3), self.rvec, self.tvec, self.K, None
-                )
-                boundary_pts_2d.append(point_2d[0][0])
+                try:
+                    point_2d, _ = cv2.projectPoints(
+                        point_3d.reshape(1, 3), self.rvec, self.tvec, self.K, None
+                    )
+                    pt = point_2d[0][0]
+                    # Only add if within reasonable bounds (with margin)
+                    if -1000 < pt[0] < 5000 and -1000 < pt[1] < 5000:
+                        boundary_pts_2d.append(pt)
+                except:
+                    continue
         
         return boundary_pts_2d
 
