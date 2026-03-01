@@ -14,7 +14,7 @@ from controllers.visca_controller import ViscaController
 from controllers.usb_camera_controller import USBCameraController
 from controllers.config_manager import ConfigManager
 from pages.config_page import ConfigPage
-# from pages.controls_page import ControlsPage
+from pages.control_page import ControlPage  # NEW: Import control page
 from pages.calibration_page import CalibrationPage
 
 
@@ -86,19 +86,11 @@ class MainWindow(QWidget):
         # Index 0: Configuration page (now with ConfigManager)
         self.stack.addWidget(ConfigPage(self.usb, self.visca, self.config))
         
-        # Index 1: Controls page (placeholder)
-        placeholder = QWidget()
-        placeholder_layout = QVBoxLayout(placeholder)
-        from PyQt6.QtWidgets import QLabel
-        from PyQt6.QtCore import Qt
-        label = QLabel("Controls Page - Coming Soon")
-        label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        label.setStyleSheet("font-size: 24px; color: #95a5a6;")
-        placeholder_layout.addWidget(label)
-        self.stack.addWidget(placeholder)
+        # Index 1: Controls page - NEW: Using the actual control page
+        self.stack.addWidget(ControlPage(self.usb, self.visca, self.config, go_back_callback=lambda: self.switch_page(0, "Configuration")))
         
         # Index 2: Calibration page
-        self.stack.addWidget(CalibrationPage(self.usb, self.visca))
+        self.stack.addWidget(CalibrationPage(self.usb, self.visca, self.config))
 
         # ---- Navigation Connections ----
         btn_config.clicked.connect(lambda: self.switch_page(0, "Configuration"))

@@ -87,7 +87,7 @@ class VerificationDialog(QDialog):
     
     def save_image(self, frame):
         """Save verification image to file"""
-        filename = "extrinsic_verification.jpg"
+        filename = "calibration_data/extrinsic_verification.jpg"
         cv2.imwrite(filename, frame)
         QMessageBox.information(
             self,
@@ -612,10 +612,9 @@ class ExtrinsicCalibrationPage(QWidget):
     # ------------------------------------------------------------------
 
     def load_intrinsic_params(self):
-        """Load camera intrinsic parameters"""
         try:
-            self.K = np.load('camera_matrix.npy')
-            self.dist = np.load('dist_coeffs.npy')
+            self.K = np.load('calibration_data/camera_matrix.npy')
+            self.dist = np.load('calibration_data/dist_coeffs.npy')
         except Exception as e:
             QMessageBox.warning(
                 self,

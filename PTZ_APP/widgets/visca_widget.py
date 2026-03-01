@@ -268,7 +268,10 @@ class ViscaWidget(QWidget):
             self.status_label.setText("● Connected")
             self.status_label.setStyleSheet("color: #27ae60; font-weight: bold;")
             
-            # Update last connected timestamp
+            # Auto-save IP/port to config so it's globally available
+            self.config.set_visca_config(
+                ip, port, self.auto_connect_checkbox.isChecked()
+            )
             self.config.update_visca_last_connected()
             
             # Update output

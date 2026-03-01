@@ -11,10 +11,11 @@ from pages.extrinsic_calibration_page import ExtrinsicCalibrationPage
 
 
 class CalibrationPage(QWidget):
-    def __init__(self, usb_controller, visca_controller):
+    def __init__(self, usb_controller, visca_controller, config_manager=None):
         super().__init__()
         self.usb = usb_controller
         self.visca = visca_controller
+        self.config = config_manager
         self.build_ui()
 
     def build_ui(self):
@@ -31,6 +32,12 @@ class CalibrationPage(QWidget):
         title.setFont(QFont("Arial", 20, QFont.Weight.Bold))
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         right_layout.addWidget(title)
+
+        # VISCA connection info
+        self.visca_info_label = QLabel()
+        self.visca_info_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._update_visca_info()
+        right_layout.addWidget(self.visca_info_label)
 
         scroll = QScrollArea()
         scroll_content = QWidget()
@@ -76,6 +83,36 @@ class CalibrationPage(QWidget):
 
         main_layout.addWidget(video_group, 4)
         main_layout.addWidget(right_panel, 2)
+
+    # ---- visca status ----
+
+    def _update_visca_info(self):
+        ip = None
+        port = None
+        connected = False
+        if self.visca and self.visca.camera_ip:
+            ip = self.visca.camera_ip
+            port = self.visca.port
+            connected = self.visca.sock is not None
+        if not ip and self.config:
+            cfg = self.config.get_visca_config()
+            ip = cfg.get("ip", "—")
+            port = cfg.get("port", "—")
+        if connected:
+            text = f"🟢 VISCA Connected  |  IP: {ip}  |  Port: {port}"
+            style = "background:#1e8449; color:white; padding:5px; font-weight:bold;"
+        elif ip:
+            text = f"🔴 VISCA Not Connected  |  Saved IP: {ip}  |  Port: {port}"
+            style = "background:#922b21; color:white; padding:5px; font-weight:bold;"
+        else:
+            text = "⚫ VISCA Not Configured"
+            style = "background:#616a6b; color:white; padding:5px; font-weight:bold;"
+        self.visca_info_label.setText(text)
+        self.visca_info_label.setStyleSheet(style)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self._update_visca_info()
 
     # ---- navigation ----
     def open_intrinsic_page(self):

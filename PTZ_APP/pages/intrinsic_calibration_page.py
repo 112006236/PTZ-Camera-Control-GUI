@@ -626,8 +626,8 @@ class IntrinsicCalibrationPage(QWidget):
                 objpoints, imgpoints, gray.shape[::-1], None, None
             )
 
-            np.save("camera_matrix.npy", mtx)
-            np.save("dist_coeffs.npy", dist)
+            np.save("calibration_data/camera_matrix.npy", mtx)
+            np.save("calibration_data/dist_coeffs.npy", dist)
 
             # Format the calibration results
             results_text = "Calibration Complete!\n\n"
@@ -646,8 +646,8 @@ class IntrinsicCalibrationPage(QWidget):
             results_text += f"  p2 = {dist[0, 3]:.6f}\n"
             results_text += f"  k3 = {dist[0, 4]:.6f}\n\n"
             results_text += "Files saved:\n"
-            results_text += "  • camera_matrix.npy\n"
-            results_text += "  • dist_coeffs.npy"
+            results_text += "  • calibration_data/camera_matrix.npy\n"
+            results_text += "  • calibration_data/dist_coeffs.npy"
 
             QMessageBox.information(
                 self,
