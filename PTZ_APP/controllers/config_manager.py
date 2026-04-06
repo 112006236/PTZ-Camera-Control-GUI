@@ -2,56 +2,55 @@
 import json
 import os
 
+
 class ConfigManager:
     """
     Manages application configuration using JSON file storage.
     Handles loading, saving, and providing default values for all settings.
     """
-    
+
     def __init__(self, config_file='config.json'):
-        """
-        Initialize the ConfigManager
-        
-        Args:
-            config_file: Path to the JSON configuration file (default: 'config.json')
-        """
         self.config_file = config_file
         self.config = self.load_config()
-    
+
     def load_config(self):
-        """
-        Load configuration from JSON file.
-        If file doesn't exist or is corrupted, returns default configuration.
-        
-        Returns:
-            dict: Configuration dictionary
-        """
         if os.path.exists(self.config_file):
             try:
                 with open(self.config_file, 'r') as f:
                     config = json.load(f)
+                    # Merge any missing keys from default (handles upgrades)
+                    config = self._merge_defaults(config)
                     print(f"✓ Configuration loaded from {self.config_file}")
                     return config
             except json.JSONDecodeError as e:
-                print(f"⚠ Error parsing config file: {e}")
-                print(f"  Using default configuration instead")
+                print(f"⚠ Error parsing config file: {e}. Using defaults.")
                 return self.default_config()
             except Exception as e:
-                print(f"⚠ Error loading config: {e}")
+                print(f"⚠ Error loading config: {e}. Using defaults.")
                 return self.default_config()
         else:
             print(f"ℹ Config file not found. Creating default configuration.")
             config = self.default_config()
-            self.save_config()  # Create the file with defaults
+            self.config = config
+            self.save_config()
             return config
-    
+
+    def _merge_defaults(self, loaded):
+        """
+        Ensure any keys added in default_config() that are missing from an
+        older config.json are filled in, so the app never KeyErrors on new fields.
+        """
+        defaults = self.default_config()
+        for section, values in defaults.items():
+            if section not in loaded:
+                loaded[section] = values
+            elif isinstance(values, dict):
+                for key, default_val in values.items():
+                    if key not in loaded[section]:
+                        loaded[section][key] = default_val
+        return loaded
+
     def save_config(self):
-        """
-        Save current configuration to JSON file.
-        
-        Returns:
-            bool: True if save successful, False otherwise
-        """
         try:
             with open(self.config_file, 'w') as f:
                 json.dump(self.config, f, indent=2)
@@ -60,14 +59,8 @@ class ConfigManager:
         except Exception as e:
             print(f"✗ Error saving config: {e}")
             return False
-    
+
     def default_config(self):
-        """
-        Return default configuration structure.
-        
-        Returns:
-            dict: Default configuration with all settings
-        """
         return {
             "visca": {
                 "ip": "192.168.1.10",
@@ -82,33 +75,20 @@ class ConfigManager:
             },
             "calibration": {
                 "last_intrinsic_date": None,
-                "last_extrinsic_date": None
+                "last_extrinsic_date": None,
+                # Path to the camera.json that DetectionWorker loads at runtime.
+                # User can change this from the Control page to switch between
+                # multiple saved extrinsic calibration files.
+                "active_camera_json": "camera.json"
             }
         }
-    
+
     # ==================== VISCA Configuration ====================
-    
+
     def get_visca_config(self):
-        """
-        Get VISCA configuration settings.
-        
-        Returns:
-            dict: VISCA configuration with keys: ip, port, auto_connect
-        """
         return self.config.get("visca", self.default_config()["visca"])
-    
+
     def set_visca_config(self, ip, port, auto_connect=False):
-        """
-        Set VISCA configuration and save to file.
-        
-        Args:
-            ip: Camera IP address (string)
-            port: Camera port number (int or string)
-            auto_connect: Whether to auto-connect on startup (bool)
-        
-        Returns:
-            bool: True if save successful, False otherwise
-        """
         self.config["visca"] = {
             "ip": str(ip),
             "port": int(port),
@@ -116,117 +96,79 @@ class ConfigManager:
             "last_connected": self.config.get("visca", {}).get("last_connected")
         }
         return self.save_config()
-    
+
     def update_visca_last_connected(self, timestamp=None):
-        """
-        Update the last connected timestamp for VISCA.
-        
-        Args:
-            timestamp: ISO format timestamp string, or None to use current time
-        """
         from datetime import datetime
         if timestamp is None:
             timestamp = datetime.now().isoformat()
-        
         if "visca" not in self.config:
             self.config["visca"] = self.default_config()["visca"]
-        
         self.config["visca"]["last_connected"] = timestamp
         self.save_config()
-    
+
     # ==================== USB Camera Configuration ====================
-    
+
     def get_usb_camera_config(self):
-        """
-        Get USB camera configuration settings.
-        
-        Returns:
-            dict: USB camera configuration
-        """
         return self.config.get("usb_camera", self.default_config()["usb_camera"])
-    
+
     def set_usb_camera_config(self, device_index, width=640, height=480):
-        """
-        Set USB camera configuration and save to file.
-        
-        Args:
-            device_index: Camera device index (int)
-            width: Resolution width in pixels (int)
-            height: Resolution height in pixels (int)
-        
-        Returns:
-            bool: True if save successful, False otherwise
-        """
         self.config["usb_camera"] = {
             "device_index": int(device_index),
             "resolution_width": int(width),
             "resolution_height": int(height)
         }
         return self.save_config()
-    
+
     # ==================== Calibration Configuration ====================
-    
+
     def get_calibration_config(self):
-        """
-        Get calibration configuration settings.
-        
-        Returns:
-            dict: Calibration configuration
-        """
         return self.config.get("calibration", self.default_config()["calibration"])
-    
+
     def update_calibration_date(self, calibration_type):
-        """
-        Update the last calibration date.
-        
-        Args:
-            calibration_type: 'intrinsic' or 'extrinsic'
-        """
         from datetime import datetime
-        
         if "calibration" not in self.config:
             self.config["calibration"] = self.default_config()["calibration"]
-        
         timestamp = datetime.now().isoformat()
-        
         if calibration_type == "intrinsic":
             self.config["calibration"]["last_intrinsic_date"] = timestamp
         elif calibration_type == "extrinsic":
             self.config["calibration"]["last_extrinsic_date"] = timestamp
-        
         self.save_config()
-    
+
+    def get_active_camera_json(self):
+        """
+        Return the path to the camera.json that the system should use.
+        Falls back to 'camera.json' (root) if not set.
+        """
+        return self.config.get("calibration", {}).get(
+            "active_camera_json",
+            self.default_config()["calibration"]["active_camera_json"]
+        )
+
+    def set_active_camera_json(self, filepath):
+        """
+        Persist the selected camera calibration file path.
+
+        Args:
+            filepath: Absolute or relative path to a camera JSON file.
+        """
+        if "calibration" not in self.config:
+            self.config["calibration"] = self.default_config()["calibration"]
+        self.config["calibration"]["active_camera_json"] = str(filepath)
+        self.config["calibration"]["last_extrinsic_date"] = __import__(
+            'datetime').datetime.now().isoformat()
+        return self.save_config()
+
     # ==================== General Configuration ====================
-    
+
     def get_all_config(self):
-        """
-        Get entire configuration.
-        
-        Returns:
-            dict: Complete configuration dictionary
-        """
         return self.config
-    
+
     def reset_to_defaults(self):
-        """
-        Reset configuration to default values and save.
-        
-        Returns:
-            bool: True if reset successful, False otherwise
-        """
         self.config = self.default_config()
         return self.save_config()
-    
+
     def export_config(self, filepath):
-        """
-        Export configuration to a different file.
-        
-        Args:
-            filepath: Path to export the configuration to
-        
-        Returns:
-            bool: True if export successful, False otherwise
-        """
         try:
             with open(filepath, 'w') as f:
                 json.dump(self.config, f, indent=2)
@@ -235,21 +177,12 @@ class ConfigManager:
         except Exception as e:
             print(f"✗ Error exporting config: {e}")
             return False
-    
+
     def import_config(self, filepath):
-        """
-        Import configuration from a file.
-        
-        Args:
-            filepath: Path to import the configuration from
-        
-        Returns:
-            bool: True if import successful, False otherwise
-        """
         try:
             with open(filepath, 'r') as f:
                 self.config = json.load(f)
-            self.save_config()  # Save to the main config file
+            self.save_config()
             print(f"✓ Configuration imported from {filepath}")
             return True
         except Exception as e:
@@ -259,33 +192,24 @@ class ConfigManager:
 
 # ==================== Standalone Testing ====================
 if __name__ == "__main__":
-    # Test the ConfigManager
     print("=== Testing ConfigManager ===\n")
-    
-    # Create instance
+
     config = ConfigManager("test_config.json")
-    
-    # Test VISCA configuration
-    print("Testing VISCA config...")
+
     config.set_visca_config("192.168.1.100", 1259, auto_connect=True)
-    visca_config = config.get_visca_config()
-    print(f"VISCA Config: {visca_config}\n")
-    
-    # Test USB camera configuration
-    print("Testing USB camera config...")
+    print(f"VISCA Config: {config.get_visca_config()}\n")
+
     config.set_usb_camera_config(0, 1920, 1080)
-    usb_config = config.get_usb_camera_config()
-    print(f"USB Camera Config: {usb_config}\n")
-    
-    # Test calibration updates
-    print("Testing calibration dates...")
+    print(f"USB Camera Config: {config.get_usb_camera_config()}\n")
+
     config.update_calibration_date("intrinsic")
     config.update_calibration_date("extrinsic")
-    calib_config = config.get_calibration_config()
-    print(f"Calibration Config: {calib_config}\n")
-    
-    # Display full config
+
+    config.set_active_camera_json("calibration_data/camera_center.json")
+    print(f"Active camera JSON: {config.get_active_camera_json()}\n")
+
+    print(f"Calibration Config: {config.get_calibration_config()}\n")
+
     print("Full configuration:")
     print(json.dumps(config.get_all_config(), indent=2))
-    
     print("\n✓ All tests passed!")

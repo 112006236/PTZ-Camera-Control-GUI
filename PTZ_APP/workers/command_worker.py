@@ -2,6 +2,8 @@ from PyQt6.QtCore import QThread, QMutex
 import socket, time
 from utils import visca_speed_mapping
 
+VISCA_QUERY_POS = bytes.fromhex("01 00 00 05 00 00 00 00 81 09 06 12 FF")
+
 class CommandWorker(QThread):
     def __init__(self, send_ip, port):
         super().__init__()
@@ -21,6 +23,13 @@ class CommandWorker(QThread):
         last_speed_str = None
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
             while self._running:
+                # [FIX-2] Poll camera for position every tick so ReceiveWorker
+                # gets a stream of packets to decode into pan angles.
+                # The original command_loop() does this at the top of every
+                # 30 ms iteration — without it ReceiveWorker receives nothing
+                # and angle stays 0.0, so the court overlay never moves.
+                sock.sendto(VISCA_QUERY_POS, (self.send_ip, self.port))
+
                 self._mutex.lock()
                 speed = self._speed
                 self._mutex.unlock()

@@ -101,26 +101,29 @@ def get_boundary_points(rvec, tvec, K, samples_per_edge=50):
 
     return boundary_pts_2d
 
-def get_court_region(rvec, tvec, K):
-    img_box = box(0, 0, 1280, 720)
+def get_court_region(rvec, tvec, K, frame_w=1280, frame_h=720):  # ← add size params
+    img_box = box(0, 0, frame_w, frame_h)
     pts = get_boundary_points(rvec, tvec, K)
     poly = Polygon(pts)
     court = img_box.intersection(poly)
-    return court    
+    return court
 
 def pan(deg, rvec, tvec):
     pan = np.deg2rad(-deg)
     Ry = np.array([
         [np.cos(pan), 0, np.sin(pan), 0],
-        [0, 1, 0, 0],
-        [-np.sin(pan), 0, np.cos(pan), 0],
-        [0, 0, 0, 1]
+        [0,           1, 0,           0],
+        [-np.sin(pan),0, np.cos(pan), 0],
+        [0,           0, 0,           1]
     ])
     R_mat, _ = cv2.Rodrigues(rvec)
-    camera_matrix = np.vstack((np.hstack((R_mat, tvec.reshape(3, 1))), np.ones((1, 4))))
+    camera_matrix = np.vstack((
+        np.hstack((R_mat, tvec.reshape(3, 1))),
+        [0, 0, 0, 1]          # ← was np.ones((1, 4))
+    ))
     new_T = Ry @ camera_matrix
     new_rvec, _ = cv2.Rodrigues(new_T[:3, :3])
-    new_tvec = new_T[:3,3]
+    new_tvec = new_T[:3, 3]
     return new_rvec, new_tvec
 
 def isOnCourt(court, point, min_dist_to_boundary=10):

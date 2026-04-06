@@ -1,9 +1,9 @@
 {
   "visca": {
-    "ip": "192.168.1.50",
-    "port": 1259,
+    "ip": "192.168.1.168",
+    "port": 52381,
     "auto_connect": false,
-    "last_connected": "2026-03-01T11:00:28.627737"
+    "last_connected": "2026-04-06T11:23:00.705715"
   },
   "usb_camera": {
     "device_index": 0,
@@ -12,6 +12,7 @@
   },
   "calibration": {
     "last_intrinsic_date": null,
-    "last_extrinsic_date": null
+    "last_extrinsic_date": "2026-04-06T11:25:09.034442",
+    "active_camera_json": "/Users/darrendirgo/Documents/GitHub/PTZ-Camera-Control-GUI/PTZ_APP/cameranew.json"
   }
 }
