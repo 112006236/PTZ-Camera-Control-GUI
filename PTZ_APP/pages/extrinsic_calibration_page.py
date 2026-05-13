@@ -1058,7 +1058,7 @@ class ExtrinsicCalibrationPage(QWidget):
                     continue
                 try:
                     pt2d, _ = cv2.projectPoints(
-                        pt3d.reshape(1, 3), self.rvec, self.tvec, self.K, None
+                        pt3d.reshape(1, 3), self.rvec, self.tvec, self.K, self.dist
                     )
                     pt = pt2d[0][0]
                     if -1000 < pt[0] < 5000 and -1000 < pt[1] < 5000:

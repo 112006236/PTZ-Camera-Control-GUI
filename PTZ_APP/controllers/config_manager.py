@@ -63,9 +63,10 @@ class ConfigManager:
     def default_config(self):
         return {
             "visca": {
-                "ip": "192.168.1.10",
+                "ip": "192.168.1.50",
                 "port": 1259,
                 "auto_connect": False,
+                "raw_visca": False,          # --- NEW ---
                 "last_connected": None
             },
             "usb_camera": {
@@ -76,9 +77,6 @@ class ConfigManager:
             "calibration": {
                 "last_intrinsic_date": None,
                 "last_extrinsic_date": None,
-                # Path to the camera.json that DetectionWorker loads at runtime.
-                # User can change this from the Control page to switch between
-                # multiple saved extrinsic calibration files.
                 "active_camera_json": "camera.json"
             }
         }
@@ -86,13 +84,18 @@ class ConfigManager:
     # ==================== VISCA Configuration ====================
 
     def get_visca_config(self):
-        return self.config.get("visca", self.default_config()["visca"])
+        config = self.config.get("visca", self.default_config()["visca"])
+        # Guarantee the key exists for older config.json files that predate
+        # this field — _merge_defaults handles new sessions but belt-and-braces here
+        config.setdefault("raw_visca", False)   # --- NEW ---
+        return config
 
-    def set_visca_config(self, ip, port, auto_connect=False):
+    def set_visca_config(self, ip, port, auto_connect=False, raw_visca=False):  # --- NEW param ---
         self.config["visca"] = {
             "ip": str(ip),
             "port": int(port),
             "auto_connect": bool(auto_connect),
+            "raw_visca": bool(raw_visca),        # --- NEW ---
             "last_connected": self.config.get("visca", {}).get("last_connected")
         }
         return self.save_config()

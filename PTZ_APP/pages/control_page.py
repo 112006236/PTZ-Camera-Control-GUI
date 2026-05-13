@@ -36,6 +36,7 @@ class ControlPage(QWidget):
         self.debug = True
         self.filter_court = True
         self.ai_running = False
+        self.no_calib_mode = False   # when True, bypass calibration file entirely
 
         self.detection_worker = None
         self.command_worker = None
@@ -109,7 +110,20 @@ class ControlPage(QWidget):
             "Files are saved in calibration_data/ by the Extrinsic Calibration page."
         )
         self.btn_select_calib.clicked.connect(self.select_camera_json)
+
+        self.chk_no_calib = QCheckBox("No Calibration (test mode)")
+        self.chk_no_calib.setChecked(False)
+        self.chk_no_calib.setStyleSheet("font-size: 13px; padding: 4px; color: #f39c12;")
+        self.chk_no_calib.setToolTip(
+            "Bypass extrinsic calibration entirely.\n"
+            "Court overlay and court filtering will be disabled.\n"
+            "YOLO detection and pan control still run normally.\n"
+            "Useful for testing without a calibrated setup."
+        )
+        self.chk_no_calib.toggled.connect(self._on_no_calib_toggled)
+
         calib_layout.addWidget(self.btn_select_calib)
+        calib_layout.addWidget(self.chk_no_calib)
         calib_group.setLayout(calib_layout)
 
         # AI Controls group
@@ -229,17 +243,21 @@ class ControlPage(QWidget):
         self.visca_info_label.setStyleSheet(style)
 
     def _update_calib_info(self):
-        active_path = "camera.json"
-        if self.config:
-            active_path = self.config.get_active_camera_json()
-        exists = Path(active_path).exists()
-        name   = Path(active_path).name
-        if exists:
-            text  = f"📷 Calibration: {name}  |  ✅ File found"
-            style = "background:#1a5276; color:white; padding:6px; font-weight:bold;"
+        if self.no_calib_mode:
+            text  = "🧪 Test Mode — No Calibration  |  Court overlay & filtering disabled"
+            style = "background:#6d4c00; color:#f39c12; padding:6px; font-weight:bold; border: 1px solid #f39c12;"
         else:
-            text  = f"📷 Calibration: {name}  |  ⚠ File not found — select a valid file"
-            style = "background:#784212; color:white; padding:6px; font-weight:bold;"
+            active_path = "camera.json"
+            if self.config:
+                active_path = self.config.get_active_camera_json()
+            exists = Path(active_path).exists()
+            name   = Path(active_path).name
+            if exists:
+                text  = f"📷 Calibration: {name}  |  ✅ File found"
+                style = "background:#1a5276; color:white; padding:6px; font-weight:bold;"
+            else:
+                text  = f"📷 Calibration: {name}  |  ⚠ File not found — court overlay disabled (optional)"
+                style = "background:#784212; color:white; padding:6px; font-weight:bold;"
         self.calib_info_label.setText(text)
         self.calib_info_label.setStyleSheet(style)
 
@@ -286,10 +304,15 @@ class ControlPage(QWidget):
     # ------------------------------------------------------------------
 
     def toggle_ai(self):
-        if not self.ai_running:
-            self._start_workers()
-        else:
-            self._stop_workers()
+        try:
+            if not self.ai_running:
+                self._start_workers()
+            else:
+                self._stop_workers()
+        except Exception as e:
+            import traceback
+            QMessageBox.critical(self, "AI Tracking Error",
+                f"Unexpected error:\n\n{traceback.format_exc()}")
 
     def _get_network_config(self):
         send_ip, port = None, None
@@ -315,20 +338,38 @@ class ControlPage(QWidget):
                                 "VISCA IP/port not set. Go to Configuration page.")
             return
 
-        active_json = "camera.json"
-        if self.config:
-            active_json = self.config.get_active_camera_json()
-        if not Path(active_json).exists():
-            QMessageBox.critical(self, "Calibration File Missing",
-                                 f"File not found:\n{active_json}\n\n"
-                                 f"Run Extrinsic Calibration first.")
-            return
+        # Resolve calibration path — None means "run without calibration"
+        if self.no_calib_mode:
+            active_json = None
+        else:
+            active_json = "camera.json"
+            if self.config:
+                active_json = self.config.get_active_camera_json()
+            if not Path(active_json).exists():
+                reply = QMessageBox.question(
+                    self, "No Calibration File Found",
+                    f"Calibration file not found:\n{active_json}\n\n"
+                    f"Without it, court overlay and court filtering will be disabled.\n"
+                    f"VISCA pan tracking will still work.\n\n"
+                    f"Start AI tracking anyway?",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+                )
+                if reply == QMessageBox.StandardButton.No:
+                    return
+                active_json = None   # signal to DetectionWorker: no calibration
 
         send_ip, port = net
 
         self.command_worker   = CommandWorker(send_ip, port)
         self.receive_worker   = ReceiveWorker(port)
         self.detection_worker = DetectionWorker(self.usb, camera_json_path=active_json)
+
+        # Disable court filter UI if no calibration — court polygon won't exist
+        if active_json is None:
+            self.chk_filter.setChecked(False)
+            self.chk_filter.setEnabled(False)
+        else:
+            self.chk_filter.setEnabled(True)
 
         self.detection_worker.set_debug(self.debug)
         self.detection_worker.set_filter_court(self.filter_court)
@@ -351,6 +392,7 @@ class ControlPage(QWidget):
         self.btn_ai.setText("⏹ Stop AI Tracking")
         self.btn_ai.setStyleSheet(self._btn_style("#e74c3c", "#c0392b"))
         self.btn_select_calib.setEnabled(False)
+        self.chk_no_calib.setEnabled(False)   # lock mode while running
         print(f"✓ AI tracking started  |  calibration: {active_json}")
 
     def _stop_workers(self):
@@ -368,7 +410,9 @@ class ControlPage(QWidget):
         self.ai_running = False
         self.btn_ai.setText("▶ Start AI Tracking")
         self.btn_ai.setStyleSheet(self._btn_style("#27ae60", "#1e8449"))
-        self.btn_select_calib.setEnabled(True)
+        self.btn_select_calib.setEnabled(not self.no_calib_mode)
+        self.chk_filter.setEnabled(not self.no_calib_mode)
+        self.chk_no_calib.setEnabled(True)
 
         # [FIX-4] Only restart preview timer if this page is currently visible
         if self.isVisible():
@@ -389,6 +433,17 @@ class ControlPage(QWidget):
         self.filter_court = checked
         if self.detection_worker:
             self.detection_worker.set_filter_court(checked)
+
+    def _on_no_calib_toggled(self, checked: bool):
+        self.no_calib_mode = checked
+        # Grey out the file selector and court filter when bypassing calibration
+        self.btn_select_calib.setEnabled(not checked)
+        if checked:
+            self.chk_filter.setChecked(False)
+            self.chk_filter.setEnabled(False)
+        else:
+            self.chk_filter.setEnabled(True)
+        self._update_calib_info()
 
     # ------------------------------------------------------------------
     # FRAME DISPLAY
@@ -441,10 +496,15 @@ class ControlPage(QWidget):
     # ------------------------------------------------------------------
 
     def toggle_recording(self):
-        if not self.is_recording:
-            self.start_recording()
-        else:
-            self.stop_recording()
+        try:
+            if not self.is_recording:
+                self.start_recording()
+            else:
+                self.stop_recording()
+        except Exception as e:
+            import traceback
+            QMessageBox.critical(self, "Recording Error",
+                f"Unexpected error:\n\n{traceback.format_exc()}")
 
     def start_recording(self):
         frame = self.usb.read()

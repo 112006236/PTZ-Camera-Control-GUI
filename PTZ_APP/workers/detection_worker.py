@@ -46,14 +46,26 @@ class DetectionWorker(QThread):
         self.usb = usb_controller
 
         # ── Camera extrinsics from camera.json ────────────────────────
-        # [FIX] Load dist from JSON — was missing, causing projection drift
-        with open(camera_json_path) as f:
-            data = json.load(f)
-        self.K          = np.array(data["K"])
-        self.dist       = np.array(data["dist"])   # [FIX] dist now loaded
-        self.rvec       = np.array(data["rvec"])
-        self.tvec       = np.array(data["tvec"])
-        self.init_angle = np.array(data["init_angle"])
+        # camera_json_path may be None when running in no-calibration / test mode.
+        if camera_json_path is not None:
+            with open(camera_json_path) as f:
+                data = json.load(f)
+            self.K          = np.array(data["K"])
+            self.dist       = np.array(data.get("dist", [0, 0, 0, 0, 0]))  # backwards-compat
+            self.rvec       = np.array(data["rvec"])
+            self.tvec       = np.array(data["tvec"])
+            self.init_angle = np.array(data["init_angle"])
+            self.has_calib  = True
+        else:
+            # No calibration — court overlay and filtering are unavailable.
+            # YOLO detection and pan tracking still run normally.
+            self.K          = np.eye(3)
+            self.dist       = np.zeros(5)
+            self.rvec       = np.zeros((3, 1))
+            self.tvec       = np.zeros((3, 1))
+            self.init_angle = 0.0
+            self.has_calib  = False
+            print("⚠ DetectionWorker: no calibration file — court overlay disabled")
 
         # ── 3D court landmark points (for debug overlay) ──────────────
         self.points_3d_all = np.array([
@@ -121,7 +133,7 @@ class DetectionWorker(QThread):
         while self._running:
             # Block until a frame arrives (or timeout and re-check _running)
             try:
-                # [FIX] .copy() immediately so the producer thread can't
+                # .copy() immediately so the producer thread can't
                 # overwrite this buffer while we are drawing on it
                 frame = self._frame_queue.get(timeout=1.0).copy()
             except queue.Empty:
@@ -139,29 +151,33 @@ class DetectionWorker(QThread):
             # ── Court projection ──────────────────────────────────────
             # Heatmap lives on self.device (MPS or CPU)
             heatmap = torch.zeros((18, 32), device=self.device)
-            nrvec, ntvec = pan(angle - self.init_angle, self.rvec, self.tvec)
-
-            # [FIX] Pass actual frame size so court polygon clips correctly
             frame_h, frame_w = frame.shape[:2]
-            court = get_court_region(nrvec, ntvec, self.K, frame_w, frame_h)
+            court = None
+
+            if self.has_calib:
+                nrvec, ntvec = pan(angle - self.init_angle, self.rvec, self.tvec)
+                # Pass actual frame size so court polygon clips correctly
+                court = get_court_region(nrvec, ntvec, self.K, frame_w, frame_h)
+            else:
+                nrvec, ntvec = self.rvec, self.tvec
 
             # ── Debug overlay ─────────────────────────────────────────
-            if debug:
+            if debug and self.has_calib and court is not None:
                 # Draw court boundary
                 coords = np.array(
                     court.exterior.coords, dtype=np.int32
                 ).reshape((-1, 1, 2))
                 cv2.polylines(frame, [coords], True, (0, 255, 255), 2)
 
-                # [FIX] Pass self.dist so projection accounts for lens distortion
+                # Pass self.dist so projection accounts for lens distortion
                 projected, _ = cv2.projectPoints(
                     self.points_3d_all, nrvec, ntvec, self.K, self.dist
                 )
                 for i, pt in enumerate(projected.reshape(-1, 2)):
-                    x = int(float(pt[0]))   # ← float() unwraps numpy scalar first, then int()
+                    x = int(float(pt[0]))   # float() unwraps numpy scalar first, then int()
                     y = int(float(pt[1]))
                     if x < 0 or x >= frame_w or y < 0 or y >= frame_h:
-                        continue            # ← skip points outside the frame entirely
+                        continue            # skip points outside the frame entirely
                     cv2.circle(frame, (x, y), 4, (0, 255, 255), -1)
                     cv2.putText(
                         frame, str(i),
@@ -174,7 +190,14 @@ class DetectionWorker(QThread):
                 x1, y1, x2, y2 = box.xyxy.int().tolist()[0]
                 foot_point = ((x1 + x2) / 2, y2)
 
-                if not filter_court or isOnCourt(court, foot_point):
+                # When no calibration, court is None — treat everything as on-court
+                on_court = (
+                    not filter_court
+                    or court is None
+                    or isOnCourt(court, foot_point)
+                )
+
+                if on_court:
                     if debug:
                         cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
                         cv2.putText(
@@ -220,7 +243,7 @@ class DetectionWorker(QThread):
 
             # ── Emit results to main thread ───────────────────────────
             self.speed_updated.emit(speed)
-            # [FIX] .copy() so the Qt main thread gets its own buffer —
+            # .copy() so the Qt main thread gets its own buffer —
             # prevents SIGABRT race condition in cv2.cvtColor on macOS
             self.frame_ready.emit(frame.copy())
 
