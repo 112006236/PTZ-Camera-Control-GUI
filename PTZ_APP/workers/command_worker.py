@@ -21,14 +21,11 @@ class CommandWorker(QThread):
     def run(self):
         last_state = None
         last_speed_str = None
+
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
             while self._running:
-                # [FIX-2] Poll camera for position every tick so ReceiveWorker
-                # gets a stream of packets to decode into pan angles.
-                # The original command_loop() does this at the top of every
-                # 30 ms iteration — without it ReceiveWorker receives nothing
-                # and angle stays 0.0, so the court overlay never moves.
                 sock.sendto(VISCA_QUERY_POS, (self.send_ip, self.port))
+                print(f"[VISCA] QUERY_POS → {VISCA_QUERY_POS.hex(' ').upper()}")
 
                 self._mutex.lock()
                 speed = self._speed
@@ -42,26 +39,28 @@ class CommandWorker(QThread):
                             f"01 00 00 09 00 00 00 00 "
                             f"81 01 06 02 {speed_str} 00 01 0A 07 09 00 00 00 00 FF")
                         sock.sendto(cmd, (self.send_ip, self.port))
+                        print(f"[VISCA] PAN LEFT  speed={speed:.3f} speed_str={speed_str} → {cmd.hex(' ').upper()}")
                         last_state = "left"
                         last_speed_str = speed_str
+
                 elif speed > 0:
                     if last_state != "right" or speed_str != last_speed_str:
                         cmd = bytes.fromhex(
                             f"01 00 00 09 00 00 00 00 "
                             f"81 01 06 02 {speed_str} 00 0E 07 01 08 00 00 00 00 FF")
                         sock.sendto(cmd, (self.send_ip, self.port))
+                        print(f"[VISCA] PAN RIGHT speed={speed:.3f} speed_str={speed_str} → {cmd.hex(' ').upper()}")
                         last_state = "right"
                         last_speed_str = speed_str
+
                 else:
                     if last_state is not None:
-                        sock.sendto(bytes.fromhex(
-                            "01 00 00 09 00 00 00 00 "
-                            "81 01 06 01 01 01 01 03 FF"),
-                            (self.send_ip, self.port))
-                        sock.sendto(bytes.fromhex(
-                            "01 00 00 09 00 00 00 00 "
-                            "81 01 06 01 08 08 03 03 FF"),
-                            (self.send_ip, self.port))
+                        cmd1 = bytes.fromhex("01 00 00 09 00 00 00 00 81 01 06 01 01 01 01 03 FF")
+                        cmd2 = bytes.fromhex("01 00 00 09 00 00 00 00 81 01 06 01 08 08 03 03 FF")
+                        sock.sendto(cmd1, (self.send_ip, self.port))
+                        print(f"[VISCA] STOP (1/2) → {cmd1.hex(' ').upper()}")
+                        sock.sendto(cmd2, (self.send_ip, self.port))
+                        print(f"[VISCA] STOP (2/2) → {cmd2.hex(' ').upper()}")
                         last_state = None
                         last_speed_str = None
 

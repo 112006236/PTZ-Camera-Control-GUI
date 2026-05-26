@@ -4,7 +4,7 @@
     "port": 52381,
     "auto_connect": false,
     "raw_visca": false,
-    "last_connected": "2026-05-13T22:29:10.022525"
+    "last_connected": "2026-05-26T16:15:49.333600"
   },
   "usb_camera": {
     "device_index": 0,
@@ -13,7 +13,7 @@
   },
   "calibration": {
     "last_intrinsic_date": null,
-    "last_extrinsic_date": "2026-05-06T14:05:07.351231",
-    "active_camera_json": "/Users/darrendirgo/Documents/GitHub/PTZ-Camera-Control-GUI/PTZ_APP/calibration_data/Right_6May.json"
+    "last_extrinsic_date": "2026-05-22T11:21:22.371445",
+    "active_camera_json": "/Users/darrendirgo/Documents/GitHub/PTZ-Camera-Control-GUI/PTZ_APP/calibration_data/Hockey_right_1.json"
   }
 }

@@ -170,7 +170,6 @@ class ControlPage(QWidget):
         control_layout.addStretch()
         control_layout.addWidget(self.btn_back)
 
-        main_layout.addWidget(title)
         main_layout.addWidget(self.visca_info_label)
         main_layout.addWidget(self.calib_info_label)
         main_layout.addWidget(self.video_label, 1)
@@ -461,24 +460,23 @@ class ControlPage(QWidget):
         self._write_and_display(frame)
 
     def _write_and_display(self, frame: np.ndarray):
-        """
-        [FIX-3] Stamp status overlay, write to disk if recording, display.
-        Matches ptz_control.py's status bar drawn before every cv2.imshow().
-        """
-        status_text = (
-            f"Filter: {'ON' if self.filter_court else 'OFF'} | "
-            f"Overlay: {'ON' if self.debug else 'OFF'} | "
-            f"Rec: {'ON' if self.is_recording else 'OFF'}"
-        )
-        cv2.putText(frame, status_text, (10, 25),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
-
+    # Write clean frame to disk BEFORE stamping the overlay
         if self.is_recording and self.video_writer is not None:
             self.video_writer.write(frame)
             self.frame_count += 1
             self.frame_counter_label.setText(f"Frames: {self.frame_count}")
 
-        self.display_frame(frame)
+        # Stamp overlay on a copy so the recorded frame stays clean
+        display_frame = frame.copy()
+        status_text = (
+            f"Filter: {'ON' if self.filter_court else 'OFF'} | "
+            f"Overlay: {'ON' if self.debug else 'OFF'} | "
+            f"Rec: {'ON' if self.is_recording else 'OFF'}"
+        )
+        cv2.putText(display_frame, status_text, (10, 25),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
+
+        self.display_frame(display_frame)
 
     def display_frame(self, frame: np.ndarray):
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
@@ -518,13 +516,12 @@ class ControlPage(QWidget):
 
         height, width = frame.shape[:2]
         fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        fps = self.usb.cap.get(cv2.CAP_PROP_FPS)
+        if fps <= 0:
+            fps = 30.0
         self.video_writer = cv2.VideoWriter(
-            str(self.recording_path), fourcc, 30.0, (width, height)
+            str(self.recording_path), fourcc, fps, (width, height)
         )
-        if not self.video_writer.isOpened():
-            QMessageBox.critical(self, "Error", "Failed to create video writer!")
-            self.video_writer = None
-            return
 
         self.is_recording = True
         self.frame_count  = 0

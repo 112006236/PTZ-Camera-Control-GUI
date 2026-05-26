@@ -47,14 +47,14 @@ class ViscaController:
     def pan_left(speed="18"):
         return bytes.fromhex(
             f"01 00 00 09 00 00 00 00 "
-            f"81 01 06 02 {speed} 00 01 03 FF"
+            f"81 01 06 02 {speed} 00 01 0A 07 09 00 00 00 00 FF"
         )
 
     @staticmethod
     def pan_right(speed="18"):
         return bytes.fromhex(
             f"01 00 00 09 00 00 00 00 "
-            f"81 01 06 02 {speed} 00 02 03 FF"
+            f"81 01 06 02 {speed} 00 0E 07 01 08 00 00 00 00 FF"
         )
 
     @staticmethod
