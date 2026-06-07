@@ -1,0 +1,331 @@
+{"event": "start", "fps": 15.000015, "height": 1080, "recording_t": 0.0, "source": "record", "timestamp": "2026-06-03T14:30:27.640", "video": "video.mp4", "width": 1920}
+{"detections": null, "frame_index": 1, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 0.056, "source": "frame", "timestamp": "2026-06-03T14:30:27.718", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 2, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 0.187, "source": "frame", "timestamp": "2026-06-03T14:30:27.850", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 3, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 0.32, "source": "frame", "timestamp": "2026-06-03T14:30:27.980", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 4, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 0.453, "source": "frame", "timestamp": "2026-06-03T14:30:28.116", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 5, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 0.588, "source": "frame", "timestamp": "2026-06-03T14:30:28.251", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 6, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 0.72, "source": "frame", "timestamp": "2026-06-03T14:30:28.383", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 7, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 0.853, "source": "frame", "timestamp": "2026-06-03T14:30:28.511", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 8, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 0.986, "source": "frame", "timestamp": "2026-06-03T14:30:28.644", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 9, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 1.121, "source": "frame", "timestamp": "2026-06-03T14:30:28.784", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 10, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 1.254, "source": "frame", "timestamp": "2026-06-03T14:30:28.919", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 11, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 1.388, "source": "frame", "timestamp": "2026-06-03T14:30:29.049", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 12, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 1.52, "source": "frame", "timestamp": "2026-06-03T14:30:29.185", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 13, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 1.654, "source": "frame", "timestamp": "2026-06-03T14:30:29.321", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 14, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 1.787, "source": "frame", "timestamp": "2026-06-03T14:30:29.453", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 15, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 1.92, "source": "frame", "timestamp": "2026-06-03T14:30:29.586", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 16, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 2.053, "source": "frame", "timestamp": "2026-06-03T14:30:29.720", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 17, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 2.186, "source": "frame", "timestamp": "2026-06-03T14:30:29.852", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 18, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 2.322, "source": "frame", "timestamp": "2026-06-03T14:30:29.987", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 19, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 2.454, "source": "frame", "timestamp": "2026-06-03T14:30:30.120", "visca_direction": null, "visca_speed": null}
+{"detections": null, "frame_index": 20, "match_status": "PENDING: no model decision yet", "model_action": null, "model_direction": null, "model_speed": null, "position_angle": null, "recording_t": 2.587, "source": "frame", "timestamp": "2026-06-03T14:30:30.249", "visca_direction": null, "visca_speed": null}
+{"error": null, "event": "center_before_tracking", "recording_t": 3.847, "source": "setup", "timestamp": "2026-06-03T14:30:31.487"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.121, "source": "position", "timestamp": "2026-06-03T14:30:31.761"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.122, "source": "position", "timestamp": "2026-06-03T14:30:31.762"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.122, "source": "position", "timestamp": "2026-06-03T14:30:31.762"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.254, "source": "position", "timestamp": "2026-06-03T14:30:31.894"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.255, "source": "position", "timestamp": "2026-06-03T14:30:31.894"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.255, "source": "position", "timestamp": "2026-06-03T14:30:31.895"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.255, "source": "position", "timestamp": "2026-06-03T14:30:31.895"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.387, "source": "position", "timestamp": "2026-06-03T14:30:32.027"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.388, "source": "position", "timestamp": "2026-06-03T14:30:32.028"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.388, "source": "position", "timestamp": "2026-06-03T14:30:32.028"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.388, "source": "position", "timestamp": "2026-06-03T14:30:32.028"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.521, "source": "position", "timestamp": "2026-06-03T14:30:32.161"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.521, "source": "position", "timestamp": "2026-06-03T14:30:32.161"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.521, "source": "position", "timestamp": "2026-06-03T14:30:32.161"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.655, "source": "position", "timestamp": "2026-06-03T14:30:32.294"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.655, "source": "position", "timestamp": "2026-06-03T14:30:32.295"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.655, "source": "position", "timestamp": "2026-06-03T14:30:32.295"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.655, "source": "position", "timestamp": "2026-06-03T14:30:32.295"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.787, "source": "position", "timestamp": "2026-06-03T14:30:32.427"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.787, "source": "position", "timestamp": "2026-06-03T14:30:32.427"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.787, "source": "position", "timestamp": "2026-06-03T14:30:32.427"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.788, "source": "position", "timestamp": "2026-06-03T14:30:32.427"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.921, "source": "position", "timestamp": "2026-06-03T14:30:32.561"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.921, "source": "position", "timestamp": "2026-06-03T14:30:32.561"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.922, "source": "position", "timestamp": "2026-06-03T14:30:32.561"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 4.922, "source": "position", "timestamp": "2026-06-03T14:30:32.562"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.054, "source": "position", "timestamp": "2026-06-03T14:30:32.694"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.054, "source": "position", "timestamp": "2026-06-03T14:30:32.694"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.054, "source": "position", "timestamp": "2026-06-03T14:30:32.694"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.054, "source": "position", "timestamp": "2026-06-03T14:30:32.694"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.188, "source": "position", "timestamp": "2026-06-03T14:30:32.827"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.188, "source": "position", "timestamp": "2026-06-03T14:30:32.828"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.188, "source": "position", "timestamp": "2026-06-03T14:30:32.828"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.188, "source": "position", "timestamp": "2026-06-03T14:30:32.828"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.321, "source": "position", "timestamp": "2026-06-03T14:30:32.961"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.321, "source": "position", "timestamp": "2026-06-03T14:30:32.961"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.322, "source": "position", "timestamp": "2026-06-03T14:30:32.962"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.459, "source": "position", "timestamp": "2026-06-03T14:30:33.099"}
+{"action": -0.1374315619468689, "angle": 0.0, "detections": 0, "model_direction": "left", "recording_t": 5.459, "source": "model", "speed": -0.013743156194686891, "timestamp": "2026-06-03T14:30:33.099"}
+{"detections": 0, "frame_index": 21, "match_status": "PENDING: no VISCA command yet", "model_action": -0.1374315619468689, "model_direction": "left", "model_speed": -0.013743156194686891, "position_angle": 0.012616364872833685, "recording_t": 5.46, "source": "frame", "timestamp": "2026-06-03T14:30:33.121", "visca_direction": null, "visca_speed": null}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.484, "source": "position", "timestamp": "2026-06-03T14:30:33.124"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.484, "source": "position", "timestamp": "2026-06-03T14:30:33.124"}
+{"action": -0.13777387142181396, "angle": 0.012616364872833685, "detections": 0, "model_direction": "left", "recording_t": 5.484, "source": "model", "speed": -0.0261462277173996, "timestamp": "2026-06-03T14:30:33.124"}
+{"detections": 0, "frame_index": 22, "match_status": "PENDING: no VISCA command yet", "model_action": -0.13777387142181396, "model_direction": "left", "model_speed": -0.0261462277173996, "position_angle": 0.012616364872833685, "recording_t": 5.485, "source": "frame", "timestamp": "2026-06-03T14:30:33.146", "visca_direction": null, "visca_speed": null}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.509, "source": "position", "timestamp": "2026-06-03T14:30:33.149"}
+{"action": -0.13777387142181396, "angle": 0.012616364872833685, "detections": 0, "model_direction": "left", "recording_t": 5.51, "source": "model", "speed": -0.03730899208784104, "timestamp": "2026-06-03T14:30:33.150"}
+{"detections": 0, "frame_index": 23, "match_status": "PENDING: no VISCA command yet", "model_action": -0.13777387142181396, "model_direction": "left", "model_speed": -0.03730899208784104, "position_angle": 0.012616364872833685, "recording_t": 5.51, "source": "frame", "timestamp": "2026-06-03T14:30:33.172", "visca_direction": null, "visca_speed": null}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.654, "source": "position", "timestamp": "2026-06-03T14:30:33.294"}
+{"match_status": "MATCH: model LEFT = VISCA LEFT", "recording_t": 5.655, "source": "visca", "speed": -0.0261462277173996, "speed_hex": "03", "timestamp": "2026-06-03T14:30:33.295", "visca_direction": "left"}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.655, "source": "position", "timestamp": "2026-06-03T14:30:33.295"}
+{"action": -0.13777387142181396, "angle": 0.012616364872833685, "detections": 0, "model_direction": "left", "recording_t": 5.655, "source": "model", "speed": -0.047355480021238336, "timestamp": "2026-06-03T14:30:33.295"}
+{"detections": 0, "frame_index": 24, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.13777387142181396, "model_direction": "left", "model_speed": -0.047355480021238336, "position_angle": 0.012616364872833685, "recording_t": 5.655, "source": "frame", "timestamp": "2026-06-03T14:30:33.314", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": 0.012616364872833685, "pan_raw": 0, "recording_t": 5.677, "source": "position", "timestamp": "2026-06-03T14:30:33.317"}
+{"angle": 0.012592379388284058, "pan_raw": 1, "recording_t": 5.677, "source": "position", "timestamp": "2026-06-03T14:30:33.317"}
+{"action": -0.13777387142181396, "angle": 0.012616364872833685, "detections": 0, "model_direction": "left", "recording_t": 5.677, "source": "model", "speed": -0.056397319161295895, "timestamp": "2026-06-03T14:30:33.317"}
+{"detections": 0, "frame_index": 25, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.13777387142181396, "model_direction": "left", "model_speed": -0.056397319161295895, "position_angle": 0.012592379388284058, "recording_t": 5.677, "source": "frame", "timestamp": "2026-06-03T14:30:33.338", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": 0.012592379388284058, "pan_raw": 1, "recording_t": 5.7, "source": "position", "timestamp": "2026-06-03T14:30:33.340"}
+{"angle": 0.012592379388284058, "pan_raw": 1, "recording_t": 5.7, "source": "position", "timestamp": "2026-06-03T14:30:33.340"}
+{"action": -0.13777387142181396, "angle": 0.012616364872833685, "detections": 0, "model_direction": "left", "recording_t": 5.7, "source": "model", "speed": -0.0645349743873477, "timestamp": "2026-06-03T14:30:33.340"}
+{"detections": 0, "frame_index": 26, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.13777387142181396, "model_direction": "left", "model_speed": -0.0645349743873477, "position_angle": 0.012592379388284058, "recording_t": 5.7, "source": "frame", "timestamp": "2026-06-03T14:30:33.359", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": 0.006404124374611797, "pan_raw": 259, "recording_t": 5.854, "source": "position", "timestamp": "2026-06-03T14:30:33.494"}
+{"angle": 0.006404124374611797, "pan_raw": 259, "recording_t": 5.855, "source": "position", "timestamp": "2026-06-03T14:30:33.495"}
+{"angle": 0.006404124374611797, "pan_raw": 259, "recording_t": 5.855, "source": "position", "timestamp": "2026-06-03T14:30:33.495"}
+{"angle": -0.005924414683631696, "pan_raw": 773, "recording_t": 5.855, "source": "position", "timestamp": "2026-06-03T14:30:33.495"}
+{"action": -0.13777323067188263, "angle": 0.012592379388284058, "detections": 0, "model_direction": "left", "recording_t": 5.855, "source": "model", "speed": -0.0718588000158012, "timestamp": "2026-06-03T14:30:33.495"}
+{"detections": 0, "frame_index": 27, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.13777323067188263, "model_direction": "left", "model_speed": -0.0718588000158012, "position_angle": -0.005924414683631696, "recording_t": 5.855, "source": "frame", "timestamp": "2026-06-03T14:30:33.514", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -0.005924414683631696, "pan_raw": 773, "recording_t": 5.876, "source": "position", "timestamp": "2026-06-03T14:30:33.516"}
+{"action": -0.13777323067188263, "angle": 0.012592379388284058, "detections": 0, "model_direction": "left", "recording_t": 5.877, "source": "model", "speed": -0.07845024308140934, "timestamp": "2026-06-03T14:30:33.517"}
+{"angle": -0.005924414683631696, "pan_raw": 773, "recording_t": 5.877, "source": "position", "timestamp": "2026-06-03T14:30:33.517"}
+{"detections": 0, "frame_index": 28, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.13777323067188263, "model_direction": "left", "model_speed": -0.07845024308140934, "position_angle": -0.005924414683631696, "recording_t": 5.877, "source": "frame", "timestamp": "2026-06-03T14:30:33.536", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -0.01839686664917295, "pan_raw": 1293, "recording_t": 5.987, "source": "position", "timestamp": "2026-06-03T14:30:33.627"}
+{"angle": -0.01839686664917295, "pan_raw": 1293, "recording_t": 5.988, "source": "position", "timestamp": "2026-06-03T14:30:33.628"}
+{"angle": -0.01839686664917295, "pan_raw": 1293, "recording_t": 5.988, "source": "position", "timestamp": "2026-06-03T14:30:33.628"}
+{"angle": -0.036673805875597765, "pan_raw": 2055, "recording_t": 5.988, "source": "position", "timestamp": "2026-06-03T14:30:33.628"}
+{"action": -0.13726778328418732, "angle": -0.005924414683631696, "detections": 0, "model_direction": "left", "recording_t": 5.988, "source": "model", "speed": -0.08433199710168714, "timestamp": "2026-06-03T14:30:33.628"}
+{"detections": 0, "frame_index": 29, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.13726778328418732, "model_direction": "left", "model_speed": -0.08433199710168714, "position_angle": -0.036673805875597765, "recording_t": 5.988, "source": "frame", "timestamp": "2026-06-03T14:30:33.649", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -0.036673805875597765, "pan_raw": 2055, "recording_t": 6.121, "source": "position", "timestamp": "2026-06-03T14:30:33.761"}
+{"angle": -0.036673805875597765, "pan_raw": 2055, "recording_t": 6.121, "source": "position", "timestamp": "2026-06-03T14:30:33.761"}
+{"angle": -0.04907430138749014, "pan_raw": 2572, "recording_t": 6.121, "source": "position", "timestamp": "2026-06-03T14:30:33.761"}
+{"action": -0.1364179104566574, "angle": -0.036673805875597765, "detections": 0, "model_direction": "left", "recording_t": 6.121, "source": "model", "speed": -0.08954058843718415, "timestamp": "2026-06-03T14:30:33.761"}
+{"detections": 0, "frame_index": 30, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.1364179104566574, "model_direction": "left", "model_speed": -0.08954058843718415, "position_angle": -0.04907430138749014, "recording_t": 6.122, "source": "frame", "timestamp": "2026-06-03T14:30:33.783", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -0.04907430138749014, "pan_raw": 2572, "recording_t": 6.145, "source": "position", "timestamp": "2026-06-03T14:30:33.785"}
+{"angle": -0.06727928416026785, "pan_raw": 3331, "recording_t": 6.254, "source": "position", "timestamp": "2026-06-03T14:30:33.894"}
+{"angle": -0.06727928416026785, "pan_raw": 3331, "recording_t": 6.254, "source": "position", "timestamp": "2026-06-03T14:30:33.894"}
+{"angle": -0.06727928416026785, "pan_raw": 3331, "recording_t": 6.254, "source": "position", "timestamp": "2026-06-03T14:30:33.894"}
+{"action": -0.13607512414455414, "angle": -0.04907430138749014, "detections": 0, "model_direction": "left", "recording_t": 6.254, "source": "model", "speed": -0.09419404200792116, "timestamp": "2026-06-03T14:30:33.894"}
+{"detections": 0, "frame_index": 31, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.13607512414455414, "model_direction": "left", "model_speed": -0.09419404200792116, "position_angle": -0.06727928416026785, "recording_t": 6.255, "source": "frame", "timestamp": "2026-06-03T14:30:33.915", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -0.06727928416026785, "pan_raw": 3331, "recording_t": 6.278, "source": "position", "timestamp": "2026-06-03T14:30:33.918"}
+{"angle": -0.07979970709490658, "pan_raw": 3853, "recording_t": 6.388, "source": "position", "timestamp": "2026-06-03T14:30:34.027"}
+{"angle": -0.07979970709490658, "pan_raw": 3853, "recording_t": 6.388, "source": "position", "timestamp": "2026-06-03T14:30:34.028"}
+{"angle": -1.5716248895962295, "pan_raw": 66050, "recording_t": 6.388, "source": "position", "timestamp": "2026-06-03T14:30:34.028"}
+{"action": -0.13557198643684387, "angle": -0.06727928416026785, "detections": 0, "model_direction": "left", "recording_t": 6.388, "source": "model", "speed": -0.09833183645081343, "timestamp": "2026-06-03T14:30:34.028"}
+{"detections": 0, "frame_index": 32, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.13557198643684387, "model_direction": "left", "model_speed": -0.09833183645081343, "position_angle": -1.5716248895962295, "recording_t": 6.388, "source": "frame", "timestamp": "2026-06-03T14:30:34.049", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -1.5716248895962295, "pan_raw": 66050, "recording_t": 6.52, "source": "position", "timestamp": "2026-06-03T14:30:34.160"}
+{"angle": -1.5716248895962295, "pan_raw": 66050, "recording_t": 6.52, "source": "position", "timestamp": "2026-06-03T14:30:34.160"}
+{"angle": -1.5841213270463186, "pan_raw": 66571, "recording_t": 6.52, "source": "position", "timestamp": "2026-06-03T14:30:34.160"}
+{"angle": -1.5841213270463186, "pan_raw": 66571, "recording_t": 6.52, "source": "position", "timestamp": "2026-06-03T14:30:34.160"}
+{"action": -0.0847434252500534, "angle": -1.5716248895962295, "detections": 0, "model_direction": "left", "recording_t": 6.52, "source": "model", "speed": -0.09697299533073743, "timestamp": "2026-06-03T14:30:34.160"}
+{"detections": 0, "frame_index": 33, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.0847434252500534, "model_direction": "left", "model_speed": -0.09697299533073743, "position_angle": -1.5841213270463186, "recording_t": 6.521, "source": "frame", "timestamp": "2026-06-03T14:30:34.181", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -1.5841213270463186, "pan_raw": 66571, "recording_t": 6.654, "source": "position", "timestamp": "2026-06-03T14:30:34.294"}
+{"angle": -1.6023742807881955, "pan_raw": 67332, "recording_t": 6.654, "source": "position", "timestamp": "2026-06-03T14:30:34.294"}
+{"angle": -1.6023742807881955, "pan_raw": 67332, "recording_t": 6.654, "source": "position", "timestamp": "2026-06-03T14:30:34.294"}
+{"angle": -1.6023742807881955, "pan_raw": 67332, "recording_t": 6.655, "source": "position", "timestamp": "2026-06-03T14:30:34.294"}
+{"action": -0.08421909064054489, "angle": -1.5841213270463186, "detections": 0, "model_direction": "left", "recording_t": 6.655, "source": "model", "speed": -0.09569760486171817, "timestamp": "2026-06-03T14:30:34.295"}
+{"detections": 0, "frame_index": 34, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.08421909064054489, "model_direction": "left", "model_speed": -0.09569760486171817, "position_angle": -1.6023742807881955, "recording_t": 6.655, "source": "frame", "timestamp": "2026-06-03T14:30:34.316", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -1.6148947037228343, "pan_raw": 67854, "recording_t": 6.788, "source": "position", "timestamp": "2026-06-03T14:30:34.428"}
+{"angle": -1.6148947037228343, "pan_raw": 67854, "recording_t": 6.788, "source": "position", "timestamp": "2026-06-03T14:30:34.428"}
+{"angle": -1.6148947037228343, "pan_raw": 67854, "recording_t": 6.788, "source": "position", "timestamp": "2026-06-03T14:30:34.428"}
+{"angle": -1.6330757010110624, "pan_raw": 68612, "recording_t": 6.788, "source": "position", "timestamp": "2026-06-03T14:30:34.428"}
+{"action": -0.08345328271389008, "angle": -1.6023742807881955, "detections": 0, "model_direction": "left", "recording_t": 6.788, "source": "model", "speed": -0.09447317264693536, "timestamp": "2026-06-03T14:30:34.428"}
+{"detections": 0, "frame_index": 35, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.08345328271389008, "model_direction": "left", "model_speed": -0.09447317264693536, "position_angle": -1.6330757010110624, "recording_t": 6.789, "source": "frame", "timestamp": "2026-06-03T14:30:34.449", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -1.6330757010110624, "pan_raw": 68612, "recording_t": 6.921, "source": "position", "timestamp": "2026-06-03T14:30:34.561"}
+{"angle": -1.6330757010110624, "pan_raw": 68612, "recording_t": 6.921, "source": "position", "timestamp": "2026-06-03T14:30:34.561"}
+{"angle": -1.6455481529766036, "pan_raw": 69132, "recording_t": 6.921, "source": "position", "timestamp": "2026-06-03T14:30:34.561"}
+{"angle": -1.6455481529766036, "pan_raw": 69132, "recording_t": 6.921, "source": "position", "timestamp": "2026-06-03T14:30:34.561"}
+{"action": -0.08216510713100433, "angle": -1.6330757010110624, "detections": 0, "model_direction": "left", "recording_t": 6.921, "source": "model", "speed": -0.09324236609534227, "timestamp": "2026-06-03T14:30:34.561"}
+{"detections": 0, "frame_index": 36, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.08216510713100433, "model_direction": "left", "model_speed": -0.09324236609534227, "position_angle": -1.6455481529766036, "recording_t": 6.922, "source": "frame", "timestamp": "2026-06-03T14:30:34.583", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -1.6455481529766036, "pan_raw": 69132, "recording_t": 7.054, "source": "position", "timestamp": "2026-06-03T14:30:34.694"}
+{"angle": -3.1373733354779283, "pan_raw": 131329, "recording_t": 7.054, "source": "position", "timestamp": "2026-06-03T14:30:34.694"}
+{"angle": -3.1373733354779283, "pan_raw": 131329, "recording_t": 7.054, "source": "position", "timestamp": "2026-06-03T14:30:34.694"}
+{"angle": -3.1373733354779283, "pan_raw": 131329, "recording_t": 7.054, "source": "position", "timestamp": "2026-06-03T14:30:34.694"}
+{"action": -0.0816417932510376, "angle": -1.6455481529766036, "detections": 0, "model_direction": "left", "recording_t": 7.055, "source": "model", "speed": -0.0920823088109118, "timestamp": "2026-06-03T14:30:34.694"}
+{"detections": 0, "frame_index": 37, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.0816417932510376, "model_direction": "left", "model_speed": -0.0920823088109118, "position_angle": -3.1373733354779283, "recording_t": 7.055, "source": "frame", "timestamp": "2026-06-03T14:30:34.715", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -3.1498937584125652, "pan_raw": 131851, "recording_t": 7.188, "source": "position", "timestamp": "2026-06-03T14:30:34.828"}
+{"angle": -3.1498937584125652, "pan_raw": 131851, "recording_t": 7.188, "source": "position", "timestamp": "2026-06-03T14:30:34.828"}
+{"angle": -3.1498937584125652, "pan_raw": 131851, "recording_t": 7.188, "source": "position", "timestamp": "2026-06-03T14:30:34.828"}
+{"action": -0.002805721014738083, "angle": -3.1373733354779283, "detections": 0, "model_direction": "left", "recording_t": 7.188, "source": "model", "speed": -0.08315465003129442, "timestamp": "2026-06-03T14:30:34.828"}
+{"detections": 0, "frame_index": 38, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.002805721014738083, "model_direction": "left", "model_speed": -0.08315465003129442, "position_angle": -3.1498937584125652, "recording_t": 7.188, "source": "frame", "timestamp": "2026-06-03T14:30:34.849", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -3.168098741185343, "pan_raw": 132610, "recording_t": 7.211, "source": "position", "timestamp": "2026-06-03T14:30:34.851"}
+{"angle": -3.168098741185343, "pan_raw": 132610, "recording_t": 7.321, "source": "position", "timestamp": "2026-06-03T14:30:34.961"}
+{"angle": -3.168098741185343, "pan_raw": 132610, "recording_t": 7.321, "source": "position", "timestamp": "2026-06-03T14:30:34.961"}
+{"angle": -3.180595178635434, "pan_raw": 133131, "recording_t": 7.321, "source": "position", "timestamp": "2026-06-03T14:30:34.961"}
+{"action": -0.0011902861297130585, "angle": -3.168098741185343, "detections": 0, "model_direction": "left", "recording_t": 7.321, "source": "model", "speed": -0.07495821364113629, "timestamp": "2026-06-03T14:30:34.961"}
+{"detections": 0, "frame_index": 39, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.0011902861297130585, "model_direction": "left", "model_speed": -0.07495821364113629, "position_angle": -3.180595178635434, "recording_t": 7.322, "source": "frame", "timestamp": "2026-06-03T14:30:34.982", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -3.180595178635434, "pan_raw": 133131, "recording_t": 7.345, "source": "position", "timestamp": "2026-06-03T14:30:34.985"}
+{"angle": -3.180595178635434, "pan_raw": 133131, "recording_t": 7.454, "source": "position", "timestamp": "2026-06-03T14:30:35.094"}
+{"angle": -3.198752190439114, "pan_raw": 133888, "recording_t": 7.454, "source": "position", "timestamp": "2026-06-03T14:30:35.094"}
+{"angle": -3.198752190439114, "pan_raw": 133888, "recording_t": 7.454, "source": "position", "timestamp": "2026-06-03T14:30:35.094"}
+{"action": -0.0005333125591278076, "angle": -3.180595178635434, "detections": 0, "model_direction": "left", "recording_t": 7.455, "source": "model", "speed": -0.06751572353293545, "timestamp": "2026-06-03T14:30:35.094"}
+{"detections": 0, "frame_index": 40, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": -0.0005333125591278076, "model_direction": "left", "model_speed": -0.06751572353293545, "position_angle": -3.198752190439114, "recording_t": 7.455, "source": "frame", "timestamp": "2026-06-03T14:30:35.116", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -3.198752190439114, "pan_raw": 133888, "recording_t": 7.478, "source": "position", "timestamp": "2026-06-03T14:30:35.118"}
+{"angle": -3.211272613373751, "pan_raw": 134410, "recording_t": 7.587, "source": "position", "timestamp": "2026-06-03T14:30:35.227"}
+{"angle": -3.211272613373751, "pan_raw": 134410, "recording_t": 7.587, "source": "position", "timestamp": "2026-06-03T14:30:35.227"}
+{"angle": -3.211272613373751, "pan_raw": 134410, "recording_t": 7.588, "source": "position", "timestamp": "2026-06-03T14:30:35.227"}
+{"action": 0.00042130425572395325, "angle": -3.198752190439114, "detections": 0, "model_direction": "left", "recording_t": 7.588, "source": "model", "speed": -0.0607220207540695, "timestamp": "2026-06-03T14:30:35.228"}
+{"detections": 0, "frame_index": 41, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": 0.00042130425572395325, "model_direction": "left", "model_speed": -0.0607220207540695, "position_angle": -3.211272613373751, "recording_t": 7.588, "source": "frame", "timestamp": "2026-06-03T14:30:35.249", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -4.7031937378132715, "pan_raw": 196611, "recording_t": 7.721, "source": "position", "timestamp": "2026-06-03T14:30:35.361"}
+{"angle": -4.7031937378132715, "pan_raw": 196611, "recording_t": 7.721, "source": "position", "timestamp": "2026-06-03T14:30:35.361"}
+{"angle": -4.7031937378132715, "pan_raw": 196611, "recording_t": 7.721, "source": "position", "timestamp": "2026-06-03T14:30:35.361"}
+{"angle": -4.71569017526336, "pan_raw": 197132, "recording_t": 7.721, "source": "position", "timestamp": "2026-06-03T14:30:35.361"}
+{"action": 0.0010795705020427704, "angle": -3.211272613373751, "detections": 0, "model_direction": "left", "recording_t": 7.721, "source": "model", "speed": -0.054541861628458276, "timestamp": "2026-06-03T14:30:35.361"}
+{"detections": 0, "frame_index": 42, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": 0.0010795705020427704, "model_direction": "left", "model_speed": -0.054541861628458276, "position_angle": -4.71569017526336, "recording_t": 7.722, "source": "frame", "timestamp": "2026-06-03T14:30:35.383", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -4.71569017526336, "pan_raw": 197132, "recording_t": 7.854, "source": "position", "timestamp": "2026-06-03T14:30:35.494"}
+{"angle": -4.71569017526336, "pan_raw": 197132, "recording_t": 7.855, "source": "position", "timestamp": "2026-06-03T14:30:35.494"}
+{"angle": -4.73384718706704, "pan_raw": 197889, "recording_t": 7.855, "source": "position", "timestamp": "2026-06-03T14:30:35.495"}
+{"angle": -4.73384718706704, "pan_raw": 197889, "recording_t": 7.855, "source": "position", "timestamp": "2026-06-03T14:30:35.495"}
+{"action": 0.07899661362171173, "angle": -4.71569017526336, "detections": 0, "model_direction": "left", "recording_t": 7.855, "source": "model", "speed": -0.04118801410344128, "timestamp": "2026-06-03T14:30:35.495"}
+{"detections": 0, "frame_index": 43, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": 0.07899661362171173, "model_direction": "left", "model_speed": -0.04118801410344128, "position_angle": -4.73384718706704, "recording_t": 7.855, "source": "frame", "timestamp": "2026-06-03T14:30:35.516", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -4.73384718706704, "pan_raw": 197889, "recording_t": 7.987, "source": "position", "timestamp": "2026-06-03T14:30:35.627"}
+{"angle": -4.746367610001679, "pan_raw": 198411, "recording_t": 7.987, "source": "position", "timestamp": "2026-06-03T14:30:35.627"}
+{"angle": -4.746367610001679, "pan_raw": 198411, "recording_t": 7.988, "source": "position", "timestamp": "2026-06-03T14:30:35.628"}
+{"angle": -4.746367610001679, "pan_raw": 198411, "recording_t": 7.988, "source": "position", "timestamp": "2026-06-03T14:30:35.628"}
+{"action": 0.07992851734161377, "angle": -4.73384718706704, "detections": 0, "model_direction": "left", "recording_t": 7.988, "source": "model", "speed": -0.029076360958935774, "timestamp": "2026-06-03T14:30:35.628"}
+{"detections": 0, "frame_index": 44, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": 0.07992851734161377, "model_direction": "left", "model_speed": -0.029076360958935774, "position_angle": -4.746367610001679, "recording_t": 7.988, "source": "frame", "timestamp": "2026-06-03T14:30:35.649", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -4.764548607289908, "pan_raw": 199169, "recording_t": 8.12, "source": "position", "timestamp": "2026-06-03T14:30:35.760"}
+{"angle": -4.764548607289908, "pan_raw": 199169, "recording_t": 8.12, "source": "position", "timestamp": "2026-06-03T14:30:35.760"}
+{"angle": -4.764548607289908, "pan_raw": 199169, "recording_t": 8.12, "source": "position", "timestamp": "2026-06-03T14:30:35.760"}
+{"action": 0.08057114481925964, "angle": -4.746367610001679, "detections": 0, "model_direction": "left", "recording_t": 8.121, "source": "model", "speed": -0.018111610381116233, "timestamp": "2026-06-03T14:30:35.761"}
+{"detections": 0, "frame_index": 45, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": 0.08057114481925964, "model_direction": "left", "model_speed": -0.018111610381116233, "position_angle": -4.764548607289908, "recording_t": 8.121, "source": "frame", "timestamp": "2026-06-03T14:30:35.781", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -4.777045044739997, "pan_raw": 199690, "recording_t": 8.143, "source": "position", "timestamp": "2026-06-03T14:30:35.783"}
+{"angle": -4.777045044739997, "pan_raw": 199690, "recording_t": 8.253, "source": "position", "timestamp": "2026-06-03T14:30:35.893"}
+{"angle": -4.777045044739997, "pan_raw": 199690, "recording_t": 8.254, "source": "position", "timestamp": "2026-06-03T14:30:35.894"}
+{"angle": -4.7952500275127745, "pan_raw": 200449, "recording_t": 8.254, "source": "position", "timestamp": "2026-06-03T14:30:35.894"}
+{"angle": -4.7952500275127745, "pan_raw": 200449, "recording_t": 8.254, "source": "position", "timestamp": "2026-06-03T14:30:35.894"}
+{"action": 0.08214563131332397, "angle": -4.777045044739997, "detections": 0, "model_direction": "left", "recording_t": 8.254, "source": "model", "speed": -0.008085886211672211, "timestamp": "2026-06-03T14:30:35.894"}
+{"detections": 0, "frame_index": 46, "match_status": "MATCH: model LEFT = VISCA LEFT", "model_action": 0.08214563131332397, "model_direction": "left", "model_speed": -0.008085886211672211, "position_angle": -4.7952500275127745, "recording_t": 8.254, "source": "frame", "timestamp": "2026-06-03T14:30:35.916", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -6.281342679206859, "pan_raw": 262407, "recording_t": 8.388, "source": "position", "timestamp": "2026-06-03T14:30:36.028"}
+{"angle": -6.281342679206859, "pan_raw": 262407, "recording_t": 8.388, "source": "position", "timestamp": "2026-06-03T14:30:36.028"}
+{"angle": -6.281342679206859, "pan_raw": 262407, "recording_t": 8.388, "source": "position", "timestamp": "2026-06-03T14:30:36.028"}
+{"action": 0.08308008313179016, "angle": -4.7952500275127745, "detections": 0, "model_direction": "right", "recording_t": 8.388, "source": "model", "speed": 0.0010307107226740254, "timestamp": "2026-06-03T14:30:36.028"}
+{"detections": 0, "frame_index": 47, "match_status": "MISMATCH: model RIGHT but VISCA LEFT", "model_action": 0.08308008313179016, "model_direction": "right", "model_speed": 0.0010307107226740254, "position_angle": -6.281342679206859, "recording_t": 8.388, "source": "frame", "timestamp": "2026-06-03T14:30:36.049", "visca_direction": "left", "visca_speed": -0.0261462277173996}
+{"angle": -6.299595632948736, "pan_raw": 263168, "recording_t": 8.411, "source": "position", "timestamp": "2026-06-03T14:30:36.051"}
+{"match_status": "MATCH: model RIGHT = VISCA RIGHT", "recording_t": 8.521, "source": "visca", "speed": 0.0010307107226740254, "speed_hex": "03", "timestamp": "2026-06-03T14:30:36.161", "visca_direction": "right"}
+{"angle": -6.299595632948736, "pan_raw": 263168, "recording_t": 8.521, "source": "position", "timestamp": "2026-06-03T14:30:36.161"}
+{"angle": -6.299595632948736, "pan_raw": 263168, "recording_t": 8.521, "source": "position", "timestamp": "2026-06-03T14:30:36.161"}
+{"angle": -6.311996128460629, "pan_raw": 263685, "recording_t": 8.521, "source": "position", "timestamp": "2026-06-03T14:30:36.161"}
+{"action": 0.1150844395160675, "angle": -6.299595632948736, "detections": 0, "model_direction": "right", "recording_t": 8.521, "source": "model", "speed": 0.012436083602013375, "timestamp": "2026-06-03T14:30:36.161"}
+{"detections": 0, "frame_index": 48, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.1150844395160675, "model_direction": "right", "model_speed": 0.012436083602013375, "position_angle": -6.311996128460629, "recording_t": 8.521, "source": "frame", "timestamp": "2026-06-03T14:30:36.182", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -6.311996128460629, "pan_raw": 263685, "recording_t": 8.545, "source": "position", "timestamp": "2026-06-03T14:30:36.185"}
+{"angle": -6.311996128460629, "pan_raw": 263685, "recording_t": 8.654, "source": "position", "timestamp": "2026-06-03T14:30:36.294"}
+{"angle": -6.318304310897046, "pan_raw": 263948, "recording_t": 8.654, "source": "position", "timestamp": "2026-06-03T14:30:36.294"}
+{"angle": -6.318304310897046, "pan_raw": 263948, "recording_t": 8.654, "source": "position", "timestamp": "2026-06-03T14:30:36.294"}
+{"action": 0.11525487899780273, "angle": -6.311996128460629, "detections": 0, "model_direction": "right", "recording_t": 8.654, "source": "model", "speed": 0.02271796314159231, "timestamp": "2026-06-03T14:30:36.294"}
+{"detections": 0, "frame_index": 49, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.11525487899780273, "model_direction": "right", "model_speed": 0.02271796314159231, "position_angle": -6.318304310897046, "recording_t": 8.655, "source": "frame", "timestamp": "2026-06-03T14:30:36.315", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -6.318304310897046, "pan_raw": 263948, "recording_t": 8.677, "source": "position", "timestamp": "2026-06-03T14:30:36.317"}
+{"angle": -6.32415676912703, "pan_raw": 264192, "recording_t": 8.788, "source": "position", "timestamp": "2026-06-03T14:30:36.428"}
+{"angle": -6.32415676912703, "pan_raw": 264192, "recording_t": 8.789, "source": "position", "timestamp": "2026-06-03T14:30:36.429"}
+{"angle": -6.32415676912703, "pan_raw": 264192, "recording_t": 8.789, "source": "position", "timestamp": "2026-06-03T14:30:36.429"}
+{"action": 0.11534160375595093, "angle": -6.318304310897046, "detections": 0, "model_direction": "right", "recording_t": 8.789, "source": "model", "speed": 0.031980327203028173, "timestamp": "2026-06-03T14:30:36.429"}
+{"detections": 0, "frame_index": 50, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.11534160375595093, "model_direction": "right", "model_speed": 0.031980327203028173, "position_angle": -6.32415676912703, "recording_t": 8.789, "source": "frame", "timestamp": "2026-06-03T14:30:36.449", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -6.318136412505202, "pan_raw": 263941, "recording_t": 8.811, "source": "position", "timestamp": "2026-06-03T14:30:36.451"}
+{"angle": -6.318136412505202, "pan_raw": 263941, "recording_t": 8.921, "source": "position", "timestamp": "2026-06-03T14:30:36.561"}
+{"angle": -6.318136412505202, "pan_raw": 263941, "recording_t": 8.921, "source": "position", "timestamp": "2026-06-03T14:30:36.561"}
+{"angle": -6.318136412505202, "pan_raw": 263941, "recording_t": 8.921, "source": "position", "timestamp": "2026-06-03T14:30:36.561"}
+{"action": 0.11533927917480469, "angle": -6.318136412505202, "detections": 0, "model_direction": "right", "recording_t": 8.921, "source": "model", "speed": 0.040316222400205826, "timestamp": "2026-06-03T14:30:36.561"}
+{"detections": 0, "frame_index": 51, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.11533927917480469, "model_direction": "right", "model_speed": 0.040316222400205826, "position_angle": -6.318136412505202, "recording_t": 8.921, "source": "frame", "timestamp": "2026-06-03T14:30:36.581", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -6.305879829900604, "pan_raw": 263430, "recording_t": 8.943, "source": "position", "timestamp": "2026-06-03T14:30:36.583"}
+{"angle": -6.305879829900604, "pan_raw": 263430, "recording_t": 9.054, "source": "position", "timestamp": "2026-06-03T14:30:36.694"}
+{"angle": -6.293455348904162, "pan_raw": 262912, "recording_t": 9.054, "source": "position", "timestamp": "2026-06-03T14:30:36.694"}
+{"angle": -6.293455348904162, "pan_raw": 262912, "recording_t": 9.054, "source": "position", "timestamp": "2026-06-03T14:30:36.694"}
+{"action": 0.11517083644866943, "angle": -6.305879829900604, "detections": 0, "model_direction": "right", "recording_t": 9.055, "source": "model", "speed": 0.04780168380505219, "timestamp": "2026-06-03T14:30:36.695"}
+{"detections": 0, "frame_index": 52, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.11517083644866943, "model_direction": "right", "model_speed": 0.04780168380505219, "position_angle": -6.293455348904162, "recording_t": 9.055, "source": "frame", "timestamp": "2026-06-03T14:30:36.716", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -6.293455348904162, "pan_raw": 262912, "recording_t": 9.188, "source": "position", "timestamp": "2026-06-03T14:30:36.827"}
+{"angle": -6.293455348904162, "pan_raw": 262912, "recording_t": 9.188, "source": "position", "timestamp": "2026-06-03T14:30:36.828"}
+{"angle": -6.2751784096777365, "pan_raw": 262150, "recording_t": 9.188, "source": "position", "timestamp": "2026-06-03T14:30:36.828"}
+{"angle": -6.2751784096777365, "pan_raw": 262150, "recording_t": 9.188, "source": "position", "timestamp": "2026-06-03T14:30:36.828"}
+{"action": 0.11500000953674316, "angle": -6.293455348904162, "detections": 0, "model_direction": "right", "recording_t": 9.188, "source": "model", "speed": 0.05452151637822129, "timestamp": "2026-06-03T14:30:36.828"}
+{"detections": 0, "frame_index": 53, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.11500000953674316, "model_direction": "right", "model_speed": 0.05452151637822129, "position_angle": -6.2751784096777365, "recording_t": 9.188, "source": "frame", "timestamp": "2026-06-03T14:30:36.850", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -6.2751784096777365, "pan_raw": 262150, "recording_t": 9.321, "source": "position", "timestamp": "2026-06-03T14:30:36.961"}
+{"angle": -4.7832812707227665, "pan_raw": 199950, "recording_t": 9.321, "source": "position", "timestamp": "2026-06-03T14:30:36.961"}
+{"angle": -4.7832812707227665, "pan_raw": 199950, "recording_t": 9.321, "source": "position", "timestamp": "2026-06-03T14:30:36.961"}
+{"angle": -4.770856789726325, "pan_raw": 199432, "recording_t": 9.322, "source": "position", "timestamp": "2026-06-03T14:30:36.961"}
+{"action": 0.11474880576133728, "angle": -6.2751784096777365, "detections": 0, "model_direction": "right", "recording_t": 9.322, "source": "model", "speed": 0.06054424531653289, "timestamp": "2026-06-03T14:30:36.962"}
+{"detections": 0, "frame_index": 54, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.11474880576133728, "model_direction": "right", "model_speed": 0.06054424531653289, "position_angle": -4.770856789726325, "recording_t": 9.322, "source": "frame", "timestamp": "2026-06-03T14:30:36.982", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -4.770856789726325, "pan_raw": 199432, "recording_t": 9.454, "source": "position", "timestamp": "2026-06-03T14:30:37.094"}
+{"angle": -4.770856789726325, "pan_raw": 199432, "recording_t": 9.454, "source": "position", "timestamp": "2026-06-03T14:30:37.094"}
+{"angle": -4.752579850499899, "pan_raw": 198670, "recording_t": 9.454, "source": "position", "timestamp": "2026-06-03T14:30:37.094"}
+{"angle": -4.752579850499899, "pan_raw": 198670, "recording_t": 9.454, "source": "position", "timestamp": "2026-06-03T14:30:37.094"}
+{"action": 0.0818280577659607, "angle": -4.770856789726325, "detections": 0, "model_direction": "right", "recording_t": 9.455, "source": "model", "speed": 0.06267262656147567, "timestamp": "2026-06-03T14:30:37.095"}
+{"detections": 0, "frame_index": 55, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.0818280577659607, "model_direction": "right", "model_speed": 0.06267262656147567, "position_angle": -4.752579850499899, "recording_t": 9.455, "source": "frame", "timestamp": "2026-06-03T14:30:37.116", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -4.752579850499899, "pan_raw": 198670, "recording_t": 9.587, "source": "position", "timestamp": "2026-06-03T14:30:37.227"}
+{"angle": -4.740203340472556, "pan_raw": 198154, "recording_t": 9.587, "source": "position", "timestamp": "2026-06-03T14:30:37.227"}
+{"angle": -4.740203340472556, "pan_raw": 198154, "recording_t": 9.588, "source": "position", "timestamp": "2026-06-03T14:30:37.227"}
+{"action": 0.0808899998664856, "angle": -4.752579850499899, "detections": 0, "model_direction": "right", "recording_t": 9.588, "source": "model", "speed": 0.06449436389197666, "timestamp": "2026-06-03T14:30:37.228"}
+{"detections": 0, "frame_index": 56, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.0808899998664856, "model_direction": "right", "model_speed": 0.06449436389197666, "position_angle": -4.740203340472556, "recording_t": 9.588, "source": "frame", "timestamp": "2026-06-03T14:30:37.249", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -4.740203340472556, "pan_raw": 198154, "recording_t": 9.611, "source": "position", "timestamp": "2026-06-03T14:30:37.251"}
+{"angle": -4.727682917537918, "pan_raw": 197632, "recording_t": 9.72, "source": "position", "timestamp": "2026-06-03T14:30:37.360"}
+{"angle": -4.727682917537918, "pan_raw": 197632, "recording_t": 9.721, "source": "position", "timestamp": "2026-06-03T14:30:37.361"}
+{"angle": -4.727682917537918, "pan_raw": 197632, "recording_t": 9.721, "source": "position", "timestamp": "2026-06-03T14:30:37.361"}
+{"action": 0.08025474846363068, "angle": -4.740203340472556, "detections": 0, "model_direction": "right", "recording_t": 9.721, "source": "model", "speed": 0.06607040234914206, "timestamp": "2026-06-03T14:30:37.361"}
+{"angle": -4.70947793476514, "pan_raw": 196873, "recording_t": 9.721, "source": "position", "timestamp": "2026-06-03T14:30:37.361"}
+{"detections": 0, "frame_index": 57, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.08025474846363068, "model_direction": "right", "model_speed": 0.06607040234914206, "position_angle": -4.70947793476514, "recording_t": 9.721, "source": "frame", "timestamp": "2026-06-03T14:30:37.382", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -4.70947793476514, "pan_raw": 196873, "recording_t": 9.854, "source": "position", "timestamp": "2026-06-03T14:30:37.494"}
+{"angle": -4.70947793476514, "pan_raw": 196873, "recording_t": 9.855, "source": "position", "timestamp": "2026-06-03T14:30:37.494"}
+{"angle": -3.223313326617408, "pan_raw": 134912, "recording_t": 9.855, "source": "position", "timestamp": "2026-06-03T14:30:37.495"}
+{"action": 0.07867774367332458, "angle": -4.70947793476514, "detections": 0, "model_direction": "right", "recording_t": 9.855, "source": "model", "speed": 0.06733113648156032, "timestamp": "2026-06-03T14:30:37.495"}
+{"detections": 0, "frame_index": 58, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.07867774367332458, "model_direction": "right", "model_speed": 0.06733113648156032, "position_angle": -3.223313326617408, "recording_t": 9.855, "source": "frame", "timestamp": "2026-06-03T14:30:37.516", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -3.223313326617408, "pan_raw": 134912, "recording_t": 9.878, "source": "position", "timestamp": "2026-06-03T14:30:37.518"}
+{"angle": -3.223313326617408, "pan_raw": 134912, "recording_t": 9.987, "source": "position", "timestamp": "2026-06-03T14:30:37.627"}
+{"angle": -3.2051563148137276, "pan_raw": 134155, "recording_t": 9.987, "source": "position", "timestamp": "2026-06-03T14:30:37.627"}
+{"angle": -3.2051563148137276, "pan_raw": 134155, "recording_t": 9.987, "source": "position", "timestamp": "2026-06-03T14:30:37.627"}
+{"action": 0.0017126165330410004, "angle": -3.223313326617408, "detections": 0, "model_direction": "right", "recording_t": 9.987, "source": "model", "speed": 0.06076928448670839, "timestamp": "2026-06-03T14:30:37.627"}
+{"angle": -3.2051563148137276, "pan_raw": 134155, "recording_t": 9.988, "source": "position", "timestamp": "2026-06-03T14:30:37.627"}
+{"detections": 0, "frame_index": 59, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.0017126165330410004, "model_direction": "right", "model_speed": 0.06076928448670839, "position_angle": -3.2051563148137276, "recording_t": 9.988, "source": "frame", "timestamp": "2026-06-03T14:30:37.649", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -3.192635891879089, "pan_raw": 133633, "recording_t": 10.12, "source": "position", "timestamp": "2026-06-03T14:30:37.760"}
+{"angle": -3.192635891879089, "pan_raw": 133633, "recording_t": 10.121, "source": "position", "timestamp": "2026-06-03T14:30:37.761"}
+{"angle": -3.192635891879089, "pan_raw": 133633, "recording_t": 10.121, "source": "position", "timestamp": "2026-06-03T14:30:37.761"}
+{"angle": -3.174382938137212, "pan_raw": 132872, "recording_t": 10.121, "source": "position", "timestamp": "2026-06-03T14:30:37.761"}
+{"action": 0.0007580295205116272, "angle": -3.2051563148137276, "detections": 0, "model_direction": "right", "recording_t": 10.121, "source": "model", "speed": 0.05476815899008871, "timestamp": "2026-06-03T14:30:37.761"}
+{"detections": 0, "frame_index": 60, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": 0.0007580295205116272, "model_direction": "right", "model_speed": 0.05476815899008871, "position_angle": -3.174382938137212, "recording_t": 10.121, "source": "frame", "timestamp": "2026-06-03T14:30:37.782", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -3.174382938137212, "pan_raw": 132872, "recording_t": 10.254, "source": "position", "timestamp": "2026-06-03T14:30:37.894"}
+{"angle": -3.174382938137212, "pan_raw": 132872, "recording_t": 10.254, "source": "position", "timestamp": "2026-06-03T14:30:37.894"}
+{"angle": -3.1561299843953368, "pan_raw": 132111, "recording_t": 10.254, "source": "position", "timestamp": "2026-06-03T14:30:37.894"}
+{"action": -0.0008599124848842621, "angle": -3.174382938137212, "detections": 0, "model_direction": "right", "recording_t": 10.254, "source": "model", "speed": 0.049205351842591415, "timestamp": "2026-06-03T14:30:37.894"}
+{"detections": 0, "frame_index": 61, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": -0.0008599124848842621, "model_direction": "right", "model_speed": 0.049205351842591415, "position_angle": -3.1561299843953368, "recording_t": 10.255, "source": "frame", "timestamp": "2026-06-03T14:30:37.914", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -3.1561299843953368, "pan_raw": 132111, "recording_t": 10.277, "source": "position", "timestamp": "2026-06-03T14:30:37.916"}
+{"angle": -3.1561299843953368, "pan_raw": 132111, "recording_t": 10.389, "source": "position", "timestamp": "2026-06-03T14:30:38.029"}
+{"angle": -3.1437294888834426, "pan_raw": 131594, "recording_t": 10.389, "source": "position", "timestamp": "2026-06-03T14:30:38.029"}
+{"angle": -3.1437294888834426, "pan_raw": 131594, "recording_t": 10.389, "source": "position", "timestamp": "2026-06-03T14:30:38.029"}
+{"action": -0.0018195658922195435, "angle": -3.1561299843953368, "detections": 0, "model_direction": "right", "recording_t": 10.389, "source": "model", "speed": 0.04410286006911032, "timestamp": "2026-06-03T14:30:38.029"}
+{"detections": 0, "frame_index": 62, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": -0.0018195658922195435, "model_direction": "right", "model_speed": 0.04410286006911032, "position_angle": -3.1437294888834426, "recording_t": 10.389, "source": "frame", "timestamp": "2026-06-03T14:30:38.050", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -3.1437294888834426, "pan_raw": 131594, "recording_t": 10.521, "source": "position", "timestamp": "2026-06-03T14:30:38.161"}
+{"angle": -3.131209065948804, "pan_raw": 131072, "recording_t": 10.521, "source": "position", "timestamp": "2026-06-03T14:30:38.161"}
+{"angle": -3.131209065948804, "pan_raw": 131072, "recording_t": 10.521, "source": "position", "timestamp": "2026-06-03T14:30:38.161"}
+{"angle": -3.131209065948804, "pan_raw": 131072, "recording_t": 10.522, "source": "position", "timestamp": "2026-06-03T14:30:38.161"}
+{"action": -0.0024715326726436615, "angle": -3.1437294888834426, "detections": 0, "model_direction": "right", "recording_t": 10.522, "source": "model", "speed": 0.039445420794934925, "timestamp": "2026-06-03T14:30:38.162"}
+{"detections": 0, "frame_index": 63, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": -0.0024715326726436615, "model_direction": "right", "model_speed": 0.039445420794934925, "position_angle": -3.131209065948804, "recording_t": 10.522, "source": "frame", "timestamp": "2026-06-03T14:30:38.185", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -1.639383883447481, "pan_raw": 68875, "recording_t": 10.655, "source": "position", "timestamp": "2026-06-03T14:30:38.295"}
+{"angle": -1.639383883447481, "pan_raw": 68875, "recording_t": 10.655, "source": "position", "timestamp": "2026-06-03T14:30:38.295"}
+{"angle": -1.639383883447481, "pan_raw": 68875, "recording_t": 10.655, "source": "position", "timestamp": "2026-06-03T14:30:38.295"}
+{"angle": -1.6268874459973919, "pan_raw": 68354, "recording_t": 10.655, "source": "position", "timestamp": "2026-06-03T14:30:38.295"}
+{"action": -0.0031297579407691956, "angle": -3.131209065948804, "detections": 0, "model_direction": "right", "recording_t": 10.655, "source": "model", "speed": 0.03518790292136451, "timestamp": "2026-06-03T14:30:38.295"}
+{"detections": 0, "frame_index": 64, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": -0.0031297579407691956, "model_direction": "right", "model_speed": 0.03518790292136451, "position_angle": -1.6268874459973919, "recording_t": 10.656, "source": "frame", "timestamp": "2026-06-03T14:30:38.324", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -1.6268874459973919, "pan_raw": 68354, "recording_t": 10.791, "source": "position", "timestamp": "2026-06-03T14:30:38.431"}
+{"angle": -1.6268874459973919, "pan_raw": 68354, "recording_t": 10.791, "source": "position", "timestamp": "2026-06-03T14:30:38.431"}
+{"angle": -1.6086584777400645, "pan_raw": 67594, "recording_t": 10.791, "source": "position", "timestamp": "2026-06-03T14:30:38.431"}
+{"angle": -1.6086584777400645, "pan_raw": 67594, "recording_t": 10.791, "source": "position", "timestamp": "2026-06-03T14:30:38.431"}
+{"angle": -1.6086584777400645, "pan_raw": 67594, "recording_t": 10.923, "source": "position", "timestamp": "2026-06-03T14:30:38.563"}
+{"action": -0.08242473006248474, "angle": -1.6268874459973919, "detections": 0, "model_direction": "right", "recording_t": 10.923, "source": "model", "speed": 0.02342663962297959, "timestamp": "2026-06-03T14:30:38.563"}
+{"detections": 0, "frame_index": 65, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": -0.08242473006248474, "model_direction": "right", "model_speed": 0.02342663962297959, "position_angle": -1.6086584777400645, "recording_t": 10.924, "source": "frame", "timestamp": "2026-06-03T14:30:38.596", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -1.5961380548054258, "pan_raw": 67072, "recording_t": 10.959, "source": "position", "timestamp": "2026-06-03T14:30:38.599"}
+{"angle": -1.5961380548054258, "pan_raw": 67072, "recording_t": 10.96, "source": "position", "timestamp": "2026-06-03T14:30:38.600"}
+{"angle": -1.5961380548054258, "pan_raw": 67072, "recording_t": 10.96, "source": "position", "timestamp": "2026-06-03T14:30:38.600"}
+{"angle": -1.5780050284862952, "pan_raw": 66316, "recording_t": 11.057, "source": "position", "timestamp": "2026-06-03T14:30:38.697"}
+{"angle": -1.5780050284862952, "pan_raw": 66316, "recording_t": 11.058, "source": "position", "timestamp": "2026-06-03T14:30:38.698"}
+{"angle": -1.5780050284862952, "pan_raw": 66316, "recording_t": 11.058, "source": "position", "timestamp": "2026-06-03T14:30:38.698"}
+{"action": -0.08318959176540375, "angle": -1.6086584777400645, "detections": 0, "model_direction": "right", "recording_t": 11.058, "source": "model", "speed": 0.012765016484141257, "timestamp": "2026-06-03T14:30:38.698"}
+{"detections": 0, "frame_index": 66, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": -0.08318959176540375, "model_direction": "right", "model_speed": 0.012765016484141257, "position_angle": -1.5780050284862952, "recording_t": 11.059, "source": "frame", "timestamp": "2026-06-03T14:30:38.732", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -1.5654846055516565, "pan_raw": 65794, "recording_t": 11.096, "source": "position", "timestamp": "2026-06-03T14:30:38.736"}
+{"angle": -1.5654846055516565, "pan_raw": 65794, "recording_t": 11.19, "source": "position", "timestamp": "2026-06-03T14:30:38.830"}
+{"angle": -1.5654846055516565, "pan_raw": 65794, "recording_t": 11.191, "source": "position", "timestamp": "2026-06-03T14:30:38.831"}
+{"angle": -0.07365942305033357, "pan_raw": 3597, "recording_t": 11.191, "source": "position", "timestamp": "2026-06-03T14:30:38.831"}
+{"angle": -0.07365942305033357, "pan_raw": 3597, "recording_t": 11.191, "source": "position", "timestamp": "2026-06-03T14:30:38.831"}
+{"angle": -0.07365942305033357, "pan_raw": 3597, "recording_t": 11.324, "source": "position", "timestamp": "2026-06-03T14:30:38.964"}
+{"angle": -0.061186971084794095, "pan_raw": 3077, "recording_t": 11.324, "source": "position", "timestamp": "2026-06-03T14:30:38.964"}
+{"action": -0.08371490240097046, "angle": -1.5961380548054258, "detections": 0, "model_direction": "right", "recording_t": 11.324, "source": "model", "speed": 0.0031170245956300847, "timestamp": "2026-06-03T14:30:38.964"}
+{"detections": 0, "frame_index": 67, "match_status": "MATCH: model RIGHT = VISCA RIGHT", "model_action": -0.08371490240097046, "model_direction": "right", "model_speed": 0.0031170245956300847, "position_angle": -0.061186971084794095, "recording_t": 11.325, "source": "frame", "timestamp": "2026-06-03T14:30:39.002", "visca_direction": "right", "visca_speed": 0.0010307107226740254}
+{"angle": -0.061186971084794095, "pan_raw": 3077, "recording_t": 11.367, "source": "position", "timestamp": "2026-06-03T14:30:39.007"}
+{"angle": -0.061186971084794095, "pan_raw": 3077, "recording_t": 11.368, "source": "position", "timestamp": "2026-06-03T14:30:39.008"}

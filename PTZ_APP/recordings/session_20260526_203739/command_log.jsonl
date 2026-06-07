@@ -1,0 +1,839 @@
+{"event": "start", "fps": 15.000015, "height": 1080, "recording_t": 0.0, "source": "record", "t": 290.846, "timestamp": "2026-05-26T20:37:39.531", "video": "video.mp4", "width": 1920}
+{"angle": -22.024887056586053, "pan_raw": 918785, "recording_t": 0.001, "source": "position", "t": 290.847, "timestamp": "2026-05-26T20:37:39.532"}
+{"angle": -22.024887056586053, "pan_raw": 918785, "recording_t": 0.107, "source": "position", "t": 290.953, "timestamp": "2026-05-26T20:37:39.638"}
+{"angle": -22.024887056586053, "pan_raw": 918785, "recording_t": 0.108, "source": "position", "t": 290.954, "timestamp": "2026-05-26T20:37:39.639"}
+{"angle": -22.043451821627066, "pan_raw": 919559, "recording_t": 0.108, "source": "position", "t": 290.954, "timestamp": "2026-05-26T20:37:39.639"}
+{"action": -0.2452881634235382, "angle": -22.024887056586053, "detections": 0, "norm_yaw": -0.5506221764146513, "recording_t": 0.108, "source": "model", "speed": -0.15858723582430595, "t": 290.954, "timestamp": "2026-05-26T20:37:39.639"}
+{"angle": -22.043451821627066, "pan_raw": 919559, "recording_t": 0.241, "source": "position", "t": 291.087, "timestamp": "2026-05-26T20:37:39.772"}
+{"angle": -22.061944630214434, "pan_raw": 920330, "recording_t": 0.241, "source": "position", "t": 291.087, "timestamp": "2026-05-26T20:37:39.772"}
+{"angle": -22.061944630214434, "pan_raw": 920330, "recording_t": 0.241, "source": "position", "t": 291.087, "timestamp": "2026-05-26T20:37:39.772"}
+{"action": -0.24550479650497437, "angle": -22.043451821627066, "detections": 0, "norm_yaw": -0.5510862955406767, "recording_t": 0.241, "source": "model", "speed": -0.1672789918923728, "t": 291.087, "timestamp": "2026-05-26T20:37:39.773"}
+{"angle": -22.061944630214434, "pan_raw": 920330, "recording_t": 0.257, "source": "position", "t": 291.103, "timestamp": "2026-05-26T20:37:39.788"}
+{"angle": -22.086289897031783, "pan_raw": 921345, "recording_t": 0.375, "source": "position", "t": 291.221, "timestamp": "2026-05-26T20:37:39.906"}
+{"angle": -22.086289897031783, "pan_raw": 921345, "recording_t": 0.376, "source": "position", "t": 291.222, "timestamp": "2026-05-26T20:37:39.907"}
+{"angle": -22.086289897031783, "pan_raw": 921345, "recording_t": 0.376, "source": "position", "t": 291.222, "timestamp": "2026-05-26T20:37:39.907"}
+{"action": -0.24572059512138367, "angle": -22.061944630214434, "detections": 0, "norm_yaw": -0.5515486157553608, "recording_t": 0.376, "source": "model", "speed": -0.1751231522152739, "t": 291.222, "timestamp": "2026-05-26T20:37:39.907"}
+{"angle": -23.572262621303125, "pan_raw": 983561, "recording_t": 0.39, "source": "position", "t": 291.236, "timestamp": "2026-05-26T20:37:39.921"}
+{"angle": -23.572262621303125, "pan_raw": 983561, "recording_t": 0.508, "source": "position", "t": 291.354, "timestamp": "2026-05-26T20:37:40.039"}
+{"angle": -23.572262621303125, "pan_raw": 983561, "recording_t": 0.508, "source": "position", "t": 291.354, "timestamp": "2026-05-26T20:37:40.039"}
+{"angle": -23.572262621303125, "pan_raw": 984332, "recording_t": 0.509, "source": "position", "t": 291.354, "timestamp": "2026-05-26T20:37:40.040"}
+{"angle": -23.572262621303125, "pan_raw": 984332, "recording_t": 0.642, "source": "position", "t": 291.488, "timestamp": "2026-05-26T20:37:40.173"}
+{"action": -0.2637587785720825, "angle": -23.572262621303125, "detections": 0, "norm_yaw": -0.5893065655325781, "recording_t": 0.643, "source": "model", "speed": -0.18398671485095475, "t": 291.489, "timestamp": "2026-05-26T20:37:40.174"}
+{"angle": -23.572262621303125, "pan_raw": 984332, "recording_t": 0.657, "source": "position", "t": 291.502, "timestamp": "2026-05-26T20:37:40.188"}
+{"angle": -23.572262621303125, "pan_raw": 985350, "recording_t": 0.657, "source": "position", "t": 291.503, "timestamp": "2026-05-26T20:37:40.188"}
+{"angle": -23.572262621303125, "pan_raw": 985350, "recording_t": 0.657, "source": "position", "t": 291.503, "timestamp": "2026-05-26T20:37:40.188"}
+{"action": -0.2637587785720825, "angle": -23.572262621303125, "detections": 0, "norm_yaw": -0.5893065655325781, "recording_t": 0.657, "source": "model", "speed": -0.19196392122306755, "t": 291.503, "timestamp": "2026-05-26T20:37:40.188"}
+{"angle": -23.572262621303125, "pan_raw": 985350, "recording_t": 0.776, "source": "position", "t": 291.622, "timestamp": "2026-05-26T20:37:40.307"}
+{"angle": -23.572262621303125, "pan_raw": 986126, "recording_t": 0.776, "source": "position", "t": 291.622, "timestamp": "2026-05-26T20:37:40.307"}
+{"angle": -23.572262621303125, "pan_raw": 986126, "recording_t": 0.776, "source": "position", "t": 291.622, "timestamp": "2026-05-26T20:37:40.307"}
+{"angle": -23.572262621303125, "pan_raw": 986126, "recording_t": 0.776, "source": "position", "t": 291.622, "timestamp": "2026-05-26T20:37:40.307"}
+{"action": -0.2637587785720825, "angle": -23.572262621303125, "detections": 0, "norm_yaw": -0.5893065655325781, "recording_t": 0.776, "source": "model", "speed": -0.19914340695796906, "t": 291.622, "timestamp": "2026-05-26T20:37:40.307"}
+{"angle": -23.572262621303125, "pan_raw": 16777219, "recording_t": 0.795, "source": "position", "t": 291.641, "timestamp": "2026-05-26T20:37:40.326"}
+{"angle": -23.572262621303125, "pan_raw": 16777219, "recording_t": 0.908, "source": "position", "t": 291.754, "timestamp": "2026-05-26T20:37:40.439"}
+{"angle": -23.572262621303125, "pan_raw": 16777219, "recording_t": 0.909, "source": "position", "t": 291.755, "timestamp": "2026-05-26T20:37:40.440"}
+{"angle": -23.572262621303125, "pan_raw": 16777990, "recording_t": 0.909, "source": "position", "t": 291.755, "timestamp": "2026-05-26T20:37:40.440"}
+{"action": -0.2637587785720825, "angle": -23.572262621303125, "detections": 0, "norm_yaw": -0.5893065655325781, "recording_t": 0.909, "source": "model", "speed": -0.2056049441193804, "t": 291.755, "timestamp": "2026-05-26T20:37:40.440"}
+{"angle": -23.572262621303125, "pan_raw": 16777990, "recording_t": 1.041, "source": "position", "t": 291.887, "timestamp": "2026-05-26T20:37:40.572"}
+{"angle": -23.572262621303125, "pan_raw": 16777990, "recording_t": 1.041, "source": "position", "t": 291.887, "timestamp": "2026-05-26T20:37:40.572"}
+{"angle": -23.590851371828684, "pan_raw": 16778766, "recording_t": 1.041, "source": "position", "t": 291.887, "timestamp": "2026-05-26T20:37:40.573"}
+{"angle": -23.590851371828684, "pan_raw": 16778766, "recording_t": 1.042, "source": "position", "t": 291.887, "timestamp": "2026-05-26T20:37:40.573"}
+{"action": -0.2637587785720825, "angle": -23.572262621303125, "detections": 0, "norm_yaw": -0.5893065655325781, "recording_t": 1.175, "source": "model", "speed": -0.21142032756465062, "t": 292.021, "timestamp": "2026-05-26T20:37:40.706"}
+{"angle": -23.590851371828684, "pan_raw": 16778766, "recording_t": 1.189, "source": "position", "t": 292.035, "timestamp": "2026-05-26T20:37:40.720"}
+{"angle": -23.61512468219239, "pan_raw": 16779778, "recording_t": 1.189, "source": "position", "t": 292.035, "timestamp": "2026-05-26T20:37:40.720"}
+{"angle": -23.61512468219239, "pan_raw": 16779778, "recording_t": 1.189, "source": "position", "t": 292.035, "timestamp": "2026-05-26T20:37:40.720"}
+{"angle": -23.61512468219239, "pan_raw": 16779778, "recording_t": 1.189, "source": "position", "t": 292.035, "timestamp": "2026-05-26T20:37:40.720"}
+{"action": -0.2639791965484619, "angle": -23.590851371828684, "detections": 0, "norm_yaw": -0.5897712842957171, "recording_t": 1.307, "source": "model", "speed": -0.21667621446303176, "t": 292.153, "timestamp": "2026-05-26T20:37:40.838"}
+{"angle": -23.633713432717954, "pan_raw": 16780553, "recording_t": 1.321, "source": "position", "t": 292.167, "timestamp": "2026-05-26T20:37:40.852"}
+{"angle": -23.633713432717954, "pan_raw": 16780553, "recording_t": 1.322, "source": "position", "t": 292.168, "timestamp": "2026-05-26T20:37:40.853"}
+{"angle": -23.633713432717954, "pan_raw": 16780553, "recording_t": 1.322, "source": "position", "t": 292.168, "timestamp": "2026-05-26T20:37:40.853"}
+{"action": -0.26426708698272705, "angle": -23.61512468219239, "detections": 0, "norm_yaw": -0.5903781170548098, "recording_t": 1.322, "source": "model", "speed": -0.2214353017150013, "t": 292.168, "timestamp": "2026-05-26T20:37:40.853"}
+{"angle": -25.13172687023295, "pan_raw": 16843008, "recording_t": 1.335, "source": "position", "t": 292.181, "timestamp": "2026-05-26T20:37:40.866"}
+{"angle": -25.13172687023295, "pan_raw": 16843008, "recording_t": 1.34, "source": "position", "t": 292.186, "timestamp": "2026-05-26T20:37:40.871"}
+{"angle": -25.13172687023295, "pan_raw": 16843008, "recording_t": 1.442, "source": "position", "t": 292.288, "timestamp": "2026-05-26T20:37:40.973"}
+{"angle": -25.150339606243065, "pan_raw": 16843784, "recording_t": 1.443, "source": "position", "t": 292.289, "timestamp": "2026-05-26T20:37:40.974"}
+{"angle": -25.150339606243065, "pan_raw": 16843784, "recording_t": 1.443, "source": "position", "t": 292.289, "timestamp": "2026-05-26T20:37:40.974"}
+{"action": -0.28265610337257385, "angle": -25.13172687023295, "detections": 0, "norm_yaw": -0.6282931717558238, "recording_t": 1.576, "source": "model", "speed": -0.22755738188075858, "t": 292.422, "timestamp": "2026-05-26T20:37:41.107"}
+{"angle": -25.150339606243065, "pan_raw": 16843784, "recording_t": 1.59, "source": "position", "t": 292.436, "timestamp": "2026-05-26T20:37:41.121"}
+{"angle": -25.16880842934588, "pan_raw": 16844554, "recording_t": 1.591, "source": "position", "t": 292.436, "timestamp": "2026-05-26T20:37:41.122"}
+{"angle": -25.16880842934588, "pan_raw": 16844554, "recording_t": 1.591, "source": "position", "t": 292.437, "timestamp": "2026-05-26T20:37:41.122"}
+{"angle": -25.16880842934588, "pan_raw": 16844554, "recording_t": 1.591, "source": "position", "t": 292.437, "timestamp": "2026-05-26T20:37:41.122"}
+{"action": -0.2828955054283142, "angle": -25.150339606243065, "detections": 0, "norm_yaw": -0.6287584901560767, "recording_t": 1.708, "source": "model", "speed": -0.23309119423551414, "t": 292.554, "timestamp": "2026-05-26T20:37:41.239"}
+{"direction": "left", "event": "pan", "packet": "01 00 00 09 00 00 00 00 81 01 06 02 05 00 01 0A 07 09 00 00 00 00 FF", "recording_t": 1.723, "source": "visca", "speed": -0.22755738188075858, "speed_hex": "05", "t": 292.569, "timestamp": "2026-05-26T20:37:41.254"}
+{"angle": -25.19322565261688, "pan_raw": 16845572, "recording_t": 1.723, "source": "position", "t": 292.569, "timestamp": "2026-05-26T20:37:41.254"}
+{"angle": -25.19322565261688, "pan_raw": 16845572, "recording_t": 1.723, "source": "position", "t": 292.569, "timestamp": "2026-05-26T20:37:41.254"}
+{"angle": -25.19322565261688, "pan_raw": 16845572, "recording_t": 1.723, "source": "position", "t": 292.569, "timestamp": "2026-05-26T20:37:41.254"}
+{"action": -0.28313305974006653, "angle": -25.16880842934588, "detections": 0, "norm_yaw": -0.629220210733647, "recording_t": 1.723, "source": "model", "speed": -0.2380953807859694, "t": 292.569, "timestamp": "2026-05-26T20:37:41.254"}
+{"angle": -25.217810774279727, "pan_raw": 16846597, "recording_t": 1.739, "source": "position", "t": 292.585, "timestamp": "2026-05-26T20:37:41.270"}
+{"angle": -25.217810774279727, "pan_raw": 16846597, "recording_t": 1.842, "source": "position", "t": 292.688, "timestamp": "2026-05-26T20:37:41.373"}
+{"angle": -25.217810774279727, "pan_raw": 16846597, "recording_t": 1.843, "source": "position", "t": 292.689, "timestamp": "2026-05-26T20:37:41.374"}
+{"angle": -26.7285605040903, "pan_raw": 16909583, "recording_t": 1.843, "source": "position", "t": 292.689, "timestamp": "2026-05-26T20:37:41.374"}
+{"angle": -26.7285605040903, "pan_raw": 16909583, "recording_t": 1.974, "source": "position", "t": 292.82, "timestamp": "2026-05-26T20:37:41.505"}
+{"action": -0.2837633490562439, "angle": -25.217810774279727, "detections": 0, "norm_yaw": -0.6304452693569932, "recording_t": 1.975, "source": "model", "speed": -0.24266217761299685, "t": 292.821, "timestamp": "2026-05-26T20:37:41.506"}
+{"angle": -26.7285605040903, "pan_raw": 16909583, "recording_t": 1.989, "source": "position", "t": 292.835, "timestamp": "2026-05-26T20:37:41.520"}
+{"angle": -26.77765879096234, "pan_raw": 16911630, "recording_t": 1.989, "source": "position", "t": 292.835, "timestamp": "2026-05-26T20:37:41.520"}
+{"angle": -26.77765879096234, "pan_raw": 16911630, "recording_t": 1.989, "source": "position", "t": 292.835, "timestamp": "2026-05-26T20:37:41.521"}
+{"action": -0.3031953275203705, "angle": -26.7285605040903, "detections": 0, "norm_yaw": -0.6682140126022575, "recording_t": 1.99, "source": "model", "speed": -0.24871549260373424, "t": 292.835, "timestamp": "2026-05-26T20:37:41.521"}
+{"angle": -28.294308949972, "pan_raw": 16974862, "recording_t": 2.262, "source": "position", "t": 293.108, "timestamp": "2026-05-26T20:37:41.793"}
+{"angle": -28.294308949972, "pan_raw": 16974862, "recording_t": 2.262, "source": "position", "t": 293.108, "timestamp": "2026-05-26T20:37:41.793"}
+{"angle": -28.294308949972, "pan_raw": 16974862, "recording_t": 2.262, "source": "position", "t": 293.108, "timestamp": "2026-05-26T20:37:41.793"}
+{"angle": -28.34333528039039, "pan_raw": 16976906, "recording_t": 2.262, "source": "position", "t": 293.108, "timestamp": "2026-05-26T20:37:41.793"}
+{"action": -0.3038268983364105, "angle": -26.77765879096234, "detections": 0, "norm_yaw": -0.6694414697740585, "recording_t": 2.262, "source": "model", "speed": -0.2542266331770019, "t": 293.108, "timestamp": "2026-05-26T20:37:41.793"}
+{"angle": -28.34333528039039, "pan_raw": 16976906, "recording_t": 2.277, "source": "position", "t": 293.123, "timestamp": "2026-05-26T20:37:41.808"}
+{"angle": -28.34333528039039, "pan_raw": 16976906, "recording_t": 2.277, "source": "position", "t": 293.123, "timestamp": "2026-05-26T20:37:41.808"}
+{"angle": -29.859961453915496, "pan_raw": 17040137, "recording_t": 2.277, "source": "position", "t": 293.123, "timestamp": "2026-05-26T20:37:41.808"}
+{"angle": -29.859961453915496, "pan_raw": 17040137, "recording_t": 2.277, "source": "position", "t": 293.123, "timestamp": "2026-05-26T20:37:41.809"}
+{"action": -0.3038268983364105, "angle": -26.77765879096234, "detections": 0, "norm_yaw": -0.6694414697740585, "recording_t": 2.278, "source": "model", "speed": -0.25918665969294274, "t": 293.124, "timestamp": "2026-05-26T20:37:41.809"}
+{"angle": -29.859961453915496, "pan_raw": 17040137, "recording_t": 2.374, "source": "position", "t": 293.22, "timestamp": "2026-05-26T20:37:41.905"}
+{"action": -0.3038268983364105, "angle": -26.77765879096234, "detections": 0, "norm_yaw": -0.6694414697740585, "recording_t": 2.375, "source": "model", "speed": -0.26365068355728954, "t": 293.221, "timestamp": "2026-05-26T20:37:41.906"}
+{"angle": -29.908891842395697, "pan_raw": 17042177, "recording_t": 2.387, "source": "position", "t": 293.233, "timestamp": "2026-05-26T20:37:41.918"}
+{"angle": -29.908891842395697, "pan_raw": 17042177, "recording_t": 2.387, "source": "position", "t": 293.233, "timestamp": "2026-05-26T20:37:41.918"}
+{"action": -0.3365689218044281, "angle": -29.859961453915496, "detections": 0, "norm_yaw": -0.7464990363478874, "recording_t": 2.387, "source": "model", "speed": -0.27094250738200343, "t": 293.233, "timestamp": "2026-05-26T20:37:41.918"}
+{"angle": -29.908891842395697, "pan_raw": 17042177, "recording_t": 2.399, "source": "position", "t": 293.245, "timestamp": "2026-05-26T20:37:41.930"}
+{"angle": -31.42580584173539, "pan_raw": 17105420, "recording_t": 2.399, "source": "position", "t": 293.245, "timestamp": "2026-05-26T20:37:41.930"}
+{"angle": -31.42580584173539, "pan_raw": 17105420, "recording_t": 2.507, "source": "position", "t": 293.353, "timestamp": "2026-05-26T20:37:42.039"}
+{"angle": -31.42580584173539, "pan_raw": 17105420, "recording_t": 2.508, "source": "position", "t": 293.354, "timestamp": "2026-05-26T20:37:42.039"}
+{"angle": -31.468859786501056, "pan_raw": 17107215, "recording_t": 2.508, "source": "position", "t": 293.354, "timestamp": "2026-05-26T20:37:42.039"}
+{"action": -0.3509078323841095, "angle": -31.42580584173539, "detections": 0, "norm_yaw": -0.7856451460433848, "recording_t": 2.509, "source": "model", "speed": -0.278939039882214, "t": 293.355, "timestamp": "2026-05-26T20:37:42.040"}
+{"angle": -31.468859786501056, "pan_raw": 17107215, "recording_t": 2.643, "source": "position", "t": 293.489, "timestamp": "2026-05-26T20:37:42.174"}
+{"angle": -31.468859786501056, "pan_raw": 17107215, "recording_t": 2.643, "source": "position", "t": 293.489, "timestamp": "2026-05-26T20:37:42.174"}
+{"angle": -32.99145834567889, "pan_raw": 17170695, "recording_t": 2.643, "source": "position", "t": 293.489, "timestamp": "2026-05-26T20:37:42.174"}
+{"action": -0.3512994050979614, "angle": -31.468859786501056, "detections": 0, "norm_yaw": -0.7867214946625264, "recording_t": 2.643, "source": "model", "speed": -0.28617507640378875, "t": 293.489, "timestamp": "2026-05-26T20:37:42.174"}
+{"angle": -32.99145834567889, "pan_raw": 17170695, "recording_t": 2.657, "source": "position", "t": 293.503, "timestamp": "2026-05-26T20:37:42.188"}
+{"angle": -32.99145834567889, "pan_raw": 17170695, "recording_t": 2.775, "source": "position", "t": 293.621, "timestamp": "2026-05-26T20:37:42.306"}
+{"angle": -33.04046069061274, "pan_raw": 17172738, "recording_t": 2.775, "source": "position", "t": 293.621, "timestamp": "2026-05-26T20:37:42.306"}
+{"angle": -33.04046069061274, "pan_raw": 17172738, "recording_t": 2.775, "source": "position", "t": 293.621, "timestamp": "2026-05-26T20:37:42.306"}
+{"action": -0.3651489019393921, "angle": -32.99145834567889, "detections": 0, "norm_yaw": -0.8247864586419723, "recording_t": 2.775, "source": "model", "speed": -0.2940724589573491, "t": 293.621, "timestamp": "2026-05-26T20:37:42.306"}
+{"angle": -33.04046069061274, "pan_raw": 17172738, "recording_t": 2.909, "source": "position", "t": 293.754, "timestamp": "2026-05-26T20:37:42.440"}
+{"angle": -34.557278748014234, "pan_raw": 17235977, "recording_t": 2.909, "source": "position", "t": 293.755, "timestamp": "2026-05-26T20:37:42.440"}
+{"angle": -34.557278748014234, "pan_raw": 17235977, "recording_t": 2.909, "source": "position", "t": 293.755, "timestamp": "2026-05-26T20:37:42.440"}
+{"angle": -34.557278748014234, "pan_raw": 17235977, "recording_t": 2.909, "source": "position", "t": 293.755, "timestamp": "2026-05-26T20:37:42.440"}
+{"action": -0.3655945956707001, "angle": -33.04046069061274, "detections": 0, "norm_yaw": -0.8260115172653185, "recording_t": 2.909, "source": "model", "speed": -0.30122467262868424, "t": 293.755, "timestamp": "2026-05-26T20:37:42.440"}
+{"angle": -34.60625710746353, "pan_raw": 17238019, "recording_t": 3.041, "source": "position", "t": 293.887, "timestamp": "2026-05-26T20:37:42.572"}
+{"angle": -34.60625710746353, "pan_raw": 17238019, "recording_t": 3.041, "source": "position", "t": 293.887, "timestamp": "2026-05-26T20:37:42.572"}
+{"angle": -34.60625710746353, "pan_raw": 17238019, "recording_t": 3.041, "source": "position", "t": 293.887, "timestamp": "2026-05-26T20:37:42.572"}
+{"angle": -34.64919112480644, "pan_raw": 17239809, "recording_t": 3.041, "source": "position", "t": 293.887, "timestamp": "2026-05-26T20:37:42.572"}
+{"action": -0.3794173002243042, "angle": -34.557278748014234, "detections": 0, "norm_yaw": -0.8639319687003558, "recording_t": 3.041, "source": "model", "speed": -0.30904393538824626, "t": 293.887, "timestamp": "2026-05-26T20:37:42.572"}
+{"angle": -34.64919112480644, "pan_raw": 17239809, "recording_t": 3.175, "source": "position", "t": 294.021, "timestamp": "2026-05-26T20:37:42.706"}
+{"angle": -36.165913240269745, "pan_raw": 17303044, "recording_t": 3.175, "source": "position", "t": 294.021, "timestamp": "2026-05-26T20:37:42.706"}
+{"angle": -36.165913240269745, "pan_raw": 17303044, "recording_t": 3.175, "source": "position", "t": 294.021, "timestamp": "2026-05-26T20:37:42.706"}
+{"action": -0.38030245900154114, "angle": -34.64919112480644, "detections": 0, "norm_yaw": -0.8662297781201611, "recording_t": 3.175, "source": "model", "speed": -0.31616978774957577, "t": 294.021, "timestamp": "2026-05-26T20:37:42.706"}
+{"angle": -36.165913240269745, "pan_raw": 17303044, "recording_t": 3.188, "source": "position", "t": 294.034, "timestamp": "2026-05-26T20:37:42.719"}
+{"angle": -36.21501152714179, "pan_raw": 17305091, "recording_t": 3.308, "source": "position", "t": 294.154, "timestamp": "2026-05-26T20:37:42.839"}
+{"angle": -36.21501152714179, "pan_raw": 17305091, "recording_t": 3.309, "source": "position", "t": 294.155, "timestamp": "2026-05-26T20:37:42.840"}
+{"angle": -36.21501152714179, "pan_raw": 17305091, "recording_t": 3.309, "source": "position", "t": 294.155, "timestamp": "2026-05-26T20:37:42.840"}
+{"action": -0.3949079215526581, "angle": -36.165913240269745, "detections": 0, "norm_yaw": -0.9041478310067437, "recording_t": 3.309, "source": "model", "speed": -0.324043601129884, "t": 294.155, "timestamp": "2026-05-26T20:37:42.840"}
+{"angle": -36.21501152714179, "pan_raw": 17305091, "recording_t": 3.326, "source": "position", "t": 294.172, "timestamp": "2026-05-26T20:37:42.857"}
+{"angle": -37.73190154099694, "pan_raw": 17368333, "recording_t": 3.442, "source": "position", "t": 294.288, "timestamp": "2026-05-26T20:37:42.973"}
+{"angle": -37.73190154099694, "pan_raw": 17368333, "recording_t": 3.442, "source": "position", "t": 294.288, "timestamp": "2026-05-26T20:37:42.974"}
+{"angle": -37.78090388593078, "pan_raw": 17370376, "recording_t": 3.443, "source": "position", "t": 294.289, "timestamp": "2026-05-26T20:37:42.974"}
+{"action": -0.3953807055950165, "angle": -36.21501152714179, "detections": 0, "norm_yaw": -0.9053752881785447, "recording_t": 3.443, "source": "model", "speed": -0.33117731157639724, "t": 294.289, "timestamp": "2026-05-26T20:37:42.974"}
+{"angle": -37.78090388593078, "pan_raw": 17370376, "recording_t": 3.46, "source": "position", "t": 294.306, "timestamp": "2026-05-26T20:37:42.991"}
+{"angle": -37.78090388593078, "pan_raw": 17370376, "recording_t": 3.575, "source": "position", "t": 294.42, "timestamp": "2026-05-26T20:37:43.106"}
+{"angle": -39.29153368831861, "pan_raw": 17433357, "recording_t": 3.575, "source": "position", "t": 294.421, "timestamp": "2026-05-26T20:37:43.106"}
+{"angle": -39.29153368831861, "pan_raw": 17433357, "recording_t": 3.575, "source": "position", "t": 294.421, "timestamp": "2026-05-26T20:37:43.106"}
+{"action": -0.410140722990036, "angle": -37.78090388593078, "detections": 0, "norm_yaw": -0.9445225971482696, "recording_t": 3.575, "source": "model", "speed": -0.33907365271776113, "t": 294.421, "timestamp": "2026-05-26T20:37:43.106"}
+{"angle": -39.29153368831861, "pan_raw": 17433357, "recording_t": 3.591, "source": "position", "t": 294.437, "timestamp": "2026-05-26T20:37:43.122"}
+{"angle": -39.31587895513596, "pan_raw": 17434372, "recording_t": 3.709, "source": "position", "t": 294.555, "timestamp": "2026-05-26T20:37:43.240"}
+{"angle": -39.31587895513596, "pan_raw": 17434372, "recording_t": 3.709, "source": "position", "t": 294.555, "timestamp": "2026-05-26T20:37:43.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.709, "source": "position", "t": 294.555, "timestamp": "2026-05-26T20:37:43.240"}
+{"action": -0.42388057708740234, "angle": -39.29153368831861, "detections": 0, "norm_yaw": -0.9822883422079652, "recording_t": 3.709, "source": "model", "speed": -0.3475543451547253, "t": 294.555, "timestamp": "2026-05-26T20:37:43.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.842, "source": "position", "t": 294.688, "timestamp": "2026-05-26T20:37:43.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.842, "source": "position", "t": 294.688, "timestamp": "2026-05-26T20:37:43.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.842, "source": "position", "t": 294.688, "timestamp": "2026-05-26T20:37:43.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.842, "source": "position", "t": 294.688, "timestamp": "2026-05-26T20:37:43.373"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 3.842, "source": "model", "speed": -0.3552090697502757, "t": 294.688, "timestamp": "2026-05-26T20:37:43.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.975, "source": "position", "t": 294.821, "timestamp": "2026-05-26T20:37:43.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.975, "source": "position", "t": 294.821, "timestamp": "2026-05-26T20:37:43.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.975, "source": "position", "t": 294.821, "timestamp": "2026-05-26T20:37:43.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 3.976, "source": "position", "t": 294.821, "timestamp": "2026-05-26T20:37:43.507"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 3.976, "source": "model", "speed": -0.3620983218862711, "t": 294.822, "timestamp": "2026-05-26T20:37:43.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.108, "source": "position", "t": 294.954, "timestamp": "2026-05-26T20:37:43.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.108, "source": "position", "t": 294.954, "timestamp": "2026-05-26T20:37:43.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.108, "source": "position", "t": 294.954, "timestamp": "2026-05-26T20:37:43.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.108, "source": "position", "t": 294.954, "timestamp": "2026-05-26T20:37:43.639"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 4.108, "source": "model", "speed": -0.368298648808667, "t": 294.954, "timestamp": "2026-05-26T20:37:43.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.242, "source": "position", "t": 295.088, "timestamp": "2026-05-26T20:37:43.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.243, "source": "position", "t": 295.089, "timestamp": "2026-05-26T20:37:43.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.243, "source": "position", "t": 295.089, "timestamp": "2026-05-26T20:37:43.774"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 4.243, "source": "model", "speed": -0.37387894303882324, "t": 295.089, "timestamp": "2026-05-26T20:37:43.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.258, "source": "position", "t": 295.104, "timestamp": "2026-05-26T20:37:43.790"}
+{"direction": "left", "event": "pan", "packet": "01 00 00 09 00 00 00 00 81 01 06 02 06 00 01 0A 07 09 00 00 00 00 FF", "recording_t": 4.374, "source": "visca", "speed": -0.37387894303882324, "speed_hex": "06", "t": 295.22, "timestamp": "2026-05-26T20:37:43.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.375, "source": "position", "t": 295.221, "timestamp": "2026-05-26T20:37:43.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.375, "source": "position", "t": 295.221, "timestamp": "2026-05-26T20:37:43.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.375, "source": "position", "t": 295.221, "timestamp": "2026-05-26T20:37:43.906"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 4.375, "source": "model", "speed": -0.37890120784596387, "t": 295.221, "timestamp": "2026-05-26T20:37:43.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.375, "source": "position", "t": 295.221, "timestamp": "2026-05-26T20:37:43.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.508, "source": "position", "t": 295.354, "timestamp": "2026-05-26T20:37:44.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.508, "source": "position", "t": 295.354, "timestamp": "2026-05-26T20:37:44.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.508, "source": "position", "t": 295.354, "timestamp": "2026-05-26T20:37:44.040"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 4.509, "source": "model", "speed": -0.3834212461723905, "t": 295.354, "timestamp": "2026-05-26T20:37:44.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.523, "source": "position", "t": 295.369, "timestamp": "2026-05-26T20:37:44.055"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.641, "source": "position", "t": 295.487, "timestamp": "2026-05-26T20:37:44.172"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.642, "source": "position", "t": 295.488, "timestamp": "2026-05-26T20:37:44.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.642, "source": "position", "t": 295.488, "timestamp": "2026-05-26T20:37:44.173"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 4.642, "source": "model", "speed": -0.38748928066617444, "t": 295.488, "timestamp": "2026-05-26T20:37:44.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.657, "source": "position", "t": 295.502, "timestamp": "2026-05-26T20:37:44.188"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.775, "source": "position", "t": 295.621, "timestamp": "2026-05-26T20:37:44.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.775, "source": "position", "t": 295.621, "timestamp": "2026-05-26T20:37:44.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.775, "source": "position", "t": 295.621, "timestamp": "2026-05-26T20:37:44.306"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 4.775, "source": "model", "speed": -0.39115051171057996, "t": 295.621, "timestamp": "2026-05-26T20:37:44.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.908, "source": "position", "t": 295.754, "timestamp": "2026-05-26T20:37:44.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.908, "source": "position", "t": 295.754, "timestamp": "2026-05-26T20:37:44.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.908, "source": "position", "t": 295.754, "timestamp": "2026-05-26T20:37:44.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 4.908, "source": "position", "t": 295.754, "timestamp": "2026-05-26T20:37:44.439"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 4.908, "source": "model", "speed": -0.3944456196505449, "t": 295.754, "timestamp": "2026-05-26T20:37:44.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.042, "source": "position", "t": 295.888, "timestamp": "2026-05-26T20:37:44.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.042, "source": "position", "t": 295.888, "timestamp": "2026-05-26T20:37:44.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.042, "source": "position", "t": 295.888, "timestamp": "2026-05-26T20:37:44.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.042, "source": "position", "t": 295.888, "timestamp": "2026-05-26T20:37:44.573"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 5.043, "source": "model", "speed": -0.3974112167965134, "t": 295.888, "timestamp": "2026-05-26T20:37:44.574"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.175, "source": "position", "t": 296.021, "timestamp": "2026-05-26T20:37:44.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.175, "source": "position", "t": 296.021, "timestamp": "2026-05-26T20:37:44.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.175, "source": "position", "t": 296.021, "timestamp": "2026-05-26T20:37:44.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.175, "source": "position", "t": 296.021, "timestamp": "2026-05-26T20:37:44.706"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 5.175, "source": "model", "speed": -0.40008025422788507, "t": 296.021, "timestamp": "2026-05-26T20:37:44.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.309, "source": "position", "t": 296.155, "timestamp": "2026-05-26T20:37:44.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.309, "source": "position", "t": 296.155, "timestamp": "2026-05-26T20:37:44.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.309, "source": "position", "t": 296.155, "timestamp": "2026-05-26T20:37:44.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.309, "source": "position", "t": 296.155, "timestamp": "2026-05-26T20:37:44.841"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 5.31, "source": "model", "speed": -0.40248238791611957, "t": 296.156, "timestamp": "2026-05-26T20:37:44.841"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.441, "source": "position", "t": 296.287, "timestamp": "2026-05-26T20:37:44.972"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.441, "source": "position", "t": 296.287, "timestamp": "2026-05-26T20:37:44.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.442, "source": "position", "t": 296.288, "timestamp": "2026-05-26T20:37:44.973"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 5.442, "source": "model", "speed": -0.4046443082355306, "t": 296.288, "timestamp": "2026-05-26T20:37:44.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.455, "source": "position", "t": 296.301, "timestamp": "2026-05-26T20:37:44.986"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.576, "source": "position", "t": 296.422, "timestamp": "2026-05-26T20:37:45.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.576, "source": "position", "t": 296.422, "timestamp": "2026-05-26T20:37:45.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.576, "source": "position", "t": 296.422, "timestamp": "2026-05-26T20:37:45.107"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 5.576, "source": "model", "speed": -0.4065900365230005, "t": 296.422, "timestamp": "2026-05-26T20:37:45.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.591, "source": "position", "t": 296.436, "timestamp": "2026-05-26T20:37:45.122"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.708, "source": "position", "t": 296.554, "timestamp": "2026-05-26T20:37:45.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.708, "source": "position", "t": 296.554, "timestamp": "2026-05-26T20:37:45.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.708, "source": "position", "t": 296.554, "timestamp": "2026-05-26T20:37:45.240"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 5.709, "source": "model", "speed": -0.4083411919817235, "t": 296.554, "timestamp": "2026-05-26T20:37:45.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.721, "source": "position", "t": 296.567, "timestamp": "2026-05-26T20:37:45.252"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.841, "source": "position", "t": 296.687, "timestamp": "2026-05-26T20:37:45.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.841, "source": "position", "t": 296.687, "timestamp": "2026-05-26T20:37:45.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.841, "source": "position", "t": 296.687, "timestamp": "2026-05-26T20:37:45.372"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 5.841, "source": "model", "speed": -0.40991723189457413, "t": 296.687, "timestamp": "2026-05-26T20:37:45.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.855, "source": "position", "t": 296.701, "timestamp": "2026-05-26T20:37:45.386"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.976, "source": "position", "t": 296.822, "timestamp": "2026-05-26T20:37:45.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.976, "source": "position", "t": 296.822, "timestamp": "2026-05-26T20:37:45.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.976, "source": "position", "t": 296.822, "timestamp": "2026-05-26T20:37:45.507"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 5.976, "source": "model", "speed": -0.41133566781613967, "t": 296.822, "timestamp": "2026-05-26T20:37:45.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 5.99, "source": "position", "t": 296.836, "timestamp": "2026-05-26T20:37:45.521"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.108, "source": "position", "t": 296.954, "timestamp": "2026-05-26T20:37:45.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.109, "source": "position", "t": 296.955, "timestamp": "2026-05-26T20:37:45.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.109, "source": "position", "t": 296.955, "timestamp": "2026-05-26T20:37:45.640"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 6.109, "source": "model", "speed": -0.4126122601455487, "t": 296.955, "timestamp": "2026-05-26T20:37:45.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.242, "source": "position", "t": 297.088, "timestamp": "2026-05-26T20:37:45.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.243, "source": "position", "t": 297.089, "timestamp": "2026-05-26T20:37:45.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.243, "source": "position", "t": 297.089, "timestamp": "2026-05-26T20:37:45.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.243, "source": "position", "t": 297.089, "timestamp": "2026-05-26T20:37:45.774"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 6.243, "source": "model", "speed": -0.4137611932420168, "t": 297.089, "timestamp": "2026-05-26T20:37:45.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.375, "source": "position", "t": 297.221, "timestamp": "2026-05-26T20:37:45.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.375, "source": "position", "t": 297.221, "timestamp": "2026-05-26T20:37:45.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.375, "source": "position", "t": 297.221, "timestamp": "2026-05-26T20:37:45.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.375, "source": "position", "t": 297.221, "timestamp": "2026-05-26T20:37:45.906"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 6.375, "source": "model", "speed": -0.41479523302883814, "t": 297.221, "timestamp": "2026-05-26T20:37:45.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.509, "source": "position", "t": 297.354, "timestamp": "2026-05-26T20:37:46.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.509, "source": "position", "t": 297.355, "timestamp": "2026-05-26T20:37:46.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.509, "source": "position", "t": 297.355, "timestamp": "2026-05-26T20:37:46.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.509, "source": "position", "t": 297.355, "timestamp": "2026-05-26T20:37:46.040"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 6.509, "source": "model", "speed": -0.4157258688369773, "t": 297.355, "timestamp": "2026-05-26T20:37:46.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.643, "source": "position", "t": 297.489, "timestamp": "2026-05-26T20:37:46.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.643, "source": "position", "t": 297.489, "timestamp": "2026-05-26T20:37:46.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.643, "source": "position", "t": 297.489, "timestamp": "2026-05-26T20:37:46.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.643, "source": "position", "t": 297.489, "timestamp": "2026-05-26T20:37:46.174"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 6.643, "source": "model", "speed": -0.41656344106430254, "t": 297.489, "timestamp": "2026-05-26T20:37:46.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.774, "source": "position", "t": 297.62, "timestamp": "2026-05-26T20:37:46.305"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.775, "source": "position", "t": 297.621, "timestamp": "2026-05-26T20:37:46.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.775, "source": "position", "t": 297.621, "timestamp": "2026-05-26T20:37:46.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.775, "source": "position", "t": 297.621, "timestamp": "2026-05-26T20:37:46.306"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 6.775, "source": "model", "speed": -0.41731725606889525, "t": 297.621, "timestamp": "2026-05-26T20:37:46.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.909, "source": "position", "t": 297.755, "timestamp": "2026-05-26T20:37:46.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.909, "source": "position", "t": 297.755, "timestamp": "2026-05-26T20:37:46.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.909, "source": "position", "t": 297.755, "timestamp": "2026-05-26T20:37:46.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 6.909, "source": "position", "t": 297.755, "timestamp": "2026-05-26T20:37:46.440"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 6.909, "source": "model", "speed": -0.4179956895730287, "t": 297.755, "timestamp": "2026-05-26T20:37:46.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.041, "source": "position", "t": 297.887, "timestamp": "2026-05-26T20:37:46.572"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.041, "source": "position", "t": 297.887, "timestamp": "2026-05-26T20:37:46.572"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.041, "source": "position", "t": 297.887, "timestamp": "2026-05-26T20:37:46.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.042, "source": "position", "t": 297.888, "timestamp": "2026-05-26T20:37:46.573"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 7.042, "source": "model", "speed": -0.4186062797267488, "t": 297.888, "timestamp": "2026-05-26T20:37:46.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.175, "source": "position", "t": 298.021, "timestamp": "2026-05-26T20:37:46.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.175, "source": "position", "t": 298.021, "timestamp": "2026-05-26T20:37:46.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.175, "source": "position", "t": 298.021, "timestamp": "2026-05-26T20:37:46.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.175, "source": "position", "t": 298.021, "timestamp": "2026-05-26T20:37:46.706"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 7.175, "source": "model", "speed": -0.4191558108650969, "t": 298.021, "timestamp": "2026-05-26T20:37:46.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.308, "source": "position", "t": 298.154, "timestamp": "2026-05-26T20:37:46.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.308, "source": "position", "t": 298.154, "timestamp": "2026-05-26T20:37:46.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.308, "source": "position", "t": 298.154, "timestamp": "2026-05-26T20:37:46.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.308, "source": "position", "t": 298.154, "timestamp": "2026-05-26T20:37:46.839"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 7.308, "source": "model", "speed": -0.4196503888896102, "t": 298.154, "timestamp": "2026-05-26T20:37:46.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.442, "source": "position", "t": 298.288, "timestamp": "2026-05-26T20:37:46.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.442, "source": "position", "t": 298.288, "timestamp": "2026-05-26T20:37:46.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.442, "source": "position", "t": 298.288, "timestamp": "2026-05-26T20:37:46.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.442, "source": "position", "t": 298.288, "timestamp": "2026-05-26T20:37:46.973"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 7.443, "source": "model", "speed": -0.42009550911167215, "t": 298.288, "timestamp": "2026-05-26T20:37:46.974"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.576, "source": "position", "t": 298.422, "timestamp": "2026-05-26T20:37:47.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.576, "source": "position", "t": 298.422, "timestamp": "2026-05-26T20:37:47.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.576, "source": "position", "t": 298.422, "timestamp": "2026-05-26T20:37:47.108"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.577, "source": "position", "t": 298.422, "timestamp": "2026-05-26T20:37:47.108"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 7.577, "source": "model", "speed": -0.4204961173115279, "t": 298.423, "timestamp": "2026-05-26T20:37:47.108"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.708, "source": "position", "t": 298.554, "timestamp": "2026-05-26T20:37:47.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.708, "source": "position", "t": 298.554, "timestamp": "2026-05-26T20:37:47.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.708, "source": "position", "t": 298.554, "timestamp": "2026-05-26T20:37:47.239"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 7.708, "source": "model", "speed": -0.4208566646913981, "t": 298.554, "timestamp": "2026-05-26T20:37:47.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.708, "source": "position", "t": 298.554, "timestamp": "2026-05-26T20:37:47.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.841, "source": "position", "t": 298.687, "timestamp": "2026-05-26T20:37:47.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.842, "source": "position", "t": 298.688, "timestamp": "2026-05-26T20:37:47.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.842, "source": "position", "t": 298.688, "timestamp": "2026-05-26T20:37:47.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.842, "source": "position", "t": 298.688, "timestamp": "2026-05-26T20:37:47.373"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 7.842, "source": "model", "speed": -0.42118115733328126, "t": 298.688, "timestamp": "2026-05-26T20:37:47.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.975, "source": "position", "t": 298.821, "timestamp": "2026-05-26T20:37:47.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.975, "source": "position", "t": 298.821, "timestamp": "2026-05-26T20:37:47.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.976, "source": "position", "t": 298.821, "timestamp": "2026-05-26T20:37:47.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 7.976, "source": "position", "t": 298.822, "timestamp": "2026-05-26T20:37:47.507"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 7.976, "source": "model", "speed": -0.4214732007109761, "t": 298.822, "timestamp": "2026-05-26T20:37:47.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.108, "source": "position", "t": 298.954, "timestamp": "2026-05-26T20:37:47.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.108, "source": "position", "t": 298.954, "timestamp": "2026-05-26T20:37:47.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.108, "source": "position", "t": 298.954, "timestamp": "2026-05-26T20:37:47.639"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 8.108, "source": "model", "speed": -0.42173603975090146, "t": 298.954, "timestamp": "2026-05-26T20:37:47.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.109, "source": "position", "t": 298.954, "timestamp": "2026-05-26T20:37:47.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.243, "source": "position", "t": 299.089, "timestamp": "2026-05-26T20:37:47.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.243, "source": "position", "t": 299.089, "timestamp": "2026-05-26T20:37:47.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.243, "source": "position", "t": 299.089, "timestamp": "2026-05-26T20:37:47.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.243, "source": "position", "t": 299.089, "timestamp": "2026-05-26T20:37:47.774"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 8.243, "source": "model", "speed": -0.4219725948868343, "t": 299.089, "timestamp": "2026-05-26T20:37:47.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.375, "source": "position", "t": 299.221, "timestamp": "2026-05-26T20:37:47.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.375, "source": "position", "t": 299.221, "timestamp": "2026-05-26T20:37:47.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.375, "source": "position", "t": 299.221, "timestamp": "2026-05-26T20:37:47.906"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 8.376, "source": "model", "speed": -0.42218549450917386, "t": 299.221, "timestamp": "2026-05-26T20:37:47.907"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.391, "source": "position", "t": 299.237, "timestamp": "2026-05-26T20:37:47.922"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.508, "source": "position", "t": 299.354, "timestamp": "2026-05-26T20:37:48.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.508, "source": "position", "t": 299.354, "timestamp": "2026-05-26T20:37:48.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.508, "source": "position", "t": 299.354, "timestamp": "2026-05-26T20:37:48.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.508, "source": "position", "t": 299.354, "timestamp": "2026-05-26T20:37:48.039"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 8.508, "source": "model", "speed": -0.4223771041692795, "t": 299.354, "timestamp": "2026-05-26T20:37:48.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.641, "source": "position", "t": 299.487, "timestamp": "2026-05-26T20:37:48.172"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.641, "source": "position", "t": 299.487, "timestamp": "2026-05-26T20:37:48.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.642, "source": "position", "t": 299.488, "timestamp": "2026-05-26T20:37:48.173"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 8.642, "source": "model", "speed": -0.42254955286337453, "t": 299.488, "timestamp": "2026-05-26T20:37:48.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.657, "source": "position", "t": 299.503, "timestamp": "2026-05-26T20:37:48.188"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.775, "source": "position", "t": 299.621, "timestamp": "2026-05-26T20:37:48.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.775, "source": "position", "t": 299.621, "timestamp": "2026-05-26T20:37:48.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.775, "source": "position", "t": 299.621, "timestamp": "2026-05-26T20:37:48.306"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 8.776, "source": "model", "speed": -0.42270475668806007, "t": 299.621, "timestamp": "2026-05-26T20:37:48.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.791, "source": "position", "t": 299.637, "timestamp": "2026-05-26T20:37:48.322"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.908, "source": "position", "t": 299.754, "timestamp": "2026-05-26T20:37:48.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.909, "source": "position", "t": 299.755, "timestamp": "2026-05-26T20:37:48.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.909, "source": "position", "t": 299.755, "timestamp": "2026-05-26T20:37:48.440"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 8.909, "source": "model", "speed": -0.42284444013027706, "t": 299.755, "timestamp": "2026-05-26T20:37:48.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 8.924, "source": "position", "t": 299.77, "timestamp": "2026-05-26T20:37:48.455"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.042, "source": "position", "t": 299.888, "timestamp": "2026-05-26T20:37:48.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.042, "source": "position", "t": 299.888, "timestamp": "2026-05-26T20:37:48.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.042, "source": "position", "t": 299.888, "timestamp": "2026-05-26T20:37:48.573"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 9.042, "source": "model", "speed": -0.4229701552282723, "t": 299.888, "timestamp": "2026-05-26T20:37:48.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.057, "source": "position", "t": 299.903, "timestamp": "2026-05-26T20:37:48.588"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.175, "source": "position", "t": 300.021, "timestamp": "2026-05-26T20:37:48.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.175, "source": "position", "t": 300.021, "timestamp": "2026-05-26T20:37:48.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.175, "source": "position", "t": 300.021, "timestamp": "2026-05-26T20:37:48.706"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 9.175, "source": "model", "speed": -0.42308329881646806, "t": 300.021, "timestamp": "2026-05-26T20:37:48.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.309, "source": "position", "t": 300.154, "timestamp": "2026-05-26T20:37:48.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.309, "source": "position", "t": 300.155, "timestamp": "2026-05-26T20:37:48.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.309, "source": "position", "t": 300.155, "timestamp": "2026-05-26T20:37:48.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.309, "source": "position", "t": 300.155, "timestamp": "2026-05-26T20:37:48.840"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 9.309, "source": "model", "speed": -0.42318512804584424, "t": 300.155, "timestamp": "2026-05-26T20:37:48.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.441, "source": "position", "t": 300.287, "timestamp": "2026-05-26T20:37:48.972"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.442, "source": "position", "t": 300.288, "timestamp": "2026-05-26T20:37:48.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.442, "source": "position", "t": 300.288, "timestamp": "2026-05-26T20:37:48.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.442, "source": "position", "t": 300.288, "timestamp": "2026-05-26T20:37:48.973"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 9.574, "source": "model", "speed": -0.4232767743522828, "t": 300.42, "timestamp": "2026-05-26T20:37:49.105"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.589, "source": "position", "t": 300.434, "timestamp": "2026-05-26T20:37:49.120"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.589, "source": "position", "t": 300.435, "timestamp": "2026-05-26T20:37:49.120"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.589, "source": "position", "t": 300.435, "timestamp": "2026-05-26T20:37:49.120"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.589, "source": "position", "t": 300.435, "timestamp": "2026-05-26T20:37:49.120"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 9.589, "source": "model", "speed": -0.4233592560280775, "t": 300.435, "timestamp": "2026-05-26T20:37:49.120"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.708, "source": "position", "t": 300.554, "timestamp": "2026-05-26T20:37:49.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.709, "source": "position", "t": 300.554, "timestamp": "2026-05-26T20:37:49.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.709, "source": "position", "t": 300.555, "timestamp": "2026-05-26T20:37:49.240"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 9.709, "source": "model", "speed": -0.42343348953629273, "t": 300.555, "timestamp": "2026-05-26T20:37:49.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.723, "source": "position", "t": 300.569, "timestamp": "2026-05-26T20:37:49.254"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.842, "source": "position", "t": 300.687, "timestamp": "2026-05-26T20:37:49.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.842, "source": "position", "t": 300.688, "timestamp": "2026-05-26T20:37:49.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.842, "source": "position", "t": 300.688, "timestamp": "2026-05-26T20:37:49.373"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 9.842, "source": "model", "speed": -0.4235002996936864, "t": 300.688, "timestamp": "2026-05-26T20:37:49.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.856, "source": "position", "t": 300.702, "timestamp": "2026-05-26T20:37:49.387"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.975, "source": "position", "t": 300.821, "timestamp": "2026-05-26T20:37:49.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.975, "source": "position", "t": 300.821, "timestamp": "2026-05-26T20:37:49.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.975, "source": "position", "t": 300.821, "timestamp": "2026-05-26T20:37:49.506"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 9.975, "source": "model", "speed": -0.42356042883534073, "t": 300.821, "timestamp": "2026-05-26T20:37:49.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 9.989, "source": "position", "t": 300.835, "timestamp": "2026-05-26T20:37:49.520"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.11, "source": "position", "t": 300.956, "timestamp": "2026-05-26T20:37:49.641"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.11, "source": "position", "t": 300.956, "timestamp": "2026-05-26T20:37:49.641"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.11, "source": "position", "t": 300.956, "timestamp": "2026-05-26T20:37:49.641"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 10.11, "source": "model", "speed": -0.42361454506282964, "t": 300.956, "timestamp": "2026-05-26T20:37:49.641"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.124, "source": "position", "t": 300.97, "timestamp": "2026-05-26T20:37:49.655"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.241, "source": "position", "t": 301.087, "timestamp": "2026-05-26T20:37:49.772"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.242, "source": "position", "t": 301.087, "timestamp": "2026-05-26T20:37:49.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.242, "source": "position", "t": 301.088, "timestamp": "2026-05-26T20:37:49.773"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 10.242, "source": "model", "speed": -0.42366324966756963, "t": 301.088, "timestamp": "2026-05-26T20:37:49.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.375, "source": "position", "t": 301.221, "timestamp": "2026-05-26T20:37:49.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.375, "source": "position", "t": 301.221, "timestamp": "2026-05-26T20:37:49.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.375, "source": "position", "t": 301.221, "timestamp": "2026-05-26T20:37:49.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.375, "source": "position", "t": 301.221, "timestamp": "2026-05-26T20:37:49.906"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 10.376, "source": "model", "speed": -0.42370708381183564, "t": 301.221, "timestamp": "2026-05-26T20:37:49.907"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.508, "source": "position", "t": 301.354, "timestamp": "2026-05-26T20:37:50.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.509, "source": "position", "t": 301.355, "timestamp": "2026-05-26T20:37:50.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.509, "source": "position", "t": 301.355, "timestamp": "2026-05-26T20:37:50.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.509, "source": "position", "t": 301.355, "timestamp": "2026-05-26T20:37:50.040"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 10.509, "source": "model", "speed": -0.42374653454167505, "t": 301.355, "timestamp": "2026-05-26T20:37:50.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.641, "source": "position", "t": 301.487, "timestamp": "2026-05-26T20:37:50.172"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.642, "source": "position", "t": 301.488, "timestamp": "2026-05-26T20:37:50.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.642, "source": "position", "t": 301.488, "timestamp": "2026-05-26T20:37:50.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.642, "source": "position", "t": 301.488, "timestamp": "2026-05-26T20:37:50.173"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 10.642, "source": "model", "speed": -0.4237820401985305, "t": 301.488, "timestamp": "2026-05-26T20:37:50.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.775, "source": "position", "t": 301.621, "timestamp": "2026-05-26T20:37:50.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.776, "source": "position", "t": 301.622, "timestamp": "2026-05-26T20:37:50.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.776, "source": "position", "t": 301.622, "timestamp": "2026-05-26T20:37:50.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.776, "source": "position", "t": 301.622, "timestamp": "2026-05-26T20:37:50.307"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 10.908, "source": "model", "speed": -0.42381399528970043, "t": 301.754, "timestamp": "2026-05-26T20:37:50.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.921, "source": "position", "t": 301.767, "timestamp": "2026-05-26T20:37:50.452"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.921, "source": "position", "t": 301.767, "timestamp": "2026-05-26T20:37:50.453"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.922, "source": "position", "t": 301.767, "timestamp": "2026-05-26T20:37:50.453"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 10.922, "source": "model", "speed": -0.4238427548717534, "t": 301.768, "timestamp": "2026-05-26T20:37:50.453"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 10.934, "source": "position", "t": 301.78, "timestamp": "2026-05-26T20:37:50.465"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.041, "source": "position", "t": 301.887, "timestamp": "2026-05-26T20:37:50.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.042, "source": "position", "t": 301.888, "timestamp": "2026-05-26T20:37:50.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.042, "source": "position", "t": 301.888, "timestamp": "2026-05-26T20:37:50.573"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 11.042, "source": "model", "speed": -0.423868638495601, "t": 301.888, "timestamp": "2026-05-26T20:37:50.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.054, "source": "position", "t": 301.9, "timestamp": "2026-05-26T20:37:50.585"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.175, "source": "position", "t": 302.021, "timestamp": "2026-05-26T20:37:50.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.176, "source": "position", "t": 302.022, "timestamp": "2026-05-26T20:37:50.707"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.176, "source": "position", "t": 302.022, "timestamp": "2026-05-26T20:37:50.707"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 11.176, "source": "model", "speed": -0.4238919337570639, "t": 302.022, "timestamp": "2026-05-26T20:37:50.707"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.189, "source": "position", "t": 302.035, "timestamp": "2026-05-26T20:37:50.720"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.308, "source": "position", "t": 302.154, "timestamp": "2026-05-26T20:37:50.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.308, "source": "position", "t": 302.154, "timestamp": "2026-05-26T20:37:50.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.308, "source": "position", "t": 302.154, "timestamp": "2026-05-26T20:37:50.839"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 11.308, "source": "model", "speed": -0.4239128994923805, "t": 302.154, "timestamp": "2026-05-26T20:37:50.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.322, "source": "position", "t": 302.168, "timestamp": "2026-05-26T20:37:50.853"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.442, "source": "position", "t": 302.288, "timestamp": "2026-05-26T20:37:50.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.443, "source": "position", "t": 302.289, "timestamp": "2026-05-26T20:37:50.974"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.443, "source": "position", "t": 302.289, "timestamp": "2026-05-26T20:37:50.974"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 11.443, "source": "model", "speed": -0.42393176865416543, "t": 302.289, "timestamp": "2026-05-26T20:37:50.974"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.574, "source": "position", "t": 302.42, "timestamp": "2026-05-26T20:37:51.105"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.575, "source": "position", "t": 302.421, "timestamp": "2026-05-26T20:37:51.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.575, "source": "position", "t": 302.421, "timestamp": "2026-05-26T20:37:51.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.575, "source": "position", "t": 302.421, "timestamp": "2026-05-26T20:37:51.106"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 11.575, "source": "model", "speed": -0.42394875089977185, "t": 302.421, "timestamp": "2026-05-26T20:37:51.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.709, "source": "position", "t": 302.554, "timestamp": "2026-05-26T20:37:51.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.709, "source": "position", "t": 302.555, "timestamp": "2026-05-26T20:37:51.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.709, "source": "position", "t": 302.555, "timestamp": "2026-05-26T20:37:51.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.709, "source": "position", "t": 302.555, "timestamp": "2026-05-26T20:37:51.240"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 11.709, "source": "model", "speed": -0.42396403492081763, "t": 302.555, "timestamp": "2026-05-26T20:37:51.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.842, "source": "position", "t": 302.688, "timestamp": "2026-05-26T20:37:51.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.842, "source": "position", "t": 302.688, "timestamp": "2026-05-26T20:37:51.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.842, "source": "position", "t": 302.688, "timestamp": "2026-05-26T20:37:51.374"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.843, "source": "position", "t": 302.689, "timestamp": "2026-05-26T20:37:51.374"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 11.843, "source": "model", "speed": -0.42397779053975887, "t": 302.689, "timestamp": "2026-05-26T20:37:51.374"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.976, "source": "position", "t": 302.822, "timestamp": "2026-05-26T20:37:51.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.976, "source": "position", "t": 302.822, "timestamp": "2026-05-26T20:37:51.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.976, "source": "position", "t": 302.822, "timestamp": "2026-05-26T20:37:51.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 11.976, "source": "position", "t": 302.822, "timestamp": "2026-05-26T20:37:51.507"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 11.976, "source": "model", "speed": -0.42399017059680594, "t": 302.822, "timestamp": "2026-05-26T20:37:51.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.109, "source": "position", "t": 302.955, "timestamp": "2026-05-26T20:37:51.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.109, "source": "position", "t": 302.955, "timestamp": "2026-05-26T20:37:51.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.109, "source": "position", "t": 302.955, "timestamp": "2026-05-26T20:37:51.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.109, "source": "position", "t": 302.955, "timestamp": "2026-05-26T20:37:51.640"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 12.11, "source": "model", "speed": -0.42400131264814833, "t": 302.955, "timestamp": "2026-05-26T20:37:51.641"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.242, "source": "position", "t": 303.088, "timestamp": "2026-05-26T20:37:51.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.242, "source": "position", "t": 303.088, "timestamp": "2026-05-26T20:37:51.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.242, "source": "position", "t": 303.088, "timestamp": "2026-05-26T20:37:51.773"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 12.242, "source": "model", "speed": -0.42401134049435646, "t": 303.088, "timestamp": "2026-05-26T20:37:51.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.242, "source": "position", "t": 303.088, "timestamp": "2026-05-26T20:37:51.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.375, "source": "position", "t": 303.221, "timestamp": "2026-05-26T20:37:51.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.375, "source": "position", "t": 303.221, "timestamp": "2026-05-26T20:37:51.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.375, "source": "position", "t": 303.221, "timestamp": "2026-05-26T20:37:51.906"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 12.375, "source": "model", "speed": -0.4240203655559438, "t": 303.221, "timestamp": "2026-05-26T20:37:51.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.39, "source": "position", "t": 303.236, "timestamp": "2026-05-26T20:37:51.921"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.508, "source": "position", "t": 303.354, "timestamp": "2026-05-26T20:37:52.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.508, "source": "position", "t": 303.354, "timestamp": "2026-05-26T20:37:52.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.508, "source": "position", "t": 303.354, "timestamp": "2026-05-26T20:37:52.039"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 12.508, "source": "model", "speed": -0.4240284881113724, "t": 303.354, "timestamp": "2026-05-26T20:37:52.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.523, "source": "position", "t": 303.369, "timestamp": "2026-05-26T20:37:52.054"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.642, "source": "position", "t": 303.488, "timestamp": "2026-05-26T20:37:52.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.642, "source": "position", "t": 303.488, "timestamp": "2026-05-26T20:37:52.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.643, "source": "position", "t": 303.488, "timestamp": "2026-05-26T20:37:52.174"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 12.643, "source": "model", "speed": -0.42403579841125816, "t": 303.489, "timestamp": "2026-05-26T20:37:52.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.657, "source": "position", "t": 303.503, "timestamp": "2026-05-26T20:37:52.188"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.776, "source": "position", "t": 303.622, "timestamp": "2026-05-26T20:37:52.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.776, "source": "position", "t": 303.622, "timestamp": "2026-05-26T20:37:52.308"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.777, "source": "position", "t": 303.623, "timestamp": "2026-05-26T20:37:52.308"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 12.777, "source": "model", "speed": -0.4240423776811553, "t": 303.623, "timestamp": "2026-05-26T20:37:52.308"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.79, "source": "position", "t": 303.636, "timestamp": "2026-05-26T20:37:52.321"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.908, "source": "position", "t": 303.754, "timestamp": "2026-05-26T20:37:52.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.909, "source": "position", "t": 303.754, "timestamp": "2026-05-26T20:37:52.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 12.909, "source": "position", "t": 303.755, "timestamp": "2026-05-26T20:37:52.440"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 12.909, "source": "model", "speed": -0.42404829902406277, "t": 303.755, "timestamp": "2026-05-26T20:37:52.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.042, "source": "position", "t": 303.888, "timestamp": "2026-05-26T20:37:52.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.042, "source": "position", "t": 303.888, "timestamp": "2026-05-26T20:37:52.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.042, "source": "position", "t": 303.888, "timestamp": "2026-05-26T20:37:52.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.042, "source": "position", "t": 303.888, "timestamp": "2026-05-26T20:37:52.573"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 13.042, "source": "model", "speed": -0.42405362823267945, "t": 303.888, "timestamp": "2026-05-26T20:37:52.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.057, "source": "position", "t": 303.902, "timestamp": "2026-05-26T20:37:52.588"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.175, "source": "position", "t": 304.021, "timestamp": "2026-05-26T20:37:52.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.176, "source": "position", "t": 304.022, "timestamp": "2026-05-26T20:37:52.707"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.176, "source": "position", "t": 304.022, "timestamp": "2026-05-26T20:37:52.707"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 13.176, "source": "model", "speed": -0.42405842452043446, "t": 304.022, "timestamp": "2026-05-26T20:37:52.707"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.19, "source": "position", "t": 304.036, "timestamp": "2026-05-26T20:37:52.721"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.308, "source": "position", "t": 304.154, "timestamp": "2026-05-26T20:37:52.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.308, "source": "position", "t": 304.154, "timestamp": "2026-05-26T20:37:52.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.308, "source": "position", "t": 304.154, "timestamp": "2026-05-26T20:37:52.840"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 13.309, "source": "model", "speed": -0.424062741179414, "t": 304.155, "timestamp": "2026-05-26T20:37:52.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.442, "source": "position", "t": 304.288, "timestamp": "2026-05-26T20:37:52.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.442, "source": "position", "t": 304.288, "timestamp": "2026-05-26T20:37:52.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.442, "source": "position", "t": 304.288, "timestamp": "2026-05-26T20:37:52.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.442, "source": "position", "t": 304.288, "timestamp": "2026-05-26T20:37:52.973"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 13.442, "source": "model", "speed": -0.4240666261724956, "t": 304.288, "timestamp": "2026-05-26T20:37:52.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.575, "source": "position", "t": 304.421, "timestamp": "2026-05-26T20:37:53.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.575, "source": "position", "t": 304.421, "timestamp": "2026-05-26T20:37:53.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.576, "source": "position", "t": 304.421, "timestamp": "2026-05-26T20:37:53.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.576, "source": "position", "t": 304.422, "timestamp": "2026-05-26T20:37:53.107"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 13.576, "source": "model", "speed": -0.424070122666269, "t": 304.422, "timestamp": "2026-05-26T20:37:53.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.708, "source": "position", "t": 304.554, "timestamp": "2026-05-26T20:37:53.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.708, "source": "position", "t": 304.554, "timestamp": "2026-05-26T20:37:53.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.709, "source": "position", "t": 304.554, "timestamp": "2026-05-26T20:37:53.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.709, "source": "position", "t": 304.555, "timestamp": "2026-05-26T20:37:53.240"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 13.709, "source": "model", "speed": -0.42407326951066504, "t": 304.555, "timestamp": "2026-05-26T20:37:53.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.842, "source": "position", "t": 304.688, "timestamp": "2026-05-26T20:37:53.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.842, "source": "position", "t": 304.688, "timestamp": "2026-05-26T20:37:53.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.842, "source": "position", "t": 304.688, "timestamp": "2026-05-26T20:37:53.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.842, "source": "position", "t": 304.688, "timestamp": "2026-05-26T20:37:53.373"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 13.842, "source": "model", "speed": -0.42407610167062154, "t": 304.688, "timestamp": "2026-05-26T20:37:53.374"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.975, "source": "position", "t": 304.821, "timestamp": "2026-05-26T20:37:53.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.975, "source": "position", "t": 304.821, "timestamp": "2026-05-26T20:37:53.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.975, "source": "position", "t": 304.821, "timestamp": "2026-05-26T20:37:53.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 13.975, "source": "position", "t": 304.821, "timestamp": "2026-05-26T20:37:53.506"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 13.975, "source": "model", "speed": -0.4240786506145824, "t": 304.821, "timestamp": "2026-05-26T20:37:53.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.109, "source": "position", "t": 304.955, "timestamp": "2026-05-26T20:37:53.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.109, "source": "position", "t": 304.955, "timestamp": "2026-05-26T20:37:53.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.109, "source": "position", "t": 304.955, "timestamp": "2026-05-26T20:37:53.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.109, "source": "position", "t": 304.955, "timestamp": "2026-05-26T20:37:53.640"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 14.109, "source": "model", "speed": -0.42408094466414714, "t": 304.955, "timestamp": "2026-05-26T20:37:53.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.242, "source": "position", "t": 305.088, "timestamp": "2026-05-26T20:37:53.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.242, "source": "position", "t": 305.088, "timestamp": "2026-05-26T20:37:53.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.242, "source": "position", "t": 305.088, "timestamp": "2026-05-26T20:37:53.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.242, "source": "position", "t": 305.088, "timestamp": "2026-05-26T20:37:53.773"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 14.242, "source": "model", "speed": -0.4240830093087554, "t": 305.088, "timestamp": "2026-05-26T20:37:53.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.375, "source": "position", "t": 305.221, "timestamp": "2026-05-26T20:37:53.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.375, "source": "position", "t": 305.221, "timestamp": "2026-05-26T20:37:53.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.375, "source": "position", "t": 305.221, "timestamp": "2026-05-26T20:37:53.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.375, "source": "position", "t": 305.221, "timestamp": "2026-05-26T20:37:53.906"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 14.375, "source": "model", "speed": -0.42408486748890284, "t": 305.221, "timestamp": "2026-05-26T20:37:53.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.51, "source": "position", "t": 305.356, "timestamp": "2026-05-26T20:37:54.041"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.51, "source": "position", "t": 305.356, "timestamp": "2026-05-26T20:37:54.041"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.51, "source": "position", "t": 305.356, "timestamp": "2026-05-26T20:37:54.041"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.51, "source": "position", "t": 305.356, "timestamp": "2026-05-26T20:37:54.041"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 14.51, "source": "model", "speed": -0.42408653985103556, "t": 305.356, "timestamp": "2026-05-26T20:37:54.041"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.642, "source": "position", "t": 305.488, "timestamp": "2026-05-26T20:37:54.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.642, "source": "position", "t": 305.488, "timestamp": "2026-05-26T20:37:54.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.642, "source": "position", "t": 305.488, "timestamp": "2026-05-26T20:37:54.174"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 14.643, "source": "model", "speed": -0.42408804497695496, "t": 305.488, "timestamp": "2026-05-26T20:37:54.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.643, "source": "position", "t": 305.489, "timestamp": "2026-05-26T20:37:54.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.775, "source": "position", "t": 305.621, "timestamp": "2026-05-26T20:37:54.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.775, "source": "position", "t": 305.621, "timestamp": "2026-05-26T20:37:54.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.776, "source": "position", "t": 305.622, "timestamp": "2026-05-26T20:37:54.307"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 14.776, "source": "model", "speed": -0.42408939959028247, "t": 305.622, "timestamp": "2026-05-26T20:37:54.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.79, "source": "position", "t": 305.636, "timestamp": "2026-05-26T20:37:54.321"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.909, "source": "position", "t": 305.755, "timestamp": "2026-05-26T20:37:54.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.909, "source": "position", "t": 305.755, "timestamp": "2026-05-26T20:37:54.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.909, "source": "position", "t": 305.755, "timestamp": "2026-05-26T20:37:54.440"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 14.909, "source": "model", "speed": -0.4240906187422772, "t": 305.755, "timestamp": "2026-05-26T20:37:54.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 14.923, "source": "position", "t": 305.769, "timestamp": "2026-05-26T20:37:54.454"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.042, "source": "position", "t": 305.888, "timestamp": "2026-05-26T20:37:54.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.042, "source": "position", "t": 305.888, "timestamp": "2026-05-26T20:37:54.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.042, "source": "position", "t": 305.888, "timestamp": "2026-05-26T20:37:54.573"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 15.042, "source": "model", "speed": -0.42409171597907247, "t": 305.888, "timestamp": "2026-05-26T20:37:54.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.057, "source": "position", "t": 305.903, "timestamp": "2026-05-26T20:37:54.588"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.175, "source": "position", "t": 306.021, "timestamp": "2026-05-26T20:37:54.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.175, "source": "position", "t": 306.021, "timestamp": "2026-05-26T20:37:54.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.175, "source": "position", "t": 306.021, "timestamp": "2026-05-26T20:37:54.706"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 15.175, "source": "model", "speed": -0.4240927034921882, "t": 306.021, "timestamp": "2026-05-26T20:37:54.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.308, "source": "position", "t": 306.154, "timestamp": "2026-05-26T20:37:54.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.308, "source": "position", "t": 306.154, "timestamp": "2026-05-26T20:37:54.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.308, "source": "position", "t": 306.154, "timestamp": "2026-05-26T20:37:54.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.308, "source": "position", "t": 306.154, "timestamp": "2026-05-26T20:37:54.839"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 15.308, "source": "model", "speed": -0.42409359225399235, "t": 306.154, "timestamp": "2026-05-26T20:37:54.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.441, "source": "position", "t": 306.287, "timestamp": "2026-05-26T20:37:54.972"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.441, "source": "position", "t": 306.287, "timestamp": "2026-05-26T20:37:54.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.442, "source": "position", "t": 306.287, "timestamp": "2026-05-26T20:37:54.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.442, "source": "position", "t": 306.288, "timestamp": "2026-05-26T20:37:54.973"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 15.442, "source": "model", "speed": -0.4240943921396161, "t": 306.288, "timestamp": "2026-05-26T20:37:54.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.575, "source": "position", "t": 306.421, "timestamp": "2026-05-26T20:37:55.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.575, "source": "position", "t": 306.421, "timestamp": "2026-05-26T20:37:55.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.575, "source": "position", "t": 306.421, "timestamp": "2026-05-26T20:37:55.106"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 15.575, "source": "model", "speed": -0.42409511203667744, "t": 306.421, "timestamp": "2026-05-26T20:37:55.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.59, "source": "position", "t": 306.436, "timestamp": "2026-05-26T20:37:55.121"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.708, "source": "position", "t": 306.554, "timestamp": "2026-05-26T20:37:55.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.708, "source": "position", "t": 306.554, "timestamp": "2026-05-26T20:37:55.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.709, "source": "position", "t": 306.555, "timestamp": "2026-05-26T20:37:55.240"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 15.709, "source": "model", "speed": -0.42409575994403265, "t": 306.555, "timestamp": "2026-05-26T20:37:55.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.724, "source": "position", "t": 306.57, "timestamp": "2026-05-26T20:37:55.255"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.841, "source": "position", "t": 306.687, "timestamp": "2026-05-26T20:37:55.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.841, "source": "position", "t": 306.687, "timestamp": "2026-05-26T20:37:55.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.842, "source": "position", "t": 306.687, "timestamp": "2026-05-26T20:37:55.373"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 15.842, "source": "model", "speed": -0.42409634306065236, "t": 306.688, "timestamp": "2026-05-26T20:37:55.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.842, "source": "position", "t": 306.688, "timestamp": "2026-05-26T20:37:55.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.975, "source": "position", "t": 306.821, "timestamp": "2026-05-26T20:37:55.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.975, "source": "position", "t": 306.821, "timestamp": "2026-05-26T20:37:55.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.975, "source": "position", "t": 306.821, "timestamp": "2026-05-26T20:37:55.506"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 15.975, "source": "model", "speed": -0.4240968678656101, "t": 306.821, "timestamp": "2026-05-26T20:37:55.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 15.988, "source": "position", "t": 306.834, "timestamp": "2026-05-26T20:37:55.519"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.108, "source": "position", "t": 306.954, "timestamp": "2026-05-26T20:37:55.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.109, "source": "position", "t": 306.955, "timestamp": "2026-05-26T20:37:55.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.109, "source": "position", "t": 306.955, "timestamp": "2026-05-26T20:37:55.640"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 16.109, "source": "model", "speed": -0.4240973401900721, "t": 306.955, "timestamp": "2026-05-26T20:37:55.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.123, "source": "position", "t": 306.969, "timestamp": "2026-05-26T20:37:55.654"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.242, "source": "position", "t": 307.088, "timestamp": "2026-05-26T20:37:55.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.242, "source": "position", "t": 307.088, "timestamp": "2026-05-26T20:37:55.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.242, "source": "position", "t": 307.088, "timestamp": "2026-05-26T20:37:55.773"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 16.242, "source": "model", "speed": -0.42409776528208787, "t": 307.088, "timestamp": "2026-05-26T20:37:55.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.256, "source": "position", "t": 307.102, "timestamp": "2026-05-26T20:37:55.787"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.375, "source": "position", "t": 307.22, "timestamp": "2026-05-26T20:37:55.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.375, "source": "position", "t": 307.221, "timestamp": "2026-05-26T20:37:55.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.375, "source": "position", "t": 307.221, "timestamp": "2026-05-26T20:37:55.906"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 16.375, "source": "model", "speed": -0.4240981478649021, "t": 307.221, "timestamp": "2026-05-26T20:37:55.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.509, "source": "position", "t": 307.355, "timestamp": "2026-05-26T20:37:56.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.509, "source": "position", "t": 307.355, "timestamp": "2026-05-26T20:37:56.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.509, "source": "position", "t": 307.355, "timestamp": "2026-05-26T20:37:56.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.509, "source": "position", "t": 307.355, "timestamp": "2026-05-26T20:37:56.040"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.509, "source": "position", "t": 307.355, "timestamp": "2026-05-26T20:37:56.041"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 16.509, "source": "model", "speed": -0.42409849218943485, "t": 307.355, "timestamp": "2026-05-26T20:37:56.041"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.641, "source": "position", "t": 307.487, "timestamp": "2026-05-26T20:37:56.172"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.642, "source": "position", "t": 307.488, "timestamp": "2026-05-26T20:37:56.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.642, "source": "position", "t": 307.488, "timestamp": "2026-05-26T20:37:56.173"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 16.642, "source": "model", "speed": -0.42409880208151435, "t": 307.488, "timestamp": "2026-05-26T20:37:56.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.655, "source": "position", "t": 307.501, "timestamp": "2026-05-26T20:37:56.186"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.775, "source": "position", "t": 307.621, "timestamp": "2026-05-26T20:37:56.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.776, "source": "position", "t": 307.622, "timestamp": "2026-05-26T20:37:56.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.776, "source": "position", "t": 307.622, "timestamp": "2026-05-26T20:37:56.307"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 16.776, "source": "model", "speed": -0.42409908098438587, "t": 307.622, "timestamp": "2026-05-26T20:37:56.307"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.79, "source": "position", "t": 307.635, "timestamp": "2026-05-26T20:37:56.321"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.908, "source": "position", "t": 307.754, "timestamp": "2026-05-26T20:37:56.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.908, "source": "position", "t": 307.754, "timestamp": "2026-05-26T20:37:56.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 16.908, "source": "position", "t": 307.754, "timestamp": "2026-05-26T20:37:56.439"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 16.908, "source": "model", "speed": -0.42409933199697025, "t": 307.754, "timestamp": "2026-05-26T20:37:56.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.041, "source": "position", "t": 307.887, "timestamp": "2026-05-26T20:37:56.572"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.041, "source": "position", "t": 307.887, "timestamp": "2026-05-26T20:37:56.572"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.041, "source": "position", "t": 307.887, "timestamp": "2026-05-26T20:37:56.572"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.042, "source": "position", "t": 307.887, "timestamp": "2026-05-26T20:37:56.573"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 17.042, "source": "model", "speed": -0.42409955790829623, "t": 307.888, "timestamp": "2026-05-26T20:37:56.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.175, "source": "position", "t": 308.021, "timestamp": "2026-05-26T20:37:56.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.175, "source": "position", "t": 308.021, "timestamp": "2026-05-26T20:37:56.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.175, "source": "position", "t": 308.021, "timestamp": "2026-05-26T20:37:56.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.175, "source": "position", "t": 308.021, "timestamp": "2026-05-26T20:37:56.706"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 17.175, "source": "model", "speed": -0.4240997612284896, "t": 308.021, "timestamp": "2026-05-26T20:37:56.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.308, "source": "position", "t": 308.154, "timestamp": "2026-05-26T20:37:56.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.308, "source": "position", "t": 308.154, "timestamp": "2026-05-26T20:37:56.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.309, "source": "position", "t": 308.154, "timestamp": "2026-05-26T20:37:56.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.309, "source": "position", "t": 308.155, "timestamp": "2026-05-26T20:37:56.840"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 17.309, "source": "model", "speed": -0.4240999442166636, "t": 308.155, "timestamp": "2026-05-26T20:37:56.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.441, "source": "position", "t": 308.287, "timestamp": "2026-05-26T20:37:56.972"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.441, "source": "position", "t": 308.287, "timestamp": "2026-05-26T20:37:56.972"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.441, "source": "position", "t": 308.287, "timestamp": "2026-05-26T20:37:56.972"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.441, "source": "position", "t": 308.287, "timestamp": "2026-05-26T20:37:56.972"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 17.441, "source": "model", "speed": -0.4241001089060202, "t": 308.287, "timestamp": "2026-05-26T20:37:56.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.575, "source": "position", "t": 308.421, "timestamp": "2026-05-26T20:37:57.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.575, "source": "position", "t": 308.421, "timestamp": "2026-05-26T20:37:57.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.575, "source": "position", "t": 308.421, "timestamp": "2026-05-26T20:37:57.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.575, "source": "position", "t": 308.421, "timestamp": "2026-05-26T20:37:57.106"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 17.575, "source": "model", "speed": -0.4241002571264411, "t": 308.421, "timestamp": "2026-05-26T20:37:57.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.708, "source": "position", "t": 308.554, "timestamp": "2026-05-26T20:37:57.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.708, "source": "position", "t": 308.554, "timestamp": "2026-05-26T20:37:57.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.709, "source": "position", "t": 308.555, "timestamp": "2026-05-26T20:37:57.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.709, "source": "position", "t": 308.555, "timestamp": "2026-05-26T20:37:57.240"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 17.709, "source": "model", "speed": -0.42410039052481996, "t": 308.555, "timestamp": "2026-05-26T20:37:57.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.841, "source": "position", "t": 308.687, "timestamp": "2026-05-26T20:37:57.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.841, "source": "position", "t": 308.687, "timestamp": "2026-05-26T20:37:57.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.841, "source": "position", "t": 308.687, "timestamp": "2026-05-26T20:37:57.372"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 17.841, "source": "model", "speed": -0.42410051058336096, "t": 308.687, "timestamp": "2026-05-26T20:37:57.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.857, "source": "position", "t": 308.703, "timestamp": "2026-05-26T20:37:57.388"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.974, "source": "position", "t": 308.82, "timestamp": "2026-05-26T20:37:57.505"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.975, "source": "position", "t": 308.82, "timestamp": "2026-05-26T20:37:57.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.975, "source": "position", "t": 308.821, "timestamp": "2026-05-26T20:37:57.506"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 17.975, "source": "model", "speed": -0.42410061863604787, "t": 308.821, "timestamp": "2026-05-26T20:37:57.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 17.99, "source": "position", "t": 308.836, "timestamp": "2026-05-26T20:37:57.522"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.108, "source": "position", "t": 308.954, "timestamp": "2026-05-26T20:37:57.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.108, "source": "position", "t": 308.954, "timestamp": "2026-05-26T20:37:57.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.108, "source": "position", "t": 308.954, "timestamp": "2026-05-26T20:37:57.639"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 18.108, "source": "model", "speed": -0.42410071588346604, "t": 308.954, "timestamp": "2026-05-26T20:37:57.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.241, "source": "position", "t": 309.086, "timestamp": "2026-05-26T20:37:57.772"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.241, "source": "position", "t": 309.087, "timestamp": "2026-05-26T20:37:57.772"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.241, "source": "position", "t": 309.087, "timestamp": "2026-05-26T20:37:57.772"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.241, "source": "position", "t": 309.087, "timestamp": "2026-05-26T20:37:57.772"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 18.241, "source": "model", "speed": -0.4241008034061424, "t": 309.087, "timestamp": "2026-05-26T20:37:57.772"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.375, "source": "position", "t": 309.221, "timestamp": "2026-05-26T20:37:57.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.375, "source": "position", "t": 309.221, "timestamp": "2026-05-26T20:37:57.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.375, "source": "position", "t": 309.221, "timestamp": "2026-05-26T20:37:57.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.375, "source": "position", "t": 309.221, "timestamp": "2026-05-26T20:37:57.907"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 18.376, "source": "model", "speed": -0.4241008821765512, "t": 309.221, "timestamp": "2026-05-26T20:37:57.907"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.507, "source": "position", "t": 309.353, "timestamp": "2026-05-26T20:37:58.038"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.507, "source": "position", "t": 309.353, "timestamp": "2026-05-26T20:37:58.038"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.507, "source": "position", "t": 309.353, "timestamp": "2026-05-26T20:37:58.038"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.507, "source": "position", "t": 309.353, "timestamp": "2026-05-26T20:37:58.039"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 18.508, "source": "model", "speed": -0.424100953069919, "t": 309.353, "timestamp": "2026-05-26T20:37:58.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.641, "source": "position", "t": 309.487, "timestamp": "2026-05-26T20:37:58.172"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.642, "source": "position", "t": 309.488, "timestamp": "2026-05-26T20:37:58.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.642, "source": "position", "t": 309.488, "timestamp": "2026-05-26T20:37:58.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.642, "source": "position", "t": 309.488, "timestamp": "2026-05-26T20:37:58.173"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 18.642, "source": "model", "speed": -0.4241010168739501, "t": 309.488, "timestamp": "2026-05-26T20:37:58.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.773, "source": "position", "t": 309.619, "timestamp": "2026-05-26T20:37:58.304"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.774, "source": "position", "t": 309.62, "timestamp": "2026-05-26T20:37:58.305"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.774, "source": "position", "t": 309.62, "timestamp": "2026-05-26T20:37:58.305"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 18.774, "source": "model", "speed": -0.42410107429757804, "t": 309.62, "timestamp": "2026-05-26T20:37:58.305"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.788, "source": "position", "t": 309.633, "timestamp": "2026-05-26T20:37:58.319"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.908, "source": "position", "t": 309.754, "timestamp": "2026-05-26T20:37:58.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.908, "source": "position", "t": 309.754, "timestamp": "2026-05-26T20:37:58.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.908, "source": "position", "t": 309.754, "timestamp": "2026-05-26T20:37:58.440"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 18.909, "source": "model", "speed": -0.4241011259788432, "t": 309.755, "timestamp": "2026-05-26T20:37:58.440"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 18.923, "source": "position", "t": 309.769, "timestamp": "2026-05-26T20:37:58.455"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.042, "source": "position", "t": 309.888, "timestamp": "2026-05-26T20:37:58.574"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.043, "source": "position", "t": 309.889, "timestamp": "2026-05-26T20:37:58.574"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.043, "source": "position", "t": 309.889, "timestamp": "2026-05-26T20:37:58.574"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 19.043, "source": "model", "speed": -0.42410117249198187, "t": 309.889, "timestamp": "2026-05-26T20:37:58.574"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.058, "source": "position", "t": 309.903, "timestamp": "2026-05-26T20:37:58.589"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.174, "source": "position", "t": 310.02, "timestamp": "2026-05-26T20:37:58.705"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.175, "source": "position", "t": 310.021, "timestamp": "2026-05-26T20:37:58.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.175, "source": "position", "t": 310.021, "timestamp": "2026-05-26T20:37:58.706"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 19.175, "source": "model", "speed": -0.42410121435380665, "t": 310.021, "timestamp": "2026-05-26T20:37:58.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.308, "source": "position", "t": 310.154, "timestamp": "2026-05-26T20:37:58.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.308, "source": "position", "t": 310.154, "timestamp": "2026-05-26T20:37:58.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.308, "source": "position", "t": 310.154, "timestamp": "2026-05-26T20:37:58.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.308, "source": "position", "t": 310.154, "timestamp": "2026-05-26T20:37:58.839"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 19.308, "source": "model", "speed": -0.424101252029449, "t": 310.154, "timestamp": "2026-05-26T20:37:58.840"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.323, "source": "position", "t": 310.169, "timestamp": "2026-05-26T20:37:58.854"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.441, "source": "position", "t": 310.287, "timestamp": "2026-05-26T20:37:58.972"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.441, "source": "position", "t": 310.287, "timestamp": "2026-05-26T20:37:58.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.442, "source": "position", "t": 310.288, "timestamp": "2026-05-26T20:37:58.973"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 19.442, "source": "model", "speed": -0.42410128593752705, "t": 310.288, "timestamp": "2026-05-26T20:37:58.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.575, "source": "position", "t": 310.421, "timestamp": "2026-05-26T20:37:59.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.575, "source": "position", "t": 310.421, "timestamp": "2026-05-26T20:37:59.106"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.576, "source": "position", "t": 310.421, "timestamp": "2026-05-26T20:37:59.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.576, "source": "position", "t": 310.422, "timestamp": "2026-05-26T20:37:59.107"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 19.576, "source": "model", "speed": -0.4241013164547973, "t": 310.422, "timestamp": "2026-05-26T20:37:59.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.708, "source": "position", "t": 310.554, "timestamp": "2026-05-26T20:37:59.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.708, "source": "position", "t": 310.554, "timestamp": "2026-05-26T20:37:59.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.708, "source": "position", "t": 310.554, "timestamp": "2026-05-26T20:37:59.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.708, "source": "position", "t": 310.554, "timestamp": "2026-05-26T20:37:59.240"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 19.709, "source": "model", "speed": -0.42410134392034055, "t": 310.555, "timestamp": "2026-05-26T20:37:59.240"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.841, "source": "position", "t": 310.687, "timestamp": "2026-05-26T20:37:59.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.841, "source": "position", "t": 310.687, "timestamp": "2026-05-26T20:37:59.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.841, "source": "position", "t": 310.687, "timestamp": "2026-05-26T20:37:59.372"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 19.841, "source": "model", "speed": -0.42410136863932946, "t": 310.687, "timestamp": "2026-05-26T20:37:59.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.841, "source": "position", "t": 310.687, "timestamp": "2026-05-26T20:37:59.372"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.975, "source": "position", "t": 310.821, "timestamp": "2026-05-26T20:37:59.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.975, "source": "position", "t": 310.821, "timestamp": "2026-05-26T20:37:59.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.975, "source": "position", "t": 310.821, "timestamp": "2026-05-26T20:37:59.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 19.975, "source": "position", "t": 310.821, "timestamp": "2026-05-26T20:37:59.506"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 19.975, "source": "model", "speed": -0.4241013908864195, "t": 310.821, "timestamp": "2026-05-26T20:37:59.507"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.108, "source": "position", "t": 310.954, "timestamp": "2026-05-26T20:37:59.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.108, "source": "position", "t": 310.954, "timestamp": "2026-05-26T20:37:59.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.108, "source": "position", "t": 310.954, "timestamp": "2026-05-26T20:37:59.640"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 20.109, "source": "model", "speed": -0.42410141090880055, "t": 310.954, "timestamp": "2026-05-26T20:37:59.640"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.122, "source": "position", "t": 310.968, "timestamp": "2026-05-26T20:37:59.654"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.242, "source": "position", "t": 311.088, "timestamp": "2026-05-26T20:37:59.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.242, "source": "position", "t": 311.088, "timestamp": "2026-05-26T20:37:59.773"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.242, "source": "position", "t": 311.088, "timestamp": "2026-05-26T20:37:59.774"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 20.243, "source": "model", "speed": -0.4241014289289435, "t": 311.088, "timestamp": "2026-05-26T20:37:59.774"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.257, "source": "position", "t": 311.103, "timestamp": "2026-05-26T20:37:59.788"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.375, "source": "position", "t": 311.221, "timestamp": "2026-05-26T20:37:59.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.375, "source": "position", "t": 311.221, "timestamp": "2026-05-26T20:37:59.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.375, "source": "position", "t": 311.221, "timestamp": "2026-05-26T20:37:59.906"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 20.375, "source": "model", "speed": -0.4241014451470721, "t": 311.221, "timestamp": "2026-05-26T20:37:59.906"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.389, "source": "position", "t": 311.235, "timestamp": "2026-05-26T20:37:59.920"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.508, "source": "position", "t": 311.354, "timestamp": "2026-05-26T20:38:00.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.508, "source": "position", "t": 311.354, "timestamp": "2026-05-26T20:38:00.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.508, "source": "position", "t": 311.354, "timestamp": "2026-05-26T20:38:00.039"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 20.508, "source": "model", "speed": -0.42410145974338787, "t": 311.354, "timestamp": "2026-05-26T20:38:00.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.523, "source": "position", "t": 311.369, "timestamp": "2026-05-26T20:38:00.054"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.641, "source": "position", "t": 311.487, "timestamp": "2026-05-26T20:38:00.172"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.641, "source": "position", "t": 311.487, "timestamp": "2026-05-26T20:38:00.172"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.641, "source": "position", "t": 311.487, "timestamp": "2026-05-26T20:38:00.172"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 20.641, "source": "model", "speed": -0.42410147288007205, "t": 311.487, "timestamp": "2026-05-26T20:38:00.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.774, "source": "position", "t": 311.62, "timestamp": "2026-05-26T20:38:00.305"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.774, "source": "position", "t": 311.62, "timestamp": "2026-05-26T20:38:00.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.775, "source": "position", "t": 311.621, "timestamp": "2026-05-26T20:38:00.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.775, "source": "position", "t": 311.621, "timestamp": "2026-05-26T20:38:00.306"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 20.775, "source": "model", "speed": -0.42410148470308784, "t": 311.621, "timestamp": "2026-05-26T20:38:00.306"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.907, "source": "position", "t": 311.753, "timestamp": "2026-05-26T20:38:00.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.908, "source": "position", "t": 311.754, "timestamp": "2026-05-26T20:38:00.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.908, "source": "position", "t": 311.754, "timestamp": "2026-05-26T20:38:00.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 20.908, "source": "position", "t": 311.754, "timestamp": "2026-05-26T20:38:00.439"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 20.908, "source": "model", "speed": -0.42410149534380204, "t": 311.754, "timestamp": "2026-05-26T20:38:00.439"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.042, "source": "position", "t": 311.888, "timestamp": "2026-05-26T20:38:00.573"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.043, "source": "position", "t": 311.888, "timestamp": "2026-05-26T20:38:00.574"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.043, "source": "position", "t": 311.889, "timestamp": "2026-05-26T20:38:00.574"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.043, "source": "position", "t": 311.889, "timestamp": "2026-05-26T20:38:00.574"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 21.175, "source": "model", "speed": -0.4241015049204448, "t": 312.021, "timestamp": "2026-05-26T20:38:00.706"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.191, "source": "position", "t": 312.037, "timestamp": "2026-05-26T20:38:00.722"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.191, "source": "position", "t": 312.037, "timestamp": "2026-05-26T20:38:00.722"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.191, "source": "position", "t": 312.037, "timestamp": "2026-05-26T20:38:00.723"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 21.192, "source": "model", "speed": -0.42410151353942327, "t": 312.038, "timestamp": "2026-05-26T20:38:00.723"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.206, "source": "position", "t": 312.052, "timestamp": "2026-05-26T20:38:00.737"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.308, "source": "position", "t": 312.154, "timestamp": "2026-05-26T20:38:00.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.308, "source": "position", "t": 312.154, "timestamp": "2026-05-26T20:38:00.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.308, "source": "position", "t": 312.154, "timestamp": "2026-05-26T20:38:00.839"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 21.308, "source": "model", "speed": -0.4241015212965039, "t": 312.154, "timestamp": "2026-05-26T20:38:00.839"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.323, "source": "position", "t": 312.169, "timestamp": "2026-05-26T20:38:00.854"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.442, "source": "position", "t": 312.288, "timestamp": "2026-05-26T20:38:00.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.442, "source": "position", "t": 312.288, "timestamp": "2026-05-26T20:38:00.973"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.442, "source": "position", "t": 312.288, "timestamp": "2026-05-26T20:38:00.974"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.443, "source": "position", "t": 312.288, "timestamp": "2026-05-26T20:38:00.974"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 21.576, "source": "model", "speed": -0.4241015282778765, "t": 312.422, "timestamp": "2026-05-26T20:38:01.107"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.591, "source": "position", "t": 312.437, "timestamp": "2026-05-26T20:38:01.122"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.591, "source": "position", "t": 312.437, "timestamp": "2026-05-26T20:38:01.122"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.591, "source": "position", "t": 312.437, "timestamp": "2026-05-26T20:38:01.123"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 21.592, "source": "model", "speed": -0.4241015345611118, "t": 312.438, "timestamp": "2026-05-26T20:38:01.123"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.605, "source": "position", "t": 312.451, "timestamp": "2026-05-26T20:38:01.136"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.708, "source": "position", "t": 312.554, "timestamp": "2026-05-26T20:38:01.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.708, "source": "position", "t": 312.554, "timestamp": "2026-05-26T20:38:01.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.708, "source": "position", "t": 312.554, "timestamp": "2026-05-26T20:38:01.239"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 21.708, "source": "model", "speed": -0.42410154021602364, "t": 312.554, "timestamp": "2026-05-26T20:38:01.239"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.841, "source": "position", "t": 312.687, "timestamp": "2026-05-26T20:38:01.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.842, "source": "position", "t": 312.688, "timestamp": "2026-05-26T20:38:01.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.842, "source": "position", "t": 312.688, "timestamp": "2026-05-26T20:38:01.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.842, "source": "position", "t": 312.688, "timestamp": "2026-05-26T20:38:01.373"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 21.842, "source": "model", "speed": -0.42410154530544425, "t": 312.688, "timestamp": "2026-05-26T20:38:01.373"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.975, "source": "position", "t": 312.821, "timestamp": "2026-05-26T20:38:01.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.975, "source": "position", "t": 312.821, "timestamp": "2026-05-26T20:38:01.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.975, "source": "position", "t": 312.821, "timestamp": "2026-05-26T20:38:01.506"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 21.975, "source": "position", "t": 312.821, "timestamp": "2026-05-26T20:38:01.506"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 22.108, "source": "model", "speed": -0.4241015498859228, "t": 312.954, "timestamp": "2026-05-26T20:38:01.639"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.122, "source": "position", "t": 312.968, "timestamp": "2026-05-26T20:38:01.653"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.122, "source": "position", "t": 312.968, "timestamp": "2026-05-26T20:38:01.653"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.122, "source": "position", "t": 312.968, "timestamp": "2026-05-26T20:38:01.653"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.122, "source": "position", "t": 312.968, "timestamp": "2026-05-26T20:38:01.653"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 22.122, "source": "model", "speed": -0.4241015540083535, "t": 312.968, "timestamp": "2026-05-26T20:38:01.653"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.241, "source": "position", "t": 313.087, "timestamp": "2026-05-26T20:38:01.772"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.241, "source": "position", "t": 313.087, "timestamp": "2026-05-26T20:38:01.772"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.241, "source": "position", "t": 313.087, "timestamp": "2026-05-26T20:38:01.772"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.241, "source": "position", "t": 313.087, "timestamp": "2026-05-26T20:38:01.772"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 22.374, "source": "model", "speed": -0.42410155771854113, "t": 313.22, "timestamp": "2026-05-26T20:38:01.905"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.389, "source": "position", "t": 313.235, "timestamp": "2026-05-26T20:38:01.920"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.389, "source": "position", "t": 313.235, "timestamp": "2026-05-26T20:38:01.920"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.389, "source": "position", "t": 313.235, "timestamp": "2026-05-26T20:38:01.920"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 22.389, "source": "model", "speed": -0.42410156105771, "t": 313.235, "timestamp": "2026-05-26T20:38:01.920"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.4, "source": "position", "t": 313.246, "timestamp": "2026-05-26T20:38:01.931"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.405, "source": "position", "t": 313.251, "timestamp": "2026-05-26T20:38:01.936"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.508, "source": "position", "t": 313.354, "timestamp": "2026-05-26T20:38:02.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.508, "source": "position", "t": 313.354, "timestamp": "2026-05-26T20:38:02.039"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.508, "source": "position", "t": 313.354, "timestamp": "2026-05-26T20:38:02.039"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 22.517, "source": "model", "speed": -0.424101564062962, "t": 313.363, "timestamp": "2026-05-26T20:38:02.048"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.642, "source": "position", "t": 313.488, "timestamp": "2026-05-26T20:38:02.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.642, "source": "position", "t": 313.488, "timestamp": "2026-05-26T20:38:02.173"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.642, "source": "position", "t": 313.488, "timestamp": "2026-05-26T20:38:02.174"}
+{"action": -0.4241015911102295, "angle": -39.31599888255871, "detections": 0, "norm_yaw": -0.9828999720639677, "recording_t": 22.643, "source": "model", "speed": -0.4241015667676888, "t": 313.489, "timestamp": "2026-05-26T20:38:02.174"}
+{"angle": -39.31599888255871, "pan_raw": 17434377, "recording_t": 22.656, "source": "position", "t": 313.502, "timestamp": "2026-05-26T20:38:02.187"}
+{"event": "stop", "frames": 171, "recording_t": 22.662, "source": "record", "t": 313.508, "timestamp": "2026-05-26T20:38:02.193"}

@@ -6,6 +6,7 @@ from utils import (pan_mapping_func1, pan_mapping_func2,
 
 class ReceiveWorker(QThread):
     angle_updated = pyqtSignal(float)
+    telemetry = pyqtSignal(dict)
 
     def __init__(self, port):
         super().__init__()
@@ -17,7 +18,8 @@ class ReceiveWorker(QThread):
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         if hasattr(socket, 'SO_REUSEPORT'):
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
-        sock.bind(("192.168.1.163", self.port))
+        sock.bind(("192.168.1.163", self.port)) #HARDCODED LAPTOP/DEVICE PORT
+        #sock.bind(("0.0.0.0", self.port))
         sock.settimeout(1.0)
         try:
             while self._running:
@@ -35,6 +37,11 @@ class ReceiveWorker(QThread):
                         else:
                             continue
                         self.angle_updated.emit(angle)
+                        self.telemetry.emit({
+                            "source": "position",
+                            "angle": float(angle),
+                            "pan_raw": int(pan_raw),
+                        })
                 except Exception:
                     pass
                 time.sleep(0.001)

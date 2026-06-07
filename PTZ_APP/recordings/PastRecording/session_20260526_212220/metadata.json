@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-05-26T21:22:20",
+  "stopped_at": "2026-05-26T21:22:41",
+  "frames": 139,
+  "video": "video.mp4",
+  "command_log": "command_log.jsonl",
+  "video_debug_overlay": true,
+  "sync_fields": [
+    "frame_index",
+    "recording_t"
+  ]
+}

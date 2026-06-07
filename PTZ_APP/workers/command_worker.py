@@ -1,10 +1,12 @@
-from PyQt6.QtCore import QThread, QMutex
+from PyQt6.QtCore import QThread, QMutex, pyqtSignal
 import socket, time
 from utils import visca_speed_mapping
 
 VISCA_QUERY_POS = bytes.fromhex("01 00 00 05 00 00 00 00 81 09 06 12 FF")
 
 class CommandWorker(QThread):
+    telemetry = pyqtSignal(dict)
+
     def __init__(self, send_ip, port):
         super().__init__()
         self.send_ip = send_ip
@@ -39,6 +41,14 @@ class CommandWorker(QThread):
                             f"01 00 00 09 00 00 00 00 "
                             f"81 01 06 02 {speed_str} 00 01 0A 07 09 00 00 00 00 FF")
                         sock.sendto(cmd, (self.send_ip, self.port))
+                        self.telemetry.emit({
+                            "source": "visca",
+                            "event": "pan",
+                            "direction": "left",
+                            "speed": float(speed),
+                            "speed_hex": speed_str,
+                            "packet": cmd.hex(" ").upper(),
+                        })
                         print(f"[VISCA] PAN LEFT  speed={speed:.3f} speed_str={speed_str} → {cmd.hex(' ').upper()}")
                         last_state = "left"
                         last_speed_str = speed_str
@@ -49,6 +59,14 @@ class CommandWorker(QThread):
                             f"01 00 00 09 00 00 00 00 "
                             f"81 01 06 02 {speed_str} 00 0E 07 01 08 00 00 00 00 FF")
                         sock.sendto(cmd, (self.send_ip, self.port))
+                        self.telemetry.emit({
+                            "source": "visca",
+                            "event": "pan",
+                            "direction": "right",
+                            "speed": float(speed),
+                            "speed_hex": speed_str,
+                            "packet": cmd.hex(" ").upper(),
+                        })
                         print(f"[VISCA] PAN RIGHT speed={speed:.3f} speed_str={speed_str} → {cmd.hex(' ').upper()}")
                         last_state = "right"
                         last_speed_str = speed_str
@@ -60,6 +78,13 @@ class CommandWorker(QThread):
                         sock.sendto(cmd1, (self.send_ip, self.port))
                         print(f"[VISCA] STOP (1/2) → {cmd1.hex(' ').upper()}")
                         sock.sendto(cmd2, (self.send_ip, self.port))
+                        self.telemetry.emit({
+                            "source": "visca",
+                            "event": "stop",
+                            "direction": "stop",
+                            "speed": 0.0,
+                            "packet": f"{cmd1.hex(' ').upper()} | {cmd2.hex(' ').upper()}",
+                        })
                         print(f"[VISCA] STOP (2/2) → {cmd2.hex(' ').upper()}")
                         last_state = None
                         last_speed_str = None

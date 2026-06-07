@@ -13,6 +13,7 @@ from utils import pan, get_court_region, isOnCourt
 class DetectionWorker(QThread):
     frame_ready = pyqtSignal(np.ndarray)  # annotated frame → ControlPage.display_frame()
     speed_updated = pyqtSignal(float)     # pan speed → CommandWorker.set_speed()
+    telemetry = pyqtSignal(dict)
 
     def __init__(self, usb_controller, camera_json_path="camera.json"):
         super().__init__()
@@ -242,6 +243,14 @@ class DetectionWorker(QThread):
             speed = speed * 0.9 + action * 0.1
 
             # ── Emit results to main thread ───────────────────────────
+            self.telemetry.emit({
+                "source": "model",
+                "angle": float(angle),
+                "norm_yaw": float(norm_yaw),
+                "action": float(action),
+                "speed": float(speed),
+                "detections": int(heatmap.sum().item()),
+            })
             self.speed_updated.emit(speed)
             # .copy() so the Qt main thread gets its own buffer —
             # prevents SIGABRT race condition in cv2.cvtColor on macOS

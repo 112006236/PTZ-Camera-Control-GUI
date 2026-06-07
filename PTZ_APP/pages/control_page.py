@@ -1,12 +1,16 @@
 # pages/control_page.py
 import os
 import cv2
+import json
 import numpy as np
+import socket
+import time
+from collections import deque
 from datetime import datetime
 from pathlib import Path
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
-    QGroupBox, QMessageBox, QCheckBox, QFileDialog
+    QGroupBox, QMessageBox, QCheckBox, QFileDialog, QPlainTextEdit
 )
 from PyQt6.QtCore import QTimer, Qt, pyqtSlot
 from PyQt6.QtGui import QImage, QPixmap, QFont
@@ -45,9 +49,20 @@ class ControlPage(QWidget):
         self.is_recording = False
         self.video_writer = None
         self.recording_path = None
+        self.recording_session_dir = None
+        self.recording_log_file = None
+        self.recording_started_at = None
+        self.recording_started_wall = None
+        self.latest_frame = None
+        self.latest_model_event = None
+        self.latest_visca_event = None
+        self.latest_position_event = None
         self.frame_count = 0
         self.recordings_dir = Path("./recordings")
         self.recordings_dir.mkdir(exist_ok=True)
+        self.telemetry_started_at = time.monotonic()
+        self.telemetry_rows = deque(maxlen=500)
+        self.telemetry_collapsed = False
 
         # [FIX-4] Create timer but do NOT start it here.
         # showEvent / hideEvent manage start / stop so the camera is only
@@ -83,6 +98,37 @@ class ControlPage(QWidget):
         self.video_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.video_label.setStyleSheet("background: black; color: white; border: 3px solid #34495e;")
         self.video_label.setMinimumSize(640, 400)
+
+        telemetry_group = QGroupBox("PTZ Command Log")
+        telemetry_group.setStyleSheet("QGroupBox { font-weight: bold; font-size: 14px; }")
+        telemetry_layout = QVBoxLayout(telemetry_group)
+        telemetry_header = QHBoxLayout()
+        self.telemetry_log = QPlainTextEdit()
+        self.telemetry_log.setReadOnly(True)
+        self.telemetry_log.setMaximumBlockCount(500)
+        self.telemetry_log.setStyleSheet(
+            "background:#111; color:#d7f7d7; padding:8px; "
+            "font-family: 'Courier New', monospace; font-size: 11px;"
+        )
+        self.telemetry_log.setPlaceholderText("Model, VISCA, and pan-position events will appear here.")
+        self.btn_toggle_log = QPushButton("Hide Log")
+        self.btn_toggle_log.setStyleSheet(self._btn_style("#2c3e50", "#1f2d3a"))
+        self.btn_toggle_log.clicked.connect(self.toggle_telemetry_log)
+        self.btn_clear_log = QPushButton("Clear Log")
+        self.btn_clear_log.setStyleSheet(self._btn_style("#566573", "#424949"))
+        self.btn_clear_log.clicked.connect(self.clear_telemetry_log)
+        telemetry_header.addWidget(self.btn_toggle_log)
+        telemetry_header.addWidget(self.btn_clear_log)
+        telemetry_header.addStretch()
+        telemetry_layout.addLayout(telemetry_header)
+        telemetry_layout.addWidget(self.telemetry_log, 1)
+
+        content_panel = QWidget()
+        content_layout = QHBoxLayout(content_panel)
+        content_layout.setContentsMargins(0, 0, 0, 0)
+        content_layout.setSpacing(10)
+        content_layout.addWidget(self.video_label, 3)
+        content_layout.addWidget(telemetry_group, 2)
 
         self.status_label = QLabel("⚫ Not Recording")
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -172,7 +218,7 @@ class ControlPage(QWidget):
 
         main_layout.addWidget(self.visca_info_label)
         main_layout.addWidget(self.calib_info_label)
-        main_layout.addWidget(self.video_label, 1)
+        main_layout.addWidget(content_panel, 1)
         main_layout.addWidget(self.status_label)
         main_layout.addWidget(self.frame_counter_label)
         main_layout.addWidget(control_panel)
@@ -359,6 +405,8 @@ class ControlPage(QWidget):
 
         send_ip, port = net
 
+        self._center_camera_before_tracking(send_ip, port)
+
         self.command_worker   = CommandWorker(send_ip, port)
         self.receive_worker   = ReceiveWorker(port)
         self.detection_worker = DetectionWorker(self.usb, camera_json_path=active_json)
@@ -375,8 +423,11 @@ class ControlPage(QWidget):
 
         # [FIX-1] Wire angle: ReceiveWorker → DetectionWorker
         self.receive_worker.angle_updated.connect(self.detection_worker.set_angle)
+        self.receive_worker.telemetry.connect(self._on_telemetry)
         # Wire speed: DetectionWorker → CommandWorker
         self.detection_worker.speed_updated.connect(self.command_worker.set_speed)
+        self.detection_worker.telemetry.connect(self._on_telemetry)
+        self.command_worker.telemetry.connect(self._on_telemetry)
         # Wire frames: DetectionWorker → display
         self.detection_worker.frame_ready.connect(self._on_frame_ready)
 
@@ -394,15 +445,41 @@ class ControlPage(QWidget):
         self.chk_no_calib.setEnabled(False)   # lock mode while running
         print(f"✓ AI tracking started  |  calibration: {active_json}")
 
+    def _center_camera_before_tracking(self, send_ip, port):
+        center_cmd = bytes.fromhex(
+            "01 00 00 09 00 00 00 00 "
+            "81 01 06 02 12 12 00 00 00 00 00 00 00 00 FF"
+        )
+        try:
+            if self.visca and self.visca.sock:
+                self.visca.send(self.visca.abs_center())
+            else:
+                with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+                    sock.sendto(center_cmd, (send_ip, port))
+            self._on_telemetry({
+                "source": "setup",
+                "event": "center_before_tracking",
+                "packet": center_cmd.hex(" ").upper(),
+            })
+        except Exception as e:
+            self._on_telemetry({
+                "source": "setup",
+                "event": "center_before_tracking_failed",
+                "error": str(e),
+            })
+
     def _stop_workers(self):
         if self.detection_worker:
             self.detection_worker.frame_ready.disconnect(self._on_frame_ready)
+            self.detection_worker.telemetry.disconnect(self._on_telemetry)
             self.detection_worker.stop()
             self.detection_worker = None
         if self.command_worker:
+            self.command_worker.telemetry.disconnect(self._on_telemetry)
             self.command_worker.stop()
             self.command_worker = None
         if self.receive_worker:
+            self.receive_worker.telemetry.disconnect(self._on_telemetry)
             self.receive_worker.stop()
             self.receive_worker = None
 
@@ -460,11 +537,17 @@ class ControlPage(QWidget):
         self._write_and_display(frame)
 
     def _write_and_display(self, frame: np.ndarray):
-    # Write clean frame to disk BEFORE stamping the overlay
+        self.latest_frame = frame.copy()
         if self.is_recording and self.video_writer is not None:
-            self.video_writer.write(frame)
-            self.frame_count += 1
+            recording_t = round(time.monotonic() - self.recording_started_at, 3)
+            frame_index = self.frame_count + 1
+            recorded_frame = self._build_recording_debug_frame(
+                frame, frame_index, recording_t
+            )
+            self.video_writer.write(recorded_frame)
+            self.frame_count = frame_index
             self.frame_counter_label.setText(f"Frames: {self.frame_count}")
+            self._write_frame_event(frame_index, recording_t)
 
         # Stamp overlay on a copy so the recorded frame stays clean
         display_frame = frame.copy()
@@ -489,6 +572,246 @@ class ControlPage(QWidget):
         )
         self.video_label.setPixmap(pixmap)
 
+    def _build_recording_debug_frame(
+        self, frame: np.ndarray, frame_index: int, recording_t: float
+    ) -> np.ndarray:
+        recorded = frame.copy()
+        match_status = self._model_visca_match_status()
+        lines = [f"t={recording_t:08.3f}s  frame={frame_index:06d}"]
+
+        if self.latest_model_event:
+            model = self.latest_model_event
+            model_direction = self._model_direction(model)
+            lines.append(
+                "MODEL "
+                f"action={model_direction.upper()} "
+                f"speed={model.get('speed', 0):+.4f} "
+                f"det={model.get('detections', 0)}"
+            )
+        if self.latest_visca_event:
+            visca = self.latest_visca_event
+            lines.append(
+                "VISCA "
+                f"action={visca.get('direction', '').upper()} "
+                f"speed={visca.get('speed', 0):+.4f} "
+                f"hex={visca.get('speed_hex', '--')}"
+            )
+        lines.append(f"STATUS {match_status}")
+        if self.latest_position_event:
+            pos = self.latest_position_event
+            lines.append(
+                "POS   "
+                f"angle={pos.get('angle', 0):.2f} "
+                f"raw={pos.get('pan_raw', '')}"
+            )
+
+        x, y = 12, 24
+        line_height = 24
+        panel_width = min(recorded.shape[1] - 24, 760)
+        panel_height = 12 + line_height * len(lines)
+        overlay = recorded.copy()
+        cv2.rectangle(
+            overlay,
+            (6, 6),
+            (6 + panel_width, 6 + panel_height),
+            (0, 0, 0),
+            -1,
+        )
+        cv2.addWeighted(overlay, 0.55, recorded, 0.45, 0, recorded)
+        for i, line in enumerate(lines):
+            cv2.putText(
+                recorded,
+                line,
+                (x, y + i * line_height),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.62,
+                (255, 255, 255),
+                2,
+                cv2.LINE_AA,
+            )
+        return recorded
+
+    # ------------------------------------------------------------------
+    # TELEMETRY
+    # ------------------------------------------------------------------
+
+    @pyqtSlot(dict)
+    def _on_telemetry(self, event: dict):
+        event = dict(event)
+        now = datetime.now()
+        event["timestamp"] = now.isoformat(timespec="milliseconds")
+        event["t"] = round(time.monotonic() - self.telemetry_started_at, 3)
+        self._update_latest_telemetry(event)
+        if self.is_recording and self.recording_started_at is not None:
+            event["recording_t"] = round(time.monotonic() - self.recording_started_at, 3)
+            self._write_telemetry_event(event)
+
+        line = self._format_telemetry_line(event)
+        self.telemetry_rows.append(line)
+        if self.telemetry_collapsed:
+            return
+        self.telemetry_log.appendPlainText(line)
+        scrollbar = self.telemetry_log.verticalScrollBar()
+        scrollbar.setValue(scrollbar.maximum())
+
+    def _update_latest_telemetry(self, event: dict):
+        source = event.get("source")
+        if source == "model":
+            enriched = dict(event)
+            enriched["model_direction"] = self._model_direction(enriched)
+            self.latest_model_event = enriched
+        elif source == "visca":
+            enriched = dict(event)
+            enriched["visca_direction"] = enriched.get("direction", "unknown")
+            self.latest_visca_event = enriched
+        elif source == "position":
+            self.latest_position_event = dict(event)
+
+    @staticmethod
+    def _model_direction(event: dict) -> str:
+        speed = float(event.get("speed", 0.0))
+        if speed < 0:
+            return "left"
+        if speed > 0:
+            return "right"
+        return "hold"
+
+    def _model_visca_match_status(self) -> str:
+        if not self.latest_model_event:
+            return "PENDING: no model decision yet"
+        model_direction = self._model_direction(self.latest_model_event)
+        if model_direction == "hold":
+            return "MATCH: model is holding"
+        if not self.latest_visca_event:
+            return "PENDING: no VISCA command yet"
+        visca_direction = self.latest_visca_event.get("direction", "unknown")
+        if model_direction == visca_direction:
+            return f"MATCH: model {model_direction.upper()} = VISCA {visca_direction.upper()}"
+        return f"MISMATCH: model {model_direction.upper()} but VISCA {visca_direction.upper()}"
+
+    def _format_telemetry_line(self, event: dict) -> str:
+        stamp = event.get("timestamp", "")[11:23]
+        source = event.get("source", "event").upper()
+        if event.get("source") == "model":
+            direction = event.get("model_direction") or self._model_direction(event)
+            return (
+                f"{stamp} | MODEL | wants={direction.upper():>5} "
+                f"speed={event.get('speed', 0):+7.4f} "
+                f"det={event.get('detections', 0)}"
+            )
+        if event.get("source") == "visca":
+            return (
+                f"{stamp} | VISCA | did={event.get('direction', '').upper():>5} "
+                f"speed={event.get('speed', 0):+7.4f} "
+                f"hex={event.get('speed_hex', '--')} "
+                f"{self._model_visca_match_status()}"
+            )
+        if event.get("source") == "position":
+            return (
+                f"{stamp} | POS   | angle={event.get('angle', 0):7.2f} "
+                f"raw={event.get('pan_raw', '')}"
+            )
+        return f"{stamp} | {source:<6} | {event}"
+
+    def clear_telemetry_log(self):
+        self.telemetry_rows.clear()
+        self.telemetry_log.clear()
+
+    def toggle_telemetry_log(self):
+        self.telemetry_collapsed = not self.telemetry_collapsed
+        self.telemetry_log.setVisible(not self.telemetry_collapsed)
+        if self.telemetry_collapsed:
+            self.btn_toggle_log.setText("Show Log")
+            return
+
+        self.btn_toggle_log.setText("Hide Log")
+        self.telemetry_log.setPlainText("\n".join(self.telemetry_rows))
+        scrollbar = self.telemetry_log.verticalScrollBar()
+        scrollbar.setValue(scrollbar.maximum())
+
+    def _write_telemetry_event(self, event: dict):
+        if self.recording_log_file is None:
+            return
+        self.recording_log_file.write(
+            json.dumps(self._simplify_log_event(event), sort_keys=True) + "\n"
+        )
+        self.recording_log_file.flush()
+
+    def _write_frame_event(self, frame_index: int, recording_t: float):
+        self._write_telemetry_event({
+            "timestamp": datetime.now().isoformat(timespec="milliseconds"),
+            "t": round(time.monotonic() - self.telemetry_started_at, 3),
+            "recording_t": recording_t,
+            "source": "frame",
+            "frame_index": int(frame_index),
+            "model_direction": self._model_direction(self.latest_model_event)
+                if self.latest_model_event else None,
+            "model_speed": self.latest_model_event.get("speed")
+                if self.latest_model_event else None,
+            "model_action": self.latest_model_event.get("action")
+                if self.latest_model_event else None,
+            "detections": self.latest_model_event.get("detections")
+                if self.latest_model_event else None,
+            "visca_direction": self.latest_visca_event.get("direction")
+                if self.latest_visca_event else None,
+            "visca_speed": self.latest_visca_event.get("speed")
+                if self.latest_visca_event else None,
+            "match_status": self._model_visca_match_status(),
+            "position_angle": self.latest_position_event.get("angle")
+                if self.latest_position_event else None,
+        })
+
+    def _simplify_log_event(self, event: dict) -> dict:
+        source = event.get("source")
+        simple = {
+            "source": source,
+            "timestamp": event.get("timestamp"),
+            "recording_t": event.get("recording_t"),
+        }
+        if source == "record":
+            for key in ("event", "video", "fps", "width", "height", "frames"):
+                if key in event:
+                    simple[key] = event[key]
+            return simple
+        if source == "model":
+            simple.update({
+                "model_direction": self._model_direction(event),
+                "speed": event.get("speed"),
+                "action": event.get("action"),
+                "detections": event.get("detections"),
+                "angle": event.get("angle"),
+            })
+            return simple
+        if source == "visca":
+            simple.update({
+                "visca_direction": event.get("direction"),
+                "speed": event.get("speed"),
+                "speed_hex": event.get("speed_hex"),
+                "match_status": self._model_visca_match_status(),
+            })
+            return simple
+        if source == "position":
+            simple.update({
+                "angle": event.get("angle"),
+                "pan_raw": event.get("pan_raw"),
+            })
+            return simple
+        if source == "frame":
+            for key in (
+                "frame_index", "model_direction", "model_speed", "model_action",
+                "detections", "visca_direction", "visca_speed", "match_status",
+                "position_angle",
+            ):
+                simple[key] = event.get(key)
+            return simple
+        if source == "setup":
+            simple.update({
+                "event": event.get("event"),
+                "error": event.get("error"),
+            })
+            return simple
+        return event
+
     # ------------------------------------------------------------------
     # RECORDING
     # ------------------------------------------------------------------
@@ -505,14 +828,18 @@ class ControlPage(QWidget):
                 f"Unexpected error:\n\n{traceback.format_exc()}")
 
     def start_recording(self):
-        frame = self.usb.read()
+        frame = self.latest_frame
+        if frame is None and not self.ai_running:
+            frame = self.usb.read()
         if frame is None:
             QMessageBox.warning(self, "Error", "Cannot read from camera!")
             return
 
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename  = f"recording_{timestamp}.mp4"
-        self.recording_path = self.recordings_dir / filename
+        self.recording_session_dir = self.recordings_dir / f"session_{timestamp}"
+        self.recording_session_dir.mkdir(parents=True, exist_ok=True)
+        filename = "video.mp4"
+        self.recording_path = self.recording_session_dir / filename
 
         height, width = frame.shape[:2]
         fourcc = cv2.VideoWriter_fourcc(*'mp4v')
@@ -522,23 +849,67 @@ class ControlPage(QWidget):
         self.video_writer = cv2.VideoWriter(
             str(self.recording_path), fourcc, fps, (width, height)
         )
+        self.recording_log_file = open(
+            self.recording_session_dir / "command_log.jsonl", "w", encoding="utf-8"
+        )
+        self.recording_started_at = time.monotonic()
+        self.recording_started_wall = datetime.now()
+        self._write_telemetry_event({
+            "timestamp": self.recording_started_wall.isoformat(timespec="milliseconds"),
+            "t": round(time.monotonic() - self.telemetry_started_at, 3),
+            "recording_t": 0.0,
+            "source": "record",
+            "event": "start",
+            "video": filename,
+            "fps": float(fps),
+            "width": int(width),
+            "height": int(height),
+        })
 
         self.is_recording = True
         self.frame_count  = 0
         self.btn_record.setText("⏹ Stop Recording")
         self.btn_record.setStyleSheet(self._btn_style("#95a5a6", "#7f8c8d", min_width=180))
-        self.status_label.setText(f"🔴 Recording: {filename}")
+        self.status_label.setText(f"🔴 Recording: {self.recording_session_dir.name}/{filename}")
         self.status_label.setStyleSheet("""
             background: #e74c3c; color: white; padding: 8px;
             font-size: 14px; font-weight: bold; border-radius: 5px;
         """)
 
     def stop_recording(self):
+        session_dir = self.recording_session_dir
         if self.video_writer is not None:
             self.video_writer.release()
             self.video_writer = None
+        if self.recording_log_file is not None:
+            self._write_telemetry_event({
+                "timestamp": datetime.now().isoformat(timespec="milliseconds"),
+                "t": round(time.monotonic() - self.telemetry_started_at, 3),
+                "recording_t": round(time.monotonic() - self.recording_started_at, 3)
+                    if self.recording_started_at is not None else None,
+                "source": "record",
+                "event": "stop",
+                "frames": int(self.frame_count),
+            })
+            self.recording_log_file.close()
+            self.recording_log_file = None
+        if session_dir is not None:
+            metadata = {
+                "started_at": self.recording_started_wall.isoformat(timespec="seconds")
+                    if self.recording_started_wall else None,
+                "stopped_at": datetime.now().isoformat(timespec="seconds"),
+                "frames": int(self.frame_count),
+                "video": self.recording_path.name if self.recording_path else None,
+                "command_log": "command_log.jsonl",
+                "video_debug_overlay": True,
+                "sync_fields": ["frame_index", "recording_t"],
+            }
+            with open(session_dir / "metadata.json", "w", encoding="utf-8") as f:
+                json.dump(metadata, f, indent=2)
 
         self.is_recording = False
+        self.recording_started_at = None
+        self.recording_started_wall = None
         self.btn_record.setText("🔴 Start Recording")
         self.btn_record.setStyleSheet(self._btn_style("#e74c3c", "#c0392b", min_width=180))
         self.status_label.setText("⚫ Not Recording")
@@ -548,9 +919,11 @@ class ControlPage(QWidget):
         """)
         QMessageBox.information(
             self, "Recording Saved",
-            f"File: {self.recording_path.name}\n"
+            f"Session: {session_dir.name if session_dir else 'Unknown'}\n"
+            f"Video: {self.recording_path.name if self.recording_path else 'Unknown'}\n"
+            f"Log: command_log.jsonl\n"
             f"Frames: {self.frame_count}\n"
-            f"Location: {self.recording_path.parent}"
+            f"Location: {session_dir if session_dir else self.recordings_dir}"
         )
 
     def open_recordings_folder(self):
