@@ -132,14 +132,9 @@ the matching visible point on the frozen camera image. The available points are:
 | 12 | Left key / free-throw-lane bottom point |
 | 13 | Left-bottom outer court corner |
 
-Court Diagram:
+Court landmark diagram:
 
-10 -------- 6 -------- 0
-|                     |
-11       8  |  4      1
-12       9  |  5      2
-|                     |
-13 -------- 7 -------- 3
+![Court landmark points for extrinsic calibration](CourtLandmark.png)
 
 At least 4 points are required, but using more well-distributed points is better.
 Try to mark points from both the left and right sides of the court when they are
