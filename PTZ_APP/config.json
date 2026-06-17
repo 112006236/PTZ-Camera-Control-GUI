@@ -4,7 +4,8 @@
     "port": 52381,
     "auto_connect": false,
     "raw_visca": false,
-    "last_connected": "2026-06-05T17:23:37.283436"
+    "command_profile": "default",
+    "last_connected": "2026-06-14T14:25:53.500122"
   },
   "usb_camera": {
     "device_index": 0,

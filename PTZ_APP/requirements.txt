@@ -1,0 +1,12 @@
+# GUI
+PyQt6>=6.6
+
+# Camera, calibration, and image processing
+opencv-python>=4.8
+numpy>=1.24
+scipy>=1.10
+shapely>=2.0
+
+# AI model inference
+torch>=2.0
+ultralytics>=8.0

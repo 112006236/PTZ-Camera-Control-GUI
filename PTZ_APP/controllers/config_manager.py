@@ -67,6 +67,7 @@ class ConfigManager:
                 "port": 1259,
                 "auto_connect": False,
                 "raw_visca": False,          # --- NEW ---
+                "command_profile": "default",
                 "last_connected": None
             },
             "usb_camera": {
@@ -88,14 +89,19 @@ class ConfigManager:
         # Guarantee the key exists for older config.json files that predate
         # this field — _merge_defaults handles new sessions but belt-and-braces here
         config.setdefault("raw_visca", False)   # --- NEW ---
+        config.setdefault("command_profile", "default")
         return config
 
-    def set_visca_config(self, ip, port, auto_connect=False, raw_visca=False):  # --- NEW param ---
+    def set_visca_config(
+        self, ip, port, auto_connect=False, raw_visca=False,
+        command_profile="default"
+    ):
         self.config["visca"] = {
             "ip": str(ip),
             "port": int(port),
             "auto_connect": bool(auto_connect),
             "raw_visca": bool(raw_visca),        # --- NEW ---
+            "command_profile": str(command_profile or "default"),
             "last_connected": self.config.get("visca", {}).get("last_connected")
         }
         return self.save_config()

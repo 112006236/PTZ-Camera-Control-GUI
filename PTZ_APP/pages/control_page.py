@@ -267,19 +267,36 @@ class ControlPage(QWidget):
 
     def _update_visca_info(self):
         ip, port, connected = None, None, False
+        raw_visca = False
+        command_profile = "default"
         if self.visca and self.visca.camera_ip:
             ip = self.visca.camera_ip
             port = self.visca.port
             connected = self.visca.sock is not None
+            raw_visca = getattr(self.visca, "raw_visca", False)
+            command_profile = getattr(self.visca, "command_profile", "default")
         if not ip and self.config:
             cfg = self.config.get_visca_config()
             ip = cfg.get("ip", "—")
             port = cfg.get("port", "—")
+            raw_visca = cfg.get("raw_visca", False)
+            command_profile = cfg.get("command_profile", "default")
+        profile_label = {
+            "default": "Default PTZ",
+            "ipevo_continuous": "IPEVO Continuous",
+        }.get(command_profile, command_profile)
+        transport = "Raw" if raw_visca else "IP"
         if connected:
-            text  = f"🟢 VISCA Connected  |  IP: {ip}  |  Port: {port}"
+            text  = (
+                f"🟢 VISCA Connected  |  IP: {ip}  |  Port: {port}  |  "
+                f"Profile: {profile_label}  |  Transport: {transport}"
+            )
             style = "background:#1e8449; color:white; padding:6px; font-weight:bold;"
         elif ip:
-            text  = f"🔴 VISCA Not Connected  |  Saved IP: {ip}  |  Port: {port}"
+            text  = (
+                f"🔴 VISCA Not Connected  |  Saved IP: {ip}  |  Port: {port}  |  "
+                f"Profile: {profile_label}  |  Transport: {transport}"
+            )
             style = "background:#922b21; color:white; padding:6px; font-weight:bold;"
         else:
             text  = "⚫ VISCA Not Configured — go to Configuration page"
@@ -361,16 +378,24 @@ class ControlPage(QWidget):
 
     def _get_network_config(self):
         send_ip, port = None, None
-        if self.visca and self.visca.camera_ip:
+        raw_visca = False
+        command_profile = "default"
+        controller_has_config = bool(self.visca and self.visca.camera_ip)
+        if controller_has_config:
             send_ip = self.visca.camera_ip
             port    = self.visca.port
-        elif self.config:
+            raw_visca = getattr(self.visca, "raw_visca", False)
+            command_profile = getattr(self.visca, "command_profile", "default")
+        if self.config:
             cfg     = self.config.get_visca_config()
-            send_ip = cfg.get("ip")
-            port    = cfg.get("port")
+            send_ip = send_ip or cfg.get("ip")
+            port    = port or cfg.get("port")
+            if not controller_has_config:
+                raw_visca = cfg.get("raw_visca", False)
+                command_profile = cfg.get("command_profile", "default")
         if not send_ip or not port:
             return None
-        return send_ip, int(port)
+        return send_ip, int(port), command_profile, raw_visca
 
     def _start_workers(self):
         from workers.detection_worker import DetectionWorker
@@ -403,11 +428,15 @@ class ControlPage(QWidget):
                     return
                 active_json = None   # signal to DetectionWorker: no calibration
 
-        send_ip, port = net
+        send_ip, port, command_profile, raw_visca = net
 
-        self._center_camera_before_tracking(send_ip, port)
+        self._center_camera_before_tracking(send_ip, port, raw_visca)
 
-        self.command_worker   = CommandWorker(send_ip, port)
+        self.command_worker   = CommandWorker(
+            send_ip, port,
+            command_profile=command_profile,
+            raw_visca=raw_visca,
+        )
         self.receive_worker   = ReceiveWorker(port)
         self.detection_worker = DetectionWorker(self.usb, camera_json_path=active_json)
 
@@ -445,21 +474,22 @@ class ControlPage(QWidget):
         self.chk_no_calib.setEnabled(False)   # lock mode while running
         print(f"✓ AI tracking started  |  calibration: {active_json}")
 
-    def _center_camera_before_tracking(self, send_ip, port):
+    def _center_camera_before_tracking(self, send_ip, port, raw_visca=False):
         center_cmd = bytes.fromhex(
             "01 00 00 09 00 00 00 00 "
             "81 01 06 02 12 12 00 00 00 00 00 00 00 00 FF"
         )
+        payload = center_cmd[8:] if raw_visca and len(center_cmd) > 8 else center_cmd
         try:
             if self.visca and self.visca.sock:
                 self.visca.send(self.visca.abs_center())
             else:
                 with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
-                    sock.sendto(center_cmd, (send_ip, port))
+                    sock.sendto(payload, (send_ip, port))
             self._on_telemetry({
                 "source": "setup",
                 "event": "center_before_tracking",
-                "packet": center_cmd.hex(" ").upper(),
+                "packet": payload.hex(" ").upper(),
             })
         except Exception as e:
             self._on_telemetry({
@@ -787,6 +817,7 @@ class ControlPage(QWidget):
                 "visca_direction": event.get("direction"),
                 "speed": event.get("speed"),
                 "speed_hex": event.get("speed_hex"),
+                "command_profile": event.get("command_profile"),
                 "match_status": self._model_visca_match_status(),
             })
             return simple

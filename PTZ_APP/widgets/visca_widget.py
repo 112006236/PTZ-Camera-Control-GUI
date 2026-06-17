@@ -1,7 +1,7 @@
 # widgets/visca_widget.py
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QPushButton,
-    QLabel, QLineEdit, QFormLayout, QMessageBox, QCheckBox
+    QLabel, QLineEdit, QFormLayout, QMessageBox, QCheckBox, QComboBox
 )
 from PyQt6.QtCore import Qt
 
@@ -38,6 +38,15 @@ class ViscaWidget(QWidget):
             "without the 8-byte VISCA-over-IP framing header.\n"
             "Example: PTZOptics cameras in serial-bridged mode."
         )
+
+        self.profile_input = QComboBox()
+        self.profile_input.addItem("Default PTZ", "default")
+        self.profile_input.addItem("IPEVO Continuous", "ipevo_continuous")
+        self.profile_input.setToolTip(
+            "Select how LEFT/RIGHT pan packets are built.\n"
+            "Default PTZ keeps the existing GUI and automatic-tracking commands.\n"
+            "IPEVO Continuous uses the 81 01 06 01 continuous pan commands."
+        )
         
         self.status_label = QLabel("● Not Connected")
         self.status_label.setStyleSheet("color: #e74c3c; font-weight: bold;")
@@ -65,6 +74,7 @@ class ViscaWidget(QWidget):
 
         form.addRow("Camera IP:", self.ip_input)
         form.addRow("Port:", self.port_input)
+        form.addRow("Command Profile:", self.profile_input)
         form.addRow("", self.auto_connect_checkbox)
         form.addRow("", self.raw_visca_checkbox)   # sits below auto-connect
         form.addRow("Status:", self.status_label)
@@ -89,7 +99,12 @@ class ViscaWidget(QWidget):
         ]
         for label, action in test_actions:
             btn = QPushButton(label)
-            btn.clicked.connect(lambda checked, a=action: self.send(a))
+            if action in ("Left", "Right"):
+                btn.pressed.connect(lambda a=action: self.send(a))
+                btn.released.connect(lambda: self.send("Stop"))
+                btn.setToolTip("Hold to move. Release to stop.")
+            else:
+                btn.clicked.connect(lambda checked, a=action: self.send(a))
             btn.setMinimumWidth(80)
             btns.addWidget(btn)
 
@@ -116,21 +131,27 @@ class ViscaWidget(QWidget):
             self.auto_connect_checkbox.setChecked(visca_config.get("auto_connect", False))
             # --- NEW: restore raw mode flag ---
             self.raw_visca_checkbox.setChecked(visca_config.get("raw_visca", False))
+            profile = visca_config.get("command_profile", "default")
+            idx = self.profile_input.findData(profile)
+            self.profile_input.setCurrentIndex(idx if idx >= 0 else 0)
             
             last_connected = visca_config.get("last_connected")
             raw_tag = " [Raw VISCA]" if visca_config.get("raw_visca") else ""
+            profile_tag = self.profile_input.currentText()
             if last_connected:
                 self.output.setText(
                     f"Settings loaded\n"
                     f"IP: {visca_config['ip']}\n"
                     f"Port: {visca_config['port']}{raw_tag}\n"
+                    f"Profile: {profile_tag}\n"
                     f"Last connected: {last_connected[:16]}"
                 )
             else:
                 self.output.setText(
                     f"Settings loaded\n"
                     f"IP: {visca_config['ip']}\n"
-                    f"Port: {visca_config['port']}{raw_tag}"
+                    f"Port: {visca_config['port']}{raw_tag}\n"
+                    f"Profile: {profile_tag}"
                 )
             print("✓ VISCA settings loaded from config")
         except Exception as e:
@@ -159,12 +180,15 @@ class ViscaWidget(QWidget):
                 return
             
             raw = self.raw_visca_checkbox.isChecked()
+            profile = self.profile_input.currentData() or "default"
+            profile_label = self.profile_input.currentText()
 
             # --- NEW: pass raw_visca into config ---
             success = self.config.set_visca_config(
                 ip, port,
                 self.auto_connect_checkbox.isChecked(),
-                raw_visca=raw
+                raw_visca=raw,
+                command_profile=profile,
             )
             
             if success:
@@ -173,9 +197,13 @@ class ViscaWidget(QWidget):
                     f"VISCA configuration saved successfully!\n\n"
                     f"IP: {ip}\nPort: {port}\n"
                     f"Auto-connect: {'Enabled' if self.auto_connect_checkbox.isChecked() else 'Disabled'}\n"
-                    f"Mode: {'Raw VISCA' if raw else 'VISCA over IP'}"
+                    f"Mode: {'Raw VISCA' if raw else 'VISCA over IP'}\n"
+                    f"Command Profile: {profile_label}"
                 )
-                self.output.setText(f"✓ Settings saved\nIP: {ip}\nPort: {port}{raw_tag}")
+                self.output.setText(
+                    f"✓ Settings saved\nIP: {ip}\nPort: {port}{raw_tag}\n"
+                    f"Profile: {profile_label}"
+                )
             else:
                 QMessageBox.warning(self, "Save Failed",
                     "Failed to save VISCA configuration.\nPlease check file permissions.")
@@ -187,19 +215,23 @@ class ViscaWidget(QWidget):
             ip   = self.ip_input.text().strip()
             port = self.port_input.text().strip()
             raw  = self.raw_visca_checkbox.isChecked()   # --- NEW ---
+            profile = self.profile_input.currentData() or "default"
+            profile_label = self.profile_input.currentText()
             
             if not ip or not port:
                 self.output.setText("⚠ Please enter IP address and port")
                 return
             
             # --- NEW: pass raw_visca flag ---
-            self.visca.connect(ip, port, raw_visca=raw)
+            self.visca.connect(ip, port, raw_visca=raw, command_profile=profile)
             
             self.status_label.setText("● Connected")
             self.status_label.setStyleSheet("color: #27ae60; font-weight: bold;")
             
             self.config.set_visca_config(ip, port,
-                self.auto_connect_checkbox.isChecked(), raw_visca=raw)
+                self.auto_connect_checkbox.isChecked(),
+                raw_visca=raw,
+                command_profile=profile)
             self.config.update_visca_last_connected()
             
             mode = "Raw VISCA" if raw else "VISCA over IP"
@@ -207,9 +239,10 @@ class ViscaWidget(QWidget):
                 f"✓ Connected successfully\n"
                 f"IP: {ip}\nPort: {port}\n"
                 f"Mode: {mode}\n"
+                f"Profile: {profile_label}\n"
                 f"Ready for commands"
             )
-            print(f"✓ VISCA connected to {ip}:{port} [{mode}]")
+            print(f"✓ VISCA connected to {ip}:{port} [{mode}, {profile_label}]")
             
         except Exception as e:
             self.status_label.setText("● Connection Failed")

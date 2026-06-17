@@ -2,16 +2,21 @@
 import socket
 
 class ViscaController:
+    PROFILE_DEFAULT = "default"
+    PROFILE_IPEVO_CONTINUOUS = "ipevo_continuous"
+
     def __init__(self):
         self.sock = None
         self.camera_ip = None
         self.port = None
         self.raw_visca = False   # --- NEW ---
+        self.command_profile = self.PROFILE_DEFAULT
 
-    def connect(self, camera_ip, port, raw_visca=False):
+    def connect(self, camera_ip, port, raw_visca=False, command_profile=PROFILE_DEFAULT):
         self.camera_ip = camera_ip
         self.port = int(port)
         self.raw_visca = raw_visca               # --- NEW ---
+        self.command_profile = command_profile or self.PROFILE_DEFAULT
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.sock.bind(("0.0.0.0", self.port))
         self.sock.settimeout(1.0)
@@ -43,19 +48,35 @@ class ViscaController:
             "81 01 06 02 12 12 00 00 00 00 00 00 00 00 FF"
         )
 
-    @staticmethod
-    def pan_left(speed="18"):
+    @classmethod
+    def build_pan_left(cls, speed="18", command_profile=PROFILE_DEFAULT):
+        if command_profile == cls.PROFILE_IPEVO_CONTINUOUS:
+            return bytes.fromhex(
+                f"01 00 00 09 00 00 00 00 "
+                f"81 01 06 01 {speed} {speed} 01 03 FF"
+            )
         return bytes.fromhex(
             f"01 00 00 09 00 00 00 00 "
             f"81 01 06 02 {speed} 00 01 0A 07 09 00 00 00 00 FF"
         )
 
-    @staticmethod
-    def pan_right(speed="18"):
+    @classmethod
+    def build_pan_right(cls, speed="18", command_profile=PROFILE_DEFAULT):
+        if command_profile == cls.PROFILE_IPEVO_CONTINUOUS:
+            return bytes.fromhex(
+                f"01 00 00 09 00 00 00 00 "
+                f"81 01 06 01 {speed} {speed} 02 03 FF"
+            )
         return bytes.fromhex(
             f"01 00 00 09 00 00 00 00 "
             f"81 01 06 02 {speed} 00 0E 07 01 08 00 00 00 00 FF"
         )
+
+    def pan_left(self, speed="18"):
+        return self.build_pan_left(speed, self.command_profile)
+
+    def pan_right(self, speed="18"):
+        return self.build_pan_right(speed, self.command_profile)
 
     @staticmethod
     def stop():
