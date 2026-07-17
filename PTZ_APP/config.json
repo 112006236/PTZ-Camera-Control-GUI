@@ -1,0 +1,22 @@
+{
+  "visca": {
+    "ip": "192.168.1.168",
+    "port": 52381,
+    "auto_connect": false,
+    "raw_visca": false,
+    "command_profile": "default",
+    "manual_left_limit_angle": null,
+    "manual_right_limit_angle": null,
+    "last_connected": "2026-07-17T13:55:57.722043"
+  },
+  "usb_camera": {
+    "device_index": 0,
+    "resolution_width": 640,
+    "resolution_height": 480
+  },
+  "calibration": {
+    "last_intrinsic_date": null,
+    "last_extrinsic_date": "2026-07-17T13:55:39.936628",
+    "active_camera_json": "C:/Users/MSI Taiwan/PTZ_camera_control_tasks/PTZ-Camera-Control-GUI/PTZ_APP/calibration_data/Dorm_Test.json"
+  }
+}

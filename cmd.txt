@@ -1,0 +1,2 @@
+conda run -n ptz_env python main_window.py
+conda run -n ptz_env python manual.py
