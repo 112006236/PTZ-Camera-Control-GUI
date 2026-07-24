@@ -389,6 +389,7 @@ class ControlPage(QWidget):
         command_profile = "default"
         left_limit = None
         right_limit = None
+        listen_ip = "0.0.0.0"
         controller_has_config = bool(self.visca and self.visca.camera_ip)
         if controller_has_config:
             send_ip = self.visca.camera_ip
@@ -401,12 +402,13 @@ class ControlPage(QWidget):
             port    = port or cfg.get("port")
             left_limit = cfg.get("manual_left_limit_angle")
             right_limit = cfg.get("manual_right_limit_angle")
+            listen_ip = cfg.get("listen_ip", "0.0.0.0")
             if not controller_has_config:
                 raw_visca = cfg.get("raw_visca", False)
                 command_profile = cfg.get("command_profile", "default")
         if not send_ip or not port:
             return None
-        return send_ip, int(port), command_profile, raw_visca, left_limit, right_limit
+        return send_ip, int(port), command_profile, raw_visca, left_limit, right_limit, listen_ip
 
     def _start_workers(self):
         from workers.detection_worker import DetectionWorker
@@ -439,7 +441,7 @@ class ControlPage(QWidget):
                     return
                 active_json = None   # signal to DetectionWorker: no calibration
 
-        send_ip, port, command_profile, raw_visca, left_limit, right_limit = net
+        send_ip, port, command_profile, raw_visca, left_limit, right_limit, listen_ip = net
 
         self._center_camera_before_tracking(send_ip, port, raw_visca)
 
@@ -450,7 +452,7 @@ class ControlPage(QWidget):
             pan_left_limit_angle=left_limit,
             pan_right_limit_angle=right_limit,
         )
-        self.receive_worker   = ReceiveWorker(port)
+        self.receive_worker   = ReceiveWorker(port, listen_ip)
         self.detection_worker = DetectionWorker(self.usb, camera_json_path=active_json)
 
         # Disable court filter UI if no calibration — court polygon won't exist

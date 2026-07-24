@@ -76,7 +76,7 @@ def visca_speed_mapping(speed):
         speed_str = "12"
     return speed_str
 
-def get_boundary_points(rvec, tvec, K, samples_per_edge=50):
+def get_boundary_points(rvec, tvec, K, dist=None, samples_per_edge=50):
     edge_lines = [
         (np.array([14, 0, 7.5]), np.array([-14, 0, 7.5])),   # top sideline
         (np.array([-14, 0, 7.5]), np.array([-14, 0, -7.5])), # left baseline
@@ -96,14 +96,14 @@ def get_boundary_points(rvec, tvec, K, samples_per_edge=50):
             if point_cam[2] <= 0:
                 continue  # Skip points behind the camera
 
-            point_2d, _ = cv2.projectPoints(point_3d.reshape(1, 3), rvec, tvec, K, None)
+            point_2d, _ = cv2.projectPoints(point_3d.reshape(1, 3), rvec, tvec, K, dist)
             boundary_pts_2d.append(point_2d[0][0])
 
     return boundary_pts_2d
 
-def get_court_region(rvec, tvec, K, frame_w=1280, frame_h=720):  # ← add size params
+def get_court_region(rvec, tvec, K, frame_w=1280, frame_h=720, dist=None):  # ← add size params
     img_box = box(0, 0, frame_w, frame_h)
-    pts = get_boundary_points(rvec, tvec, K)
+    pts = get_boundary_points(rvec, tvec, K, dist=dist)
     poly = Polygon(pts)
     court = img_box.intersection(poly)
     return court

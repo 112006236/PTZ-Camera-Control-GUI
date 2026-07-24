@@ -158,7 +158,7 @@ class DetectionWorker(QThread):
             if self.has_calib:
                 nrvec, ntvec = pan(angle - self.init_angle, self.rvec, self.tvec)
                 # Pass actual frame size so court polygon clips correctly
-                court = get_court_region(nrvec, ntvec, self.K, frame_w, frame_h)
+                court = get_court_region(nrvec, ntvec, self.K, frame_w, frame_h, self.dist)
             else:
                 nrvec, ntvec = self.rvec, self.tvec
 

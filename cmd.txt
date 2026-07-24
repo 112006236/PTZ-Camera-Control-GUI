@@ -1,2 +1,17 @@
 conda run -n ptz_env python main_window.py
 conda run -n ptz_env python manual.py
+conda run -n ptz311 python SocketServer.py
+
+OFF
+├─ SocketClient
+├─ ButtonController
+├─ ManualCameraController
+└─ Capture Camera View component on each active camera
+
+ON
+├─ LabelPoints
+├─ MultiCameraController
+├─ Preprocessing_Label_Points
+├─ VideoPlayer
+├─ Active camera
+└─ EventSystem

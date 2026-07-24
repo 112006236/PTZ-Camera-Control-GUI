@@ -111,6 +111,73 @@ class VerificationDialog(QDialog):
         )
 
 
+class LargeMarkingDialog(QDialog):
+    """Large frozen-frame view for precise extrinsic point marking."""
+
+    def __init__(self, calibration_page, parent=None):
+        super().__init__(parent)
+        self.calibration_page = calibration_page
+        self.setWindowTitle("Large Calibration Marking View")
+        self.setModal(False)
+        self.resize(1250, 860)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+
+        layout = QVBoxLayout(self)
+        self.status_label = QLabel()
+        self.status_label.setWordWrap(True)
+        self.status_label.setStyleSheet("background:#ecf0f1; padding:8px;")
+
+        self.image_label = ClickableImageLabel()
+        self.image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.image_label.setStyleSheet("background:black; border:2px solid #3498db;")
+        self.image_label.setMinimumSize(1180, 720)
+        self.image_label.clicked.connect(self._on_large_click)
+
+        close_btn = QPushButton("Close")
+        close_btn.clicked.connect(self.accept)
+
+        layout.addWidget(self.status_label)
+        layout.addWidget(self.image_label, 1)
+        layout.addWidget(close_btn)
+        self.refresh_image()
+
+    def refresh_image(self):
+        page = self.calibration_page
+        if page.frozen_frame is None:
+            self.status_label.setText("Lock the camera position before opening the large view.")
+            return
+        selected = (
+            "No point selected"
+            if page.current_point_index is None
+            else f"Selected Point #{page.current_point_index}"
+        )
+        self.status_label.setText(
+            f"{selected} | Click the image to mark. Arrow keys adjust the last point; Shift+Arrow moves 5 px."
+        )
+        display = page._draw_marked_frame()
+        rgb = cv2.cvtColor(display, cv2.COLOR_BGR2RGB)
+        h, w, ch = rgb.shape
+        qt_image = QImage(rgb.data, w, h, ch * w, QImage.Format.Format_RGB888)
+        pixmap = QPixmap.fromImage(qt_image)
+        self.image_label.setPixmap(
+            pixmap.scaled(
+                self.image_label.size(),
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+        )
+
+    def _on_large_click(self, x, y):
+        if self.calibration_page._handle_image_label_click(self.image_label, x, y):
+            self.refresh_image()
+
+    def keyPressEvent(self, event):
+        if self.calibration_page._handle_fine_adjust_key(event):
+            self.refresh_image()
+            return
+        super().keyPressEvent(event)
+
+
 class ExtrinsicCalibrationPage(QWidget):
     """
     Extrinsic Calibration Page
@@ -156,12 +223,16 @@ class ExtrinsicCalibrationPage(QWidget):
                PTZ mode without requiring a page reload.
     """
 
-    def __init__(self, usb_controller, visca_controller, config_manager=None, go_back_callback=None):
+    def __init__(
+        self, usb_controller, visca_controller, config_manager=None,
+        go_back_callback=None, go_control_callback=None
+    ):
         super().__init__()
         self.usb = usb_controller
         self.visca = visca_controller
         self.config = config_manager
         self.go_back_callback = go_back_callback
+        self.go_control_callback = go_control_callback
         self._ensure_visca_config_loaded()
 
         # ================= CALIBRATION DATA =================
@@ -192,6 +263,8 @@ class ExtrinsicCalibrationPage(QWidget):
         self.is_marking_mode = False
         self.current_point_index = None
         self.camera_angle = 0.0     # updated live by ReceiveWorker
+        self.calibration_completed = False
+        self.large_marking_dialog = None
 
         # Calibration results
         self.rvec = None
@@ -243,7 +316,7 @@ class ExtrinsicCalibrationPage(QWidget):
         if port is None:
             print("⚠ ExtrinsicCalibrationPage: no port configured, angle will stay 0.0")
             return
-        self.receive_worker = ReceiveWorker(port)
+        self.receive_worker = ReceiveWorker(port, self._get_listen_ip())
         self.receive_worker.angle_updated.connect(self._on_angle_updated)
         self.receive_worker.start()
         print(f"✓ ExtrinsicCalibrationPage: ReceiveWorker started on port {port}")
@@ -257,6 +330,12 @@ class ExtrinsicCalibrationPage(QWidget):
             if port:
                 return int(port)
         return None
+
+    def _get_listen_ip(self):
+        if self.config:
+            cfg = self.config.get_visca_config()
+            return cfg.get("listen_ip", "0.0.0.0")
+        return "0.0.0.0"
 
     @pyqtSlot(float)
     def _on_angle_updated(self, angle: float):
@@ -274,6 +353,7 @@ class ExtrinsicCalibrationPage(QWidget):
 
     def build_ui(self):
         main_layout = QHBoxLayout(self)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
         # ===== LEFT PANEL =====
         left_panel = QWidget()
@@ -411,6 +491,11 @@ class ExtrinsicCalibrationPage(QWidget):
         self.btn_unlock.clicked.connect(self.unlock_position)
         self.btn_unlock.setEnabled(False)
 
+        self.btn_large_view = QPushButton("Open Large View")
+        self.btn_large_view.setStyleSheet("background:#2980b9; color:white; padding:8px;")
+        self.btn_large_view.clicked.connect(self.open_large_marking_view)
+        self.btn_large_view.setEnabled(False)
+
         self.btn_calibrate = QPushButton("Calculate Extrinsic Calibration")
         self.btn_calibrate.setStyleSheet("""
             QPushButton {
@@ -440,6 +525,7 @@ class ExtrinsicCalibrationPage(QWidget):
         right_layout.addWidget(self.btn_clear_last)
         right_layout.addWidget(self.btn_clear_all)
         right_layout.addWidget(self.btn_unlock)
+        right_layout.addWidget(self.btn_large_view)
         right_layout.addWidget(self.btn_calibrate)
         right_layout.addWidget(self.btn_back)
 
@@ -539,6 +625,7 @@ class ExtrinsicCalibrationPage(QWidget):
         # Enable point marking and unlock button
         self.point_list.setEnabled(True)
         self.btn_unlock.setEnabled(True)
+        self.btn_large_view.setEnabled(True)
         self.is_marking_mode = True
 
         QMessageBox.information(
@@ -597,6 +684,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.btn_center.setEnabled(True)
         self.btn_lock_position.setEnabled(True)
         self.btn_unlock.setEnabled(False)
+        self.btn_large_view.setEnabled(False)
         self.btn_clear_last.setEnabled(False)
         self.btn_clear_all.setEnabled(False)
         self.btn_calibrate.setEnabled(False)
@@ -605,6 +693,22 @@ class ExtrinsicCalibrationPage(QWidget):
         self.timer.start(33)
         self.query_timer.start(30)
         self.angle_label.setText(f"Current Angle: {self.camera_angle:.2f}°")
+
+    def open_large_marking_view(self):
+        if not self.is_marking_mode or self.frozen_frame is None:
+            QMessageBox.warning(
+                self,
+                "Position Not Locked",
+                "Lock the camera position before opening the large marking view."
+            )
+            return
+        if self.large_marking_dialog is not None and self.large_marking_dialog.isVisible():
+            self.large_marking_dialog.refresh_image()
+            self.large_marking_dialog.raise_()
+            self.large_marking_dialog.activateWindow()
+            return
+        self.large_marking_dialog = LargeMarkingDialog(self, self)
+        self.large_marking_dialog.show()
 
     # ------------------------------------------------------------------
     # CAMERA FEED
@@ -638,6 +742,12 @@ class ExtrinsicCalibrationPage(QWidget):
         """
         if self.frozen_frame is None:
             return
+        display = self._draw_marked_frame()
+        self.show_frame(display)
+        if self.large_marking_dialog is not None and self.large_marking_dialog.isVisible():
+            self.large_marking_dialog.refresh_image()
+
+    def _draw_marked_frame(self):
         display = self.frozen_frame.copy()
         for pt_2d, pt_idx in zip(self.points_2d, self.point_indices):
             x, y = int(pt_2d[0]), int(pt_2d[1])
@@ -647,7 +757,7 @@ class ExtrinsicCalibrationPage(QWidget):
                 (x + 8, y - 8),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 0), 2
             )
-        self.show_frame(display)
+        return display
 
     # ------------------------------------------------------------------
     # POINT MARKING
@@ -692,7 +802,95 @@ class ExtrinsicCalibrationPage(QWidget):
             "border: 1px solid #e74c3c; font-weight: bold;"
         )
 
+    def _handle_image_label_click(self, image_label, x, y):
+        if not self.is_marking_mode or self.current_point_index is None:
+            return False
+        if self.frozen_frame is None:
+            return False
+
+        coords = self._frame_coords_from_label(image_label, x, y)
+        if coords is None:
+            return False
+        frame_x, frame_y = coords
+        self._record_marked_point(frame_x, frame_y)
+        return True
+
+    def _frame_coords_from_label(self, image_label, x, y):
+        label_w = image_label.width()
+        label_h = image_label.height()
+        frame_h, frame_w = self.frozen_frame.shape[:2]
+
+        scale = min(label_w / frame_w, label_h / frame_h)
+        scaled_w = int(frame_w * scale)
+        scaled_h = int(frame_h * scale)
+        offset_x = (label_w - scaled_w) // 2
+        offset_y = (label_h - scaled_h) // 2
+
+        frame_x = int((x - offset_x) / scale)
+        frame_y = int((y - offset_y) / scale)
+        if frame_x < 0 or frame_x >= frame_w or frame_y < 0 or frame_y >= frame_h:
+            return None
+        return frame_x, frame_y
+
+    def _record_marked_point(self, frame_x, frame_y):
+        self.points_2d.append([frame_x, frame_y])
+        self.points_3d.append(self.points_3d_all[self.current_point_index].tolist())
+        self.point_indices.append(self.current_point_index)
+
+        self.point_list.takeItem(self.point_list.currentRow())
+        self.update_marked_points_display()
+        self._redraw_frozen_frame()
+
+        self.current_point_index = None
+        self.video_label.setStyleSheet(
+            "background:black; color:white; border: 2px solid #3498db;"
+        )
+        self.click_status_label.setText(
+            "Point recorded! Select another point from the list."
+        )
+        self.click_status_label.setStyleSheet(
+            "background: #eafaf1; color: #27ae60; padding: 6px; "
+            "border: 1px solid #27ae60; font-weight: bold;"
+        )
+
+        self.btn_clear_last.setEnabled(True)
+        self.btn_clear_all.setEnabled(True)
+        if len(self.points_2d) >= 4:
+            self.btn_calibrate.setEnabled(True)
+
+    def _handle_fine_adjust_key(self, event):
+        if not self.points_2d or self.frozen_frame is None:
+            return False
+        key_to_delta = {
+            Qt.Key.Key_Left: (-1, 0),
+            Qt.Key.Key_Right: (1, 0),
+            Qt.Key.Key_Up: (0, -1),
+            Qt.Key.Key_Down: (0, 1),
+        }
+        if event.key() not in key_to_delta:
+            return False
+
+        step = 5 if event.modifiers() & Qt.KeyboardModifier.ShiftModifier else 1
+        dx, dy = key_to_delta[event.key()]
+        frame_h, frame_w = self.frozen_frame.shape[:2]
+        last_pt = self.points_2d[-1]
+        last_pt[0] = int(np.clip(last_pt[0] + dx * step, 0, frame_w - 1))
+        last_pt[1] = int(np.clip(last_pt[1] + dy * step, 0, frame_h - 1))
+        self.update_marked_points_display()
+        self._redraw_frozen_frame()
+        self.click_status_label.setText(
+            f"Adjusted Point #{self.point_indices[-1]} to ({last_pt[0]}, {last_pt[1]})"
+        )
+        return True
+
+    def keyPressEvent(self, event):
+        if self._handle_fine_adjust_key(event):
+            return
+        super().keyPressEvent(event)
+
     def on_image_click(self, x, y):
+        if self._handle_image_label_click(self.video_label, x, y):
+            return
         """
         Translate a click on the scaled video_label back to original
         frozen_frame pixel coordinates, then store the correspondence.
@@ -893,9 +1091,12 @@ class ExtrinsicCalibrationPage(QWidget):
                     f"You can still save, but accuracy may be poor."
                 )
 
-            self.save_calibration()
+            saved_path = self.save_calibration()
+            if not saved_path:
+                return
             self.show_results()
             self.visualize_results()
+            self.calibration_completed = True
 
         except Exception as e:
             QMessageBox.critical(
@@ -1087,15 +1288,41 @@ class ExtrinsicCalibrationPage(QWidget):
     # ------------------------------------------------------------------
 
     def go_back(self):
+        self._cleanup_live_ptz()
+        if self.calibration_completed and self.go_control_callback:
+            self._unlock_angle_for_exit()
+            QMessageBox.information(
+                self,
+                "Extrinsic Calibration Complete",
+                "Camera angle is unlocked.\n\nReturning to the Control page."
+            )
+            self.go_control_callback()
+            return
         if self.go_back_callback:
             self.go_back_callback()
 
-    def closeEvent(self, event):
-        """Clean up all timers and workers on close."""
-        self.timer.stop()
-        # [FIX-10] Stop query timer so no VISCA sends happen after close
-        self.query_timer.stop()
+    def _unlock_angle_for_exit(self):
+        self.is_marking_mode = False
+        self.btn_pan_left.setEnabled(True)
+        self.btn_pan_right.setEnabled(True)
+        self.btn_center.setEnabled(True)
+        self.btn_lock_position.setEnabled(True)
+        self.btn_unlock.setEnabled(False)
+
+    def _cleanup_live_ptz(self):
+        if hasattr(self, "timer") and self.timer.isActive():
+            self.timer.stop()
+        if hasattr(self, "query_timer") and self.query_timer.isActive():
+            self.query_timer.stop()
         if self.receive_worker is not None:
             self.receive_worker.stop()
             self.receive_worker = None
+
+    def hideEvent(self, event):
+        self._cleanup_live_ptz()
+        super().hideEvent(event)
+
+    def closeEvent(self, event):
+        """Clean up all timers and workers on close."""
+        self._cleanup_live_ptz()
         super().closeEvent(event)

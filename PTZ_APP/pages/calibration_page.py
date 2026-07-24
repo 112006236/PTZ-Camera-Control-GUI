@@ -130,7 +130,9 @@ class CalibrationPage(QWidget):
         page = ExtrinsicCalibrationPage(
             self.usb,
             self.visca,
-            go_back_callback=lambda: parent.setCurrentWidget(self)
+            self.config,
+            go_back_callback=lambda: parent.setCurrentWidget(self),
+            go_control_callback=lambda: parent.setCurrentIndex(1)
         )
 
         parent.addWidget(page)

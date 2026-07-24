@@ -8,9 +8,10 @@ class ReceiveWorker(QThread):
     angle_updated = pyqtSignal(float)
     telemetry = pyqtSignal(dict)
 
-    def __init__(self, port):
+    def __init__(self, port, bind_ip="0.0.0.0"):
         super().__init__()
         self.port = port
+        self.bind_ip = bind_ip or "0.0.0.0"
         self._running = True
 
     def run(self):
@@ -18,8 +19,20 @@ class ReceiveWorker(QThread):
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         if hasattr(socket, 'SO_REUSEPORT'):
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
-        sock.bind(("192.168.1.163", self.port)) #HARDCODED LAPTOP/DEVICE PORT
-        #sock.bind(("0.0.0.0", self.port))
+        try:
+            sock.bind((self.bind_ip, self.port))
+            print(f"[ReceiveWorker] listening on {self.bind_ip}:{self.port}")
+        except Exception as e:
+            print(f"[ReceiveWorker] bind failed on {self.bind_ip}:{self.port}: {e}")
+            sock.close()
+            self.telemetry.emit({
+                "source": "position",
+                "event": "bind_error",
+                "bind_ip": self.bind_ip,
+                "port": int(self.port),
+                "error": str(e),
+            })
+            return
         sock.settimeout(1.0)
         try:
             while self._running:

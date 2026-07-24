@@ -65,6 +65,7 @@ class ConfigManager:
             "visca": {
                 "ip": "192.168.1.50",
                 "port": 1259,
+                "listen_ip": "0.0.0.0",
                 "auto_connect": False,
                 "raw_visca": False,          # --- NEW ---
                 "command_profile": "default",
@@ -91,6 +92,7 @@ class ConfigManager:
         # Guarantee the key exists for older config.json files that predate
         # this field — _merge_defaults handles new sessions but belt-and-braces here
         config.setdefault("raw_visca", False)   # --- NEW ---
+        config.setdefault("listen_ip", "0.0.0.0")
         config.setdefault("command_profile", "default")
         config.setdefault("manual_left_limit_angle", None)
         config.setdefault("manual_right_limit_angle", None)
@@ -98,12 +100,14 @@ class ConfigManager:
 
     def set_visca_config(
         self, ip, port, auto_connect=False, raw_visca=False,
+        listen_ip=None,
         command_profile="default"
     ):
         existing = self.config.get("visca", {})
         self.config["visca"] = {
             "ip": str(ip),
             "port": int(port),
+            "listen_ip": str(listen_ip or existing.get("listen_ip") or "0.0.0.0"),
             "auto_connect": bool(auto_connect),
             "raw_visca": bool(raw_visca),        # --- NEW ---
             "command_profile": str(command_profile or "default"),
