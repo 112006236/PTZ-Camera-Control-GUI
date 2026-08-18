@@ -84,7 +84,8 @@ def get_boundary_points(rvec, tvec, K, samples_per_edge=50):
     boundary_pts_2d = []
 
     for start, end in edge_lines:
-        for i in range(samples_per_edge + 1):
+        # for i in range(samples_per_edge + 1):
+        for i in range(2):
             alpha = i / samples_per_edge
             point_3d = (1 - alpha) * start + alpha * end
             point_cam = R @ point_3d + tvec.ravel()

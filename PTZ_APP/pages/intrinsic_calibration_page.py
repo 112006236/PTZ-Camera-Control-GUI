@@ -601,9 +601,13 @@ class IntrinsicCalibrationPage(QWidget):
 
             objpoints = []
             imgpoints = []
+            image_sizes = set()
 
             for fname in self.captured_images:
                 img = cv2.imread(str(fname))
+                if img is None:
+                    continue
+                image_sizes.add((img.shape[1], img.shape[0]))
                 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
                 ret, corners = cv2.findChessboardCorners(gray, chessboard_size, None)
@@ -613,6 +617,31 @@ class IntrinsicCalibrationPage(QWidget):
                         gray, corners, (11, 11), (-1, -1), criteria
                     )
                     imgpoints.append(corners2)
+
+            if len(image_sizes) != 1:
+                sizes_text = ", ".join(
+                    f"{width}x{height}" for width, height in sorted(image_sizes)
+                ) or "none"
+                QMessageBox.warning(
+                    self,
+                    "Calibration Resolution Mismatch",
+                    "Intrinsic calibration requires every snapshot to have the same resolution.\n\n"
+                    f"Snapshot sizes found: {sizes_text}\n\n"
+                    "Clear snapshots from the other resolution and capture a new set."
+                )
+                return
+
+            image_size = next(iter(image_sizes))
+            live_size = self.usb.get_resolution()
+            if live_size is not None and image_size != live_size:
+                QMessageBox.warning(
+                    self,
+                    "Camera And Snapshot Resolution Differ",
+                    f"Snapshots are {image_size[0]}x{image_size[1]}, but the connected "
+                    f"camera is {live_size[0]}x{live_size[1]}.\n\n"
+                    "Clear the old snapshots and capture a new set with this camera."
+                )
+                return
 
             if len(objpoints) == 0:
                 QMessageBox.warning(
@@ -628,10 +657,12 @@ class IntrinsicCalibrationPage(QWidget):
 
             np.save("calibration_data/camera_matrix.npy", mtx)
             np.save("calibration_data/dist_coeffs.npy", dist)
+            np.save("calibration_data/image_size.npy", np.array(image_size))
 
             # Format the calibration results
             results_text = "Calibration Complete!\n\n"
             results_text += f"Chessboard Size: {cols}x{rows}\n"
+            results_text += f"Image Resolution: {image_size[0]}x{image_size[1]}\n"
             results_text += f"Images Used: {len(objpoints)}/{len(self.captured_images)}\n"
             results_text += f"Re-projection Error: {ret:.4f}\n\n"
             results_text += "Camera Matrix:\n"
@@ -647,7 +678,8 @@ class IntrinsicCalibrationPage(QWidget):
             results_text += f"  k3 = {dist[0, 4]:.6f}\n\n"
             results_text += "Files saved:\n"
             results_text += "  • calibration_data/camera_matrix.npy\n"
-            results_text += "  • calibration_data/dist_coeffs.npy"
+            results_text += "  • calibration_data/dist_coeffs.npy\n"
+            results_text += "  • calibration_data/image_size.npy"
 
             QMessageBox.information(
                 self,

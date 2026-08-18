@@ -1,9 +1,11 @@
 import numpy as np
 from scipy.interpolate import interp1d
 import cv2
+import shapely
 from shapely.geometry import Polygon, box, Point
 import os
 from pathlib import Path
+from scipy.spatial import ConvexHull
 
 # Get project root directory
 PROJECT_ROOT = Path(__file__).parent.parent
@@ -94,19 +96,46 @@ def get_boundary_points(rvec, tvec, K, dist=None, samples_per_edge=50):
             point_cam = R @ point_3d + tvec.ravel()
 
             if point_cam[2] <= 0:
-                continue  # Skip points behind the camera
+                point_cam[2] = 0.001  # Avoid division by zero for points behind the camera
+                # continue  # Skip points behind the camera
+            # else:
+            #     print(f"Projected point: {point_cam[:2]} at depth {point_cam[2]}")
 
-            point_2d, _ = cv2.projectPoints(point_3d.reshape(1, 3), rvec, tvec, K, dist)
+            point_2d, _ = cv2.projectPoints(point_cam.reshape(1, 3), np.array([[0.0, 0.0, 0.0]]), np.array([[0.0, 0.0, 0.0]]), K, dist)
+
+            if point_2d[0][0][0] < 0:
+                point_2d[0][0][0] = 0
+            elif point_2d[0][0][0] >= 1920:
+                point_2d[0][0][0] = 1919
+            if point_2d[0][0][1] < 0:
+                point_2d[0][0][1] = 0
+            elif point_2d[0][0][1] >= 1080:
+                point_2d[0][0][1] = 1079
+            # if point_2d[0][0][0] < 0 or point_2d[0][0][0] >= 1920 or point_2d[0][0][1] < 0 or point_2d[0][0][1] >= 1080:
+            #     continue  # Skip points outside the image frame
+
             boundary_pts_2d.append(point_2d[0][0])
-
+    # hull = ConvexHull(np.array(boundary_pts_2d))
+    # boundary_pts_2d = [boundary_pts_2d[vertex] for vertex in hull.vertices]
+    # print(f"Boundary points: {boundary_pts_2d}\n\n")
     return boundary_pts_2d
 
-def get_court_region(rvec, tvec, K, frame_w=1280, frame_h=720, dist=None):  # ← add size params
+def get_court_region(rvec, tvec, K, frame_w, frame_h, dist=None):  # ← add size params
     img_box = box(0, 0, frame_w, frame_h)
-    pts = get_boundary_points(rvec, tvec, K, dist=dist)
+    pts = get_boundary_points(rvec, tvec, K, dist)
+    # print(f"Boundary points: {pts}\n\n")
+    if len(pts) < 3:
+        return Polygon(), None
+        
     poly = Polygon(pts)
+    if not poly.is_valid:
+        poly = poly.buffer(0)  # Attempt to fix invalid polygon
     court = img_box.intersection(poly)
-    return court
+    if court.geom_type == 'MultiPolygon':
+        court = max(court.geoms, key=lambda p: p.area)
+    # elif court.geom_type != 'Polygon':
+    #     court = Polygon()  # Return an empty polygon if not a valid type
+    return court, pts
 
 def pan(deg, rvec, tvec):
     pan = np.deg2rad(-deg)
@@ -126,7 +155,9 @@ def pan(deg, rvec, tvec):
     new_tvec = new_T[:3, 3]
     return new_rvec, new_tvec
 
-def isOnCourt(court, point, min_dist_to_boundary=10):
+def isOnCourt(court, point, min_dist_to_boundary=20):
+    if court.is_empty or court.geom_type != 'Polygon':
+        return False
     p = Point(point[0], point[1])
     if court.contains(p) and court.exterior.distance(p) > min_dist_to_boundary:
         return True

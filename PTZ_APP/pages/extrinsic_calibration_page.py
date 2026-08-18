@@ -294,7 +294,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.query_timer.start(30)
 
         # [FIX-2] Auto-center on startup, matching original script
-        self._send_manual_packet(self.visca.abs_center())
+        #self._send_manual_packet(self.visca.abs_center())
 
     # ------------------------------------------------------------------
     # RECEIVE WORKER
@@ -1004,7 +1004,33 @@ class ExtrinsicCalibrationPage(QWidget):
         os.makedirs("calibration_data", exist_ok=True)
         try:
             self.K    = np.load("calibration_data/camera_matrix.npy")
+            # self.K = np.array([
+            #         [
+            #         1353.684149162726,
+            #         0.0,
+            #         950.6066747059893
+            #         ],
+            #         [
+            #         0.0,
+            #         1357.4555382728981,
+            #         559.3474054885681
+            #         ],
+            #         [
+            #         0.0,
+            #         0.0,
+            #         1.0
+            #         ]
+            #     ], dtype=np.float32)
             self.dist = np.load("calibration_data/dist_coeffs.npy")
+            # self.dist = np.array([
+            #     [
+            #     -0.15805191440342534,
+            #     0.1501661011780896,
+            #     0.001764076417059859,
+            #     0.00034694855883550394,
+            #     -0.053992393242866955
+            #     ]
+            # ], dtype=np.float32)
             print("✓ Intrinsic parameters loaded")
             self.intrinsic_status_label.setText("✅ Intrinsics loaded")
             self.intrinsic_status_label.setStyleSheet(

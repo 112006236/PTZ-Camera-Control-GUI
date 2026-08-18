@@ -158,13 +158,18 @@ class DetectionWorker(QThread):
             if self.has_calib:
                 nrvec, ntvec = pan(angle - self.init_angle, self.rvec, self.tvec)
                 # Pass actual frame size so court polygon clips correctly
-                court = get_court_region(nrvec, ntvec, self.K, frame_w, frame_h, self.dist)
+                court, court_points = get_court_region(nrvec, ntvec, self.K, frame_w, frame_h, self.dist)
             else:
                 nrvec, ntvec = self.rvec, self.tvec
 
             # ── Debug overlay ─────────────────────────────────────────
             if debug and self.has_calib and court is not None:
-                # Draw court boundary
+                # Draw court boundary)
+                for pts in court_points:
+                    print(f"Projected court point: {pts}")
+                    if pts[0] < 0 or pts[0] >= frame_w or pts[1] < 0 or pts[1] >= frame_h:
+                        continue
+                    cv2.circle(frame, (int(pts[0]), int(pts[1])), 4, (0, 255, 0), -1)
                 coords = np.array(
                     court.exterior.coords, dtype=np.int32
                 ).reshape((-1, 1, 2))
@@ -192,11 +197,15 @@ class DetectionWorker(QThread):
                 foot_point = ((x1 + x2) / 2, y2)
 
                 # When no calibration, court is None — treat everything as on-court
-                on_court = (
-                    not filter_court
-                    or court is None
-                    or isOnCourt(court, foot_point)
-                )
+                if court is None:
+                    on_court = ((x2 - x1) * (y2 - y1)) > 10000  # only filter out zero-area boxes
+                else:
+                    # on_court = foot_point[1] > 500 and ((x2 - x1) * (y2 - y1)) > 10000
+                    on_court = (
+                        not filter_court
+                        or court is None
+                        or isOnCourt(court, foot_point)
+                    )
 
                 if on_court:
                     if debug:
@@ -208,10 +217,14 @@ class DetectionWorker(QThread):
                         )
 
                     # Map detection to heatmap cell
-                    col = (x1 + x2) // 80
-                    row = y2 // 40
+                    col = (x1 + x2) // 160
+                    row = y2 // 80
                     if 0 < row < 18 and 0 < col < 32:
                         heatmap[row, col] = 1
+                else:
+                    if debug:
+                        cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 0, 255), 2)
+                        
 
             # ── Observation buffer ────────────────────────────────────
             if len(self.obs_list) == 0:
@@ -228,7 +241,7 @@ class DetectionWorker(QThread):
                 .unsqueeze(0)
                 .to(self.policy_device)
             )
-            norm_yaw = 2 * (angle + 40) / 80 - 1
+            norm_yaw = 2 * (angle + 80) / 160 - 1
             states = torch.tensor([[norm_yaw, 1.0]]).float().to(self.policy_device)
 
             with torch.no_grad():

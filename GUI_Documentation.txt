@@ -1,0 +1,25 @@
+PTZ GUI Documentation:
+
+# Main Workflow:
+
+1. Connect the cameras
+2. Perform calibration
+3. Run the AI automatic filming system
+
+# Configuration Page:
+
+1. Type the camera ip address and visca port on the "camera ip:" and "port" slot, then press connect visca
+2. Test the camera visca connection by pressing the left and right arrow keys to turn
+3. Adjust the pan angle limit if needed (when the camera placement is not in the center line)
+
+# Control Page:
+
+# Calibration Page:
+
+
+
+# Debug and Verification:
+
+- The first frame extrinsic calibration results can be seen on the folder "calibration_data" with the file name "extrinsic_calibration.jpg". it only save the last extrinsic calibration results.
+- Extrinsic calibration json file can also be accessed in the "calibration_data" folder.
+- Intrinsic calibration results can be accessed on the camera.json 
