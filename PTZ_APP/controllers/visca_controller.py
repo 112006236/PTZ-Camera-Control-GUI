@@ -12,18 +12,22 @@ class ViscaController:
         self.command_profile = self.PROFILE_DEFAULT
 
     def connect(self, camera_ip, port, raw_visca=False, command_profile=PROFILE_DEFAULT):
+        if self.sock is not None:
+            try:
+                self.sock.close()
+            except OSError:
+                pass
+            self.sock = None
         self.camera_ip = camera_ip
         self.port = int(port)
-        self.raw_visca = raw_visca               # --- NEW ---
+        self.raw_visca = False
         self.command_profile = self.PROFILE_DEFAULT
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.sock.bind(("0.0.0.0", 0))
         self.sock.settimeout(1.0)
 
     def _prepare(self, cmd: bytes) -> bytes:
-        """Strip the 8-byte VISCA-over-IP header when in raw mode."""
-        if self.raw_visca and len(cmd) > 8:
-            return cmd[8:]
+        """Return a complete VISCA-over-IP packet, including its header."""
         return cmd
 
     def send(self, cmd):

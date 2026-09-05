@@ -9,4 +9,11 @@ shapely>=2.0
 
 # AI model inference
 torch>=2.0
+torchvision>=0.15
 ultralytics>=8.0
+
+# DINOCalib court detection runtime
+Pillow>=9.4
+matplotlib>=3.7
+tqdm>=4.65
+yacs>=0.1.8

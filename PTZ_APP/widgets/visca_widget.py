@@ -1,7 +1,7 @@
 # widgets/visca_widget.py
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QPushButton,
-    QLabel, QLineEdit, QFormLayout, QMessageBox, QCheckBox, QComboBox,
+    QLabel, QLineEdit, QFormLayout, QMessageBox, QComboBox, QGroupBox,
     QApplication
 )
 from PyQt6.QtCore import Qt, QTimer, QEvent
@@ -27,13 +27,38 @@ class ViscaWidget(QWidget):
         self.build_ui()
         self.load_settings()
         
-        if self.auto_connect_checkbox.isChecked():
-            self.connect()
 
     def build_ui(self):
         layout = QVBoxLayout(self)
-        form = QFormLayout()
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+
+        section_style = """
+            QGroupBox {
+                font-weight: 700;
+                font-size: 13px;
+                border: 1px solid #3498db;
+                border-radius: 5px;
+                margin-top: 10px;
+                padding-top: 10px;
+            }
+            QGroupBox::title {
+                subcontrol-origin: margin;
+                left: 8px;
+                padding: 0 4px;
+            }
+        """
+
+        network_group = QGroupBox("Network Connection")
+        network_group.setStyleSheet(section_style)
+        network_form = QFormLayout(network_group)
+
+        manual_group = QGroupBox("Manual Controls")
+        manual_group.setStyleSheet(section_style)
+        manual_layout = QVBoxLayout(manual_group)
+
+        other_group = QGroupBox("Pan Limits")
+        other_group.setStyleSheet(section_style)
+        other_layout = QVBoxLayout(other_group)
         
         self.ip_input = QLineEdit()
         self.ip_input.setPlaceholderText("e.g., 192.168.1.100")
@@ -44,19 +69,6 @@ class ViscaWidget(QWidget):
         self.listen_ip_input = QLineEdit()
         self.listen_ip_input.setPlaceholderText("e.g., 192.168.1.163 or 0.0.0.0")
         
-        self.auto_connect_checkbox = QCheckBox("Auto-connect on startup")
-        self.auto_connect_checkbox.setToolTip(
-            "Automatically connect to VISCA camera when application starts"
-        )
-
-        # --- NEW: Raw VISCA mode toggle ---
-        self.raw_visca_checkbox = QCheckBox("Raw VISCA mode (no IP header)")
-        self.raw_visca_checkbox.setToolTip(
-            "Enable for cameras that expect plain VISCA commands\n"
-            "without the 8-byte VISCA-over-IP framing header.\n"
-            "Example: PTZOptics cameras in serial-bridged mode."
-        )
-
         self.status_label = QLabel("● Not Connected")
         self.status_label.setStyleSheet("color: #e74c3c; font-weight: bold;")
 
@@ -73,13 +85,6 @@ class ViscaWidget(QWidget):
         """)
         connect_btn.clicked.connect(self.connect)
         
-        save_btn = QPushButton("💾 Save Settings")
-        save_btn.setStyleSheet("""
-            QPushButton { background-color: #27ae60; color: white; padding: 8px; font-weight: bold; }
-            QPushButton:hover { background-color: #229954; }
-        """)
-        save_btn.clicked.connect(self.save_settings)
-        
         disconnect_btn = QPushButton("⏏ Disconnect")
         disconnect_btn.setStyleSheet("""
             QPushButton { background-color: #95a5a6; color: white; padding: 8px; }
@@ -87,23 +92,15 @@ class ViscaWidget(QWidget):
         """)
         disconnect_btn.clicked.connect(self.disconnect)
 
-        form.addRow("Camera IP:", self.ip_input)
-        form.addRow("Port:", self.port_input)
-        form.addRow("Laptop Listen IP:", self.listen_ip_input)
-        form.addRow("", self.auto_connect_checkbox)
-        form.addRow("", self.raw_visca_checkbox)   # sits below auto-connect
-        form.addRow("Status:", self.status_label)
-        form.addRow("Angle:", self.angle_label)
-        form.addRow(connect_btn)
+        network_form.addRow("Camera IP:", self.ip_input)
+        network_form.addRow("VISCA Port:", self.port_input)
+        network_form.addRow("Laptop IP Address:", self.listen_ip_input)
+        network_form.addRow("Connection Status:", self.status_label)
         
         button_row = QHBoxLayout()
-        button_row.addWidget(save_btn)
+        button_row.addWidget(connect_btn)
         button_row.addWidget(disconnect_btn)
-        form.addRow(button_row)
-
-        test_label = QLabel("Camera Test Controls")
-        test_label.setStyleSheet("font-weight: bold; margin-top: 10px;")
-        form.addRow(test_label)
+        network_form.addRow(button_row)
 
         btns = QHBoxLayout()
         test_actions = [
@@ -124,8 +121,6 @@ class ViscaWidget(QWidget):
             btn.setMinimumWidth(80)
             btns.addWidget(btn)
 
-        limit_title = QLabel("Manual Pan Angle Limits")
-        limit_title.setStyleSheet("font-weight: bold; margin-top: 8px;")
         self.limit_summary_label = QLabel()
         self.limit_summary_label.setStyleSheet(
             "background:#1c2833; color:#ecf0f1; padding:6px;"
@@ -152,13 +147,17 @@ class ViscaWidget(QWidget):
         self.output.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
         self.output.setMinimumHeight(80)
 
-        layout.addLayout(form)
-        layout.addWidget(QLabel(""))
-        layout.addLayout(btns)
-        layout.addWidget(limit_title)
-        layout.addWidget(self.limit_summary_label)
-        layout.addLayout(limit_btns)
-        layout.addWidget(self.output)
+        manual_layout.addWidget(self.angle_label)
+        manual_layout.addLayout(btns)
+        manual_layout.addWidget(self.output)
+
+        other_layout.addWidget(self.limit_summary_label)
+        other_layout.addLayout(limit_btns)
+
+        layout.addWidget(network_group)
+        layout.addWidget(manual_group)
+        layout.addWidget(other_group)
+        layout.addStretch()
 
     def load_settings(self):
         try:
@@ -167,20 +166,16 @@ class ViscaWidget(QWidget):
             self.ip_input.setText(visca_config.get("ip", "192.168.1.10"))
             self.port_input.setText(str(visca_config.get("port", 1259)))
             self.listen_ip_input.setText(visca_config.get("listen_ip", "0.0.0.0"))
-            self.auto_connect_checkbox.setChecked(visca_config.get("auto_connect", False))
-            # --- NEW: restore raw mode flag ---
-            self.raw_visca_checkbox.setChecked(visca_config.get("raw_visca", False))
             self.manual_left_limit_angle = visca_config.get("manual_left_limit_angle")
             self.manual_right_limit_angle = visca_config.get("manual_right_limit_angle")
             self._refresh_limit_labels()
             
             last_connected = visca_config.get("last_connected")
-            raw_tag = " [Raw VISCA]" if visca_config.get("raw_visca") else ""
             if last_connected:
                 self.output.setText(
                     f"Settings loaded\n"
                     f"IP: {visca_config['ip']}\n"
-                    f"Port: {visca_config['port']}{raw_tag}\n"
+                    f"Port: {visca_config['port']}\n"
                     f"Listen IP: {visca_config.get('listen_ip', '0.0.0.0')}\n"
                     f"Last connected: {last_connected[:16]}"
                 )
@@ -188,7 +183,7 @@ class ViscaWidget(QWidget):
                 self.output.setText(
                     f"Settings loaded\n"
                     f"IP: {visca_config['ip']}\n"
-                    f"Port: {visca_config['port']}{raw_tag}\n"
+                    f"Port: {visca_config['port']}\n"
                     f"Listen IP: {visca_config.get('listen_ip', '0.0.0.0')}"
                 )
             print("✓ VISCA settings loaded from config")
@@ -204,10 +199,27 @@ class ViscaWidget(QWidget):
             self.visca.camera_ip = visca_config.get("ip")
         if not self.visca.port and visca_config.get("port"):
             self.visca.port = int(visca_config.get("port"))
-        self.visca.raw_visca = bool(visca_config.get("raw_visca", False))
+        self.visca.raw_visca = False
 
     def _listen_ip(self):
         return self.listen_ip_input.text().strip() or "0.0.0.0"
+
+    def get_profile_settings(self):
+        return {
+            "camera_ip": self.ip_input.text().strip(),
+            "visca_port": self.port_input.text().strip(),
+            "listen_ip": self._listen_ip(),
+        }
+
+    def set_profile_settings(self, settings):
+        self.ip_input.setText(str(settings.get("camera_ip", "")))
+        self.port_input.setText(str(settings.get("visca_port", "")))
+        self.listen_ip_input.setText(str(settings.get("listen_ip", "0.0.0.0")))
+
+    def clear_profile_settings(self):
+        self.ip_input.clear()
+        self.port_input.clear()
+        self.listen_ip_input.clear()
 
     def save_settings(self):
         try:
@@ -231,28 +243,20 @@ class ViscaWidget(QWidget):
                     f"Please enter a valid port number (1-65535).\n{str(e)}")
                 return
             
-            raw = self.raw_visca_checkbox.isChecked()
-
-            # --- NEW: pass raw_visca into config ---
             success = self.config.set_visca_config(
                 ip, port,
-                self.auto_connect_checkbox.isChecked(),
-                raw_visca=raw,
                 listen_ip=listen_ip,
                 command_profile="default",
             )
             
             if success:
-                raw_tag = " | Raw VISCA" if raw else ""
                 QMessageBox.information(self, "Settings Saved",
                     f"VISCA configuration saved successfully!\n\n"
                     f"IP: {ip}\nPort: {port}\n"
-                    f"Listen IP: {listen_ip}\n"
-                    f"Auto-connect: {'Enabled' if self.auto_connect_checkbox.isChecked() else 'Disabled'}\n"
-                    f"Mode: {'Raw VISCA' if raw else 'VISCA over IP'}"
+                    f"Listen IP: {listen_ip}"
                 )
                 self.output.setText(
-                    f"✓ Settings saved\nIP: {ip}\nPort: {port}{raw_tag}\n"
+                    f"✓ Settings saved\nIP: {ip}\nPort: {port}\n"
                     f"Listen IP: {listen_ip}"
                 )
             else:
@@ -266,29 +270,25 @@ class ViscaWidget(QWidget):
             ip   = self.ip_input.text().strip()
             port = self.port_input.text().strip()
             listen_ip = self._listen_ip()
-            raw  = self.raw_visca_checkbox.isChecked()   # --- NEW ---
             
             if not ip or not port:
                 self.output.setText("⚠ Please enter IP address and port")
-                return
+                return False
             
-            # --- NEW: pass raw_visca flag ---
-            self.visca.connect(ip, port, raw_visca=raw, command_profile="default")
+            self.visca.connect(ip, port, command_profile="default")
             
             self.status_label.setText("● Connected")
             self.status_label.setStyleSheet("color: #27ae60; font-weight: bold;")
             
             self.config.set_visca_config(ip, port,
-                self.auto_connect_checkbox.isChecked(),
-                raw_visca=raw,
                 listen_ip=listen_ip,
                 command_profile="default")
             self.config.update_visca_last_connected()
             self._manual_commands_enabled = True
             self._disconnected_by_user = False
-            self._start_angle_updates(int(port), raw, listen_ip)
+            self._start_angle_updates(int(port), listen_ip)
             
-            mode = "Raw VISCA" if raw else "VISCA over IP"
+            mode = "VISCA over IP"
             self.output.setText(
                 f"✓ Connected successfully\n"
                 f"IP: {ip}\nPort: {port}\n"
@@ -297,6 +297,7 @@ class ViscaWidget(QWidget):
                 f"Ready for commands"
             )
             print(f"✓ VISCA connected to {ip}:{port} [{mode}]")
+            return True
             
         except Exception as e:
             self.status_label.setText("● Connection Failed")
@@ -307,6 +308,7 @@ class ViscaWidget(QWidget):
                 f"Please check:\n• Camera is powered on\n• Network connection is working\n"
                 f"• IP address and port are correct\n• Firewall is not blocking the connection"
             )
+            return False
 
     def disconnect(self):
         try:
@@ -423,7 +425,7 @@ class ViscaWidget(QWidget):
                 return True
         return super().eventFilter(obj, event)
 
-    def _start_angle_updates(self, port: int, raw_visca: bool, listen_ip=None):
+    def _start_angle_updates(self, port: int, listen_ip=None):
         self._stop_angle_updates()
         self.receive_worker = ReceiveWorker(port, listen_ip or self._listen_ip())
         self.receive_worker.angle_updated.connect(self._on_angle_updated)
@@ -441,8 +443,6 @@ class ViscaWidget(QWidget):
         if not self.visca.camera_ip or not self.visca.port:
             return
         payload = self.visca.query_pos()
-        if self.visca.raw_visca and len(payload) > 8:
-            payload = payload[8:]
         try:
             with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
                 sock.sendto(payload, (self.visca.camera_ip, self.visca.port))
@@ -536,11 +536,11 @@ class ViscaWidget(QWidget):
         self._ensure_visca_config_loaded()
         if (
             not self._disconnected_by_user
+            and self._manual_commands_enabled
             and self.visca.camera_ip
             and self.visca.port
         ):
             self._start_angle_updates(
                 int(self.visca.port),
-                self.visca.raw_visca,
                 self._listen_ip(),
             )

@@ -16,17 +16,16 @@ class CommandWorker(QThread):
         self.send_ip = send_ip
         self.port = port
         self.command_profile = command_profile or ViscaController.PROFILE_DEFAULT
-        self.raw_visca = bool(raw_visca)
+        self.raw_visca = False
         self._speed = 0.0
         self._angle = None
+        self._manual_override = False
         self.pan_left_limit_angle = pan_left_limit_angle
         self.pan_right_limit_angle = pan_right_limit_angle
         self._mutex = QMutex()
         self._running = True
 
     def _prepare(self, cmd: bytes) -> bytes:
-        if self.raw_visca and len(cmd) > 8:
-            return cmd[8:]
         return cmd
 
     def set_speed(self, speed: float):
@@ -37,6 +36,11 @@ class CommandWorker(QThread):
     def set_angle(self, angle: float):
         self._mutex.lock()
         self._angle = float(angle)
+        self._mutex.unlock()
+
+    def set_manual_override(self, enabled: bool):
+        self._mutex.lock()
+        self._manual_override = bool(enabled)
         self._mutex.unlock()
 
     def _limits_enabled(self):
@@ -74,7 +78,16 @@ class CommandWorker(QThread):
                 self._mutex.lock()
                 speed = self._speed
                 angle = self._angle
+                manual_override = self._manual_override
                 self._mutex.unlock()
+
+                if manual_override:
+                    # The GUI sends the manual VISCA packet directly. Do not
+                    # let the automatic state machine immediately overwrite it.
+                    last_state = None
+                    last_speed_str = None
+                    time.sleep(0.03)
+                    continue
 
                 speed, limit_reason = self._apply_pan_limits(speed, angle)
 

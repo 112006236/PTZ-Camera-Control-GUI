@@ -7,7 +7,9 @@ from PyQt6.QtWidgets import (
     QStackedWidget,
     QPushButton,
     QHBoxLayout,
+    QLabel,
 )
+from PyQt6.QtCore import Qt
 
 from controllers.visca_controller import ViscaController
 from controllers.usb_camera_controller import USBCameraController
@@ -15,6 +17,7 @@ from controllers.config_manager import ConfigManager
 from pages.config_page import ConfigPage
 from pages.control_page import ControlPage
 from pages.calibration_page import CalibrationPage
+from pages.camera_profile_page import CameraProfilePage
 
 class MainWindow(QWidget):
     """
@@ -59,6 +62,7 @@ class MainWindow(QWidget):
         btn_config   = QPushButton("⚙ Configuration")
         btn_controls = QPushButton("🎮 Controls")
         btn_calib    = QPushButton("📐 Calibration")
+        btn_profiles = QPushButton("Camera Profile")
 
         button_style = """
             QPushButton {
@@ -72,19 +76,32 @@ class MainWindow(QWidget):
             QPushButton:hover   { background-color: #2c3e50; }
             QPushButton:pressed { background-color: #1a252f; }
         """
-        for btn in [btn_config, btn_controls, btn_calib]:
+        for btn in [btn_config, btn_controls, btn_calib, btn_profiles]:
             btn.setStyleSheet(button_style)
 
-        nav.addWidget(btn_config)
+        self.active_profile_label = QLabel()
+        self.active_profile_label.setMinimumWidth(220)
+        self.active_profile_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.config.active_profile_changed.connect(
+            self.update_active_profile_indicator
+        )
+        self.update_active_profile_indicator(
+            self.config.get_active_camera_profile() or ""
+        )
+
         nav.addWidget(btn_controls)
-        nav.addWidget(btn_calib)
+        nav.addWidget(self.active_profile_label)
         nav.addStretch()
+        nav.addWidget(btn_profiles)
+        nav.addWidget(btn_config)
+        nav.addWidget(btn_calib)
 
         # ---- Page Stack ----
         self.stack = QStackedWidget()
 
-        # Index 0 — Configuration (does not use the USB camera)
-        self.stack.addWidget(ConfigPage(self.usb, self.visca, self.config))
+        # Index 0 — Configuration
+        config_page = ConfigPage(self.usb, self.visca, self.config)
+        self.stack.addWidget(config_page)
 
         # Index 1 — Controls
         # ControlPage.showEvent  → starts preview timer  (acquires camera)
@@ -100,17 +117,41 @@ class MainWindow(QWidget):
         # CalibrationPage should mirror the same showEvent/hideEvent pattern.
         self.stack.addWidget(CalibrationPage(self.usb, self.visca, self.config))
 
+        # Index 3 — Camera Profile
+        self.stack.addWidget(
+            CameraProfilePage(self.usb, config_page.profile_group)
+        )
+
         # ---- Navigation ----
         btn_config.clicked.connect(lambda: self.switch_page(0, "Configuration"))
         btn_controls.clicked.connect(lambda: self.switch_page(1, "Controls"))
         btn_calib.clicked.connect(lambda: self.switch_page(2, "Calibration"))
+        btn_profiles.clicked.connect(lambda: self.switch_page(3, "Camera Profile"))
 
         layout.addLayout(nav)
         layout.addWidget(self.stack)
+        self.stack.setCurrentIndex(1)
 
     def switch_page(self, index, page_name):
         self.stack.setCurrentIndex(index)
+        self.update_active_profile_indicator(
+            self.config.get_active_camera_profile() or ""
+        )
         print(f"→ Switched to {page_name} page")
+
+    def update_active_profile_indicator(self, profile_name):
+        if profile_name:
+            self.active_profile_label.setText(f"Active Camera: {profile_name}")
+            self.active_profile_label.setStyleSheet(
+                "padding:10px 14px; background:#1e8449; color:white; "
+                "font-weight:bold; border:1px solid #27ae60;"
+            )
+        else:
+            self.active_profile_label.setText("No Active Camera Profile")
+            self.active_profile_label.setStyleSheet(
+                "padding:10px 14px; background:#566573; color:white; "
+                "font-weight:bold; border:1px solid #7f8c8d;"
+            )
 
     def closeEvent(self, event):
         print("\n" + "=" * 50)

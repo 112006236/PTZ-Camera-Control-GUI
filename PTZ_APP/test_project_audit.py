@@ -280,13 +280,12 @@ class TestVISCAProtocol:
         right = ViscaController.build_pan_right("08")
         assert left != right, "Left and right commands must differ"
 
-    def test_raw_mode_strips_header(self):
+    def test_legacy_raw_mode_still_keeps_header(self):
         vc = ViscaController()
         vc.raw_visca = True
         cmd = ViscaController.abs_center()
         prepared = vc._prepare(cmd)
-        assert len(prepared) == len(cmd) - 8
-        assert prepared[0] == 0x81
+        assert prepared == cmd
 
     def test_ip_mode_keeps_header(self):
         vc = ViscaController()
@@ -460,7 +459,8 @@ class TestConfigManager:
             cfg = ConfigManager(tmp)
             visca = cfg.get_visca_config()
             assert 'port' in visca
-            assert 'raw_visca' in visca
+            assert 'raw_visca' not in visca
+            assert 'auto_connect' not in visca
         finally:
             os.unlink(tmp)
 
@@ -473,7 +473,44 @@ class TestConfigManager:
             v = cfg.get_visca_config()
             assert v['ip'] == "10.0.0.1"
             assert v['port'] == 5000
-            assert v['raw_visca'] is True
+            assert 'raw_visca' not in v
+        finally:
+            os.unlink(tmp)
+
+    def test_delete_active_camera_profile(self):
+        with tempfile.NamedTemporaryFile(suffix='.json', delete=False, dir='.') as f:
+            tmp = f.name
+        try:
+            cfg = ConfigManager(tmp)
+            cfg.save_camera_profile("AVer", {"camera_ip": "192.168.1.100"})
+            cfg.set_active_camera_profile("AVer")
+
+            assert cfg.delete_camera_profile("AVer") is True
+            assert "AVer" not in cfg.get_camera_profiles()
+            assert cfg.get_active_camera_profile() is None
+        finally:
+            os.unlink(tmp)
+
+    def test_register_profile_extrinsic(self):
+        with tempfile.NamedTemporaryFile(suffix='.json', delete=False, dir='.') as f:
+            tmp = f.name
+        try:
+            cfg = ConfigManager(tmp)
+            cfg.save_camera_profile("AVer", {"camera_index": 0})
+
+            assert cfg.register_profile_extrinsic(
+                "AVer",
+                "court_left",
+                "calibration_data/profiles/AVer/extrinsic/court_left.json",
+                {"mean_reprojection_error": 1.25},
+            ) is True
+
+            profile = cfg.get_camera_profiles()["AVer"]
+            path = "calibration_data/profiles/AVer/extrinsic/court_left.json"
+            assert profile["active_extrinsic"] == path
+            assert profile["extrinsics"]["court_left"]["file"] == path
+            assert cfg.get_active_camera_profile() == "AVer"
+            assert cfg.get_active_camera_json() == path
         finally:
             os.unlink(tmp)
 

@@ -1,12 +1,15 @@
 # pages/intrinsic_calibration_page.py
 import os
 import glob
+import json
+import re
+from datetime import datetime
 import numpy as np
 import cv2
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QGroupBox, QScrollArea, QGridLayout, QMessageBox,
-    QSpinBox, QFormLayout
+    QSpinBox, QFormLayout, QInputDialog, QStackedWidget
 )
 from PyQt6.QtCore import QTimer, Qt
 from PyQt6.QtGui import QImage, QPixmap, QFont
@@ -21,21 +24,39 @@ class IntrinsicCalibrationPage(QWidget):
     Default is 7x6 (columns x rows).
     """
 
-    def __init__(self, usb_controller, go_back_callback=None):
+    def __init__(
+        self,
+        usb_controller,
+        config_manager=None,
+        go_back_callback=None,
+        go_extrinsic_callback=None,
+        go_control_callback=None,
+    ):
         super().__init__()
         self.usb = usb_controller
+        self.config = config_manager
         self.go_back_callback = go_back_callback
+        self.go_extrinsic_callback = go_extrinsic_callback
+        self.go_control_callback = go_control_callback
+        self.profile_name = (
+            self.config.get_active_camera_profile() if self.config else None
+        )
 
         # ================= FILE STORAGE =================
-        self.snapshot_dir = Path("./snapshot")
-        self.snapshot_dir.mkdir(exist_ok=True)
+        if self.profile_name:
+            safe_name = re.sub(r"[^A-Za-z0-9._-]+", "_", self.profile_name).strip("._")
+            self.profile_dir = Path("calibration_data") / "profiles" / (safe_name or "profile")
+            self.snapshot_dir = self.profile_dir / "snapshots"
+        else:
+            self.profile_dir = None
+            self.snapshot_dir = Path("./snapshot")
+        self.snapshot_dir.mkdir(parents=True, exist_ok=True)
         self.counter = 0
 
         # ================= STATE =================
         self.captured_images = []
         self.detection_frame = None
         self.is_calibrating = False
-        self.show_corners = False  # Toggle for corner overlay
 
         # ================= TIMER =================
         self.timer = QTimer()
@@ -50,18 +71,61 @@ class IntrinsicCalibrationPage(QWidget):
     # ------------------------------------------------------------------
 
     def build_ui(self):
-        main_layout = QHBoxLayout(self)
+        main_layout = QVBoxLayout(self)
+        main_layout.setContentsMargins(18, 14, 18, 14)
+        main_layout.setSpacing(10)
 
-        # ===== LEFT PANEL =====
-        left_panel = QWidget()
-        left_layout = QVBoxLayout(left_panel)
-        left_layout.setSpacing(5)
-        left_layout.setContentsMargins(5, 5, 5, 5)
+        page_title = QLabel("Intrinsic Calibration")
+        page_title.setFont(QFont("Arial", 18, QFont.Weight.Bold))
+        main_layout.addWidget(page_title)
+
+        profile_text = (
+            f"Active Camera Profile: {self.profile_name}"
+            if self.profile_name
+            else "Active Camera Profile: None (legacy global calibration)"
+        )
+        self.profile_status_label = QLabel(profile_text)
+        self.profile_status_label.setStyleSheet(
+            "background:#1a5276; color:white; padding:7px; font-weight:bold;"
+        )
+        self.profile_status_label.setWordWrap(True)
 
         self.video_label = QLabel("Camera Feed")
         self.video_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.video_label.setStyleSheet("background:black; color:white;")
-        self.video_label.setFixedSize(640, 480)
+        self.video_label.setMinimumSize(480, 270)
+
+        body_layout = QHBoxLayout()
+        body_layout.setSpacing(14)
+
+        # ===== STEP NAVIGATION =====
+        step_panel = QWidget()
+        step_panel.setFixedWidth(260)
+        step_layout = QVBoxLayout(step_panel)
+        step_layout.setContentsMargins(0, 0, 0, 0)
+        step_layout.setSpacing(8)
+
+        self.step_buttons = []
+        step_names = (
+            "Step 1: Chessboard and Overlay",
+            "Step 2: Capture and Calculate",
+        )
+        for index, text in enumerate(step_names):
+            button = QPushButton(text)
+            button.setMinimumHeight(64)
+            button.clicked.connect(lambda checked=False, i=index: self.set_step(i))
+            self.step_buttons.append(button)
+            step_layout.addWidget(button)
+        step_layout.addStretch()
+
+        # ===== SHARED CAMERA PREVIEW =====
+        work_panel = QWidget()
+        work_layout = QVBoxLayout(work_panel)
+        work_layout.setContentsMargins(0, 0, 0, 0)
+        work_layout.setSpacing(8)
+        work_layout.addWidget(self.profile_status_label)
+
+        self.step_stack = QStackedWidget()
 
         # Chessboard size settings
         settings_group = QGroupBox("Chessboard Settings")
@@ -81,34 +145,6 @@ class IntrinsicCalibrationPage(QWidget):
         settings_layout.addRow("Rows (height):", self.spin_rows)
         settings_group.setLayout(settings_layout)
 
-        instructions = QLabel(
-            "1. Set chessboard size above\n"
-            "2. Show chessboard to camera\n"
-            "   (corners will be highlighted when overlay is ON)\n"
-            "3. Press SPACE to detect\n"
-            "4. Capture multiple angles\n"
-            "5. Preview images to verify corners\n"
-            "6. Delete bad images if needed\n"
-            "7. Click Calculate Calibration"
-        )
-        instructions.setStyleSheet("background:#2c3e50; color:white; padding:10px;")
-        instructions.setWordWrap(True)
-
-        self.btn_toggle_corners = QPushButton("Toggle Corner Overlay (OFF)")
-        self.btn_toggle_corners.setCheckable(True)
-        self.btn_toggle_corners.clicked.connect(self.toggle_corner_overlay)
-        self.btn_toggle_corners.setStyleSheet("""
-            QPushButton {
-                background-color: #95a5a6;
-                color: white;
-                padding: 10px;
-                font-weight: bold;
-            }
-            QPushButton:checked {
-                background-color: #27ae60;
-            }
-        """)
-
         self.btn_detect = QPushButton("Detect Chessboard (SPACE)")
         self.btn_detect.setStyleSheet("padding: 10px; font-weight: bold;")
         self.btn_detect.clicked.connect(self.detect_chessboard)
@@ -117,35 +153,39 @@ class IntrinsicCalibrationPage(QWidget):
         self.btn_clear_all.setStyleSheet("padding: 10px; background-color: #e67e22; color: white; font-weight: bold;")
         self.btn_clear_all.clicked.connect(self.clear_all_snapshots)
 
-        # Add all widgets to left layout
-        left_layout.addWidget(settings_group)
-        left_layout.addWidget(instructions)
-        left_layout.addWidget(self.video_label)
-        left_layout.addWidget(self.btn_toggle_corners)
-        left_layout.addWidget(self.btn_detect)
-        left_layout.addWidget(self.btn_clear_all)
-        left_layout.addStretch()  # Push everything up
+        # Step 1: configure the board and verify live detection.
+        step_one = QWidget()
+        step_one_layout = QVBoxLayout(step_one)
+        step_one_help = QLabel(
+            "Enter the number of inner chessboard corners and confirm that the "
+            "full pattern is detected automatically in the live camera feed."
+        )
+        step_one_help.setWordWrap(True)
+        step_one_help.setStyleSheet("background:#2c3e50; color:white; padding:10px;")
+        step_one_layout.addWidget(step_one_help)
+        step_one_layout.addWidget(settings_group)
+        step_one_layout.addStretch()
 
-        # Make left panel scrollable
-        left_scroll = QScrollArea()
-        left_scroll.setWidget(left_panel)
-        left_scroll.setWidgetResizable(True)
-        left_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        # Step 2: capture, review, and calculate calibration.
+        step_two = QWidget()
+        step_two_layout = QVBoxLayout(step_two)
+        step_two_help = QLabel(
+            "Move the chessboard through different positions and angles. Press SPACE "
+            "or use the button to detect and save each clear view."
+        )
+        step_two_help.setWordWrap(True)
+        step_two_help.setStyleSheet("background:#2c3e50; color:white; padding:10px;")
+        step_two_layout.addWidget(step_two_help)
 
-        # ===== RIGHT PANEL =====
-        right_panel = QWidget()
-        right_layout = QVBoxLayout(right_panel)
-        right_layout.setSpacing(10)
-        right_layout.setContentsMargins(5, 5, 5, 5)
-
-        title = QLabel("Captured Images")
-        title.setFont(QFont("Arial", 16, QFont.Weight.Bold))
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        title.setStyleSheet("padding: 10px; background: #34495e; color: white;")
+        capture_actions = QHBoxLayout()
+        capture_actions.addWidget(self.btn_detect, 2)
+        capture_actions.addWidget(self.btn_clear_all, 1)
+        step_two_layout.addLayout(capture_actions)
 
         self.counter_label = QLabel("Images captured: 0")
         self.counter_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.counter_label.setStyleSheet("padding: 5px; font-size: 14px; font-weight: bold;")
+        step_two_layout.addWidget(self.counter_label)
 
         scroll = QScrollArea()
         scroll_content = QWidget()
@@ -153,6 +193,13 @@ class IntrinsicCalibrationPage(QWidget):
         self.thumbnail_layout.setSpacing(10)
         scroll.setWidget(scroll_content)
         scroll.setWidgetResizable(True)
+        step_two_layout.addWidget(scroll, 1)
+
+        self.calibration_summary_label = QLabel()
+        self.calibration_summary_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.calibration_summary_label.setStyleSheet(
+            "padding:8px; font-size:13px; font-weight:bold; border:1px solid #3498db;"
+        )
 
         self.btn_calibrate = QPushButton("Calculate Calibration")
         self.btn_calibrate.setStyleSheet("""
@@ -173,21 +220,83 @@ class IntrinsicCalibrationPage(QWidget):
         self.btn_calibrate.clicked.connect(self.calculate_calibration)
         self.btn_calibrate.setEnabled(False)
 
-        self.btn_back = QPushButton("← Back")
-        self.btn_back.setStyleSheet("padding: 10px; font-size: 14px;")
-        self.btn_back.clicked.connect(self.go_back)
+        step_two_layout.addWidget(self.calibration_summary_label)
+        step_two_layout.addWidget(self.btn_calibrate)
 
-        right_layout.addWidget(title)
-        right_layout.addWidget(self.counter_label)
-        right_layout.addWidget(scroll, 1)  # Give scroll area stretch factor
-        right_layout.addWidget(self.btn_calibrate)
-        right_layout.addWidget(self.btn_back)
+        completion_actions = QHBoxLayout()
+        self.btn_go_extrinsic = QPushButton("Continue to Extrinsic Calibration")
+        self.btn_go_control = QPushButton("Open PTZ Control")
+        self.btn_go_extrinsic.clicked.connect(self.go_to_extrinsic)
+        self.btn_go_control.clicked.connect(self.go_to_control)
+        self.btn_go_extrinsic.setEnabled(False)
+        self.btn_go_control.setEnabled(False)
+        completion_actions.addWidget(self.btn_go_extrinsic)
+        completion_actions.addWidget(self.btn_go_control)
+        step_two_layout.addLayout(completion_actions)
 
-        main_layout.addWidget(left_scroll, 3)
-        main_layout.addWidget(right_panel, 2)
+        self.step_stack.addWidget(step_one)
+        self.step_stack.addWidget(step_two)
+
+        content_layout = QHBoxLayout()
+        content_layout.setSpacing(12)
+        content_layout.addWidget(self.video_label, 3)
+        content_layout.addWidget(self.step_stack, 2)
+        work_layout.addLayout(content_layout, 1)
+
+        body_layout.addWidget(step_panel)
+        body_layout.addWidget(work_panel, 1)
+        main_layout.addLayout(body_layout, 1)
+
+        navigation = QHBoxLayout()
+        self.btn_previous = QPushButton("Previous")
+        self.btn_previous.clicked.connect(self.previous_step)
+        self.btn_next = QPushButton("Next")
+        self.btn_next.setStyleSheet(
+            "background:#3498db; color:white; padding:10px; font-weight:bold;"
+        )
+        self.btn_next.clicked.connect(self.next_step)
+
+        navigation.addStretch()
+        navigation.addWidget(self.btn_previous)
+        navigation.addWidget(self.btn_next)
+        main_layout.addLayout(navigation)
 
         self.installEventFilter(self)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.spin_cols.valueChanged.connect(self.refresh_step_state)
+        self.spin_rows.valueChanged.connect(self.refresh_step_state)
+        self.set_step(0)
+
+    def set_step(self, index):
+        index = max(0, min(index, self.step_stack.count() - 1))
+        self.step_stack.setCurrentIndex(index)
+        for button_index, button in enumerate(self.step_buttons):
+            if button_index == index:
+                button.setStyleSheet(
+                    "background:#3498db; color:white; padding:10px; font-weight:bold; text-align:left;"
+                )
+            else:
+                button.setStyleSheet(
+                    "background:#7f8c8d; color:white; padding:10px; text-align:left;"
+                )
+        self.btn_previous.setEnabled(index > 0)
+        self.btn_next.setVisible(index < self.step_stack.count() - 1)
+        self.refresh_step_state()
+
+    def next_step(self):
+        self.set_step(self.step_stack.currentIndex() + 1)
+
+    def previous_step(self):
+        self.set_step(self.step_stack.currentIndex() - 1)
+
+    def refresh_step_state(self):
+        count = len(self.captured_images)
+        self.counter_label.setText(f"Images captured: {count}")
+        self.calibration_summary_label.setText(
+            f"Chessboard: {self.spin_cols.value()} x {self.spin_rows.value()} inner corners\n"
+            f"Snapshots ready: {count}"
+        )
+        self.btn_calibrate.setEnabled(count > 0)
 
     # ------------------------------------------------------------------
     # EVENTS
@@ -195,18 +304,13 @@ class IntrinsicCalibrationPage(QWidget):
 
     def eventFilter(self, obj, event):
         if event.type() == event.Type.KeyPress:
-            if event.key() == Qt.Key.Key_Space:
+            if (
+                event.key() == Qt.Key.Key_Space
+                and self.step_stack.currentIndex() == 1
+            ):
                 self.detect_chessboard()
                 return True
         return super().eventFilter(obj, event)
-
-    def toggle_corner_overlay(self):
-        """Toggle the real-time corner detection overlay"""
-        self.show_corners = not self.show_corners
-        if self.show_corners:
-            self.btn_toggle_corners.setText("Toggle Corner Overlay (ON)")
-        else:
-            self.btn_toggle_corners.setText("Toggle Corner Overlay (OFF)")
 
     # ------------------------------------------------------------------
     # CAMERA
@@ -217,29 +321,35 @@ class IntrinsicCalibrationPage(QWidget):
             return
         frame = self.usb.read()
         if frame is not None:
-            # Only show corner overlay if enabled
-            if self.show_corners:
-                cols = self.spin_cols.value()
-                rows = self.spin_rows.value()
-                chessboard_size = (cols, rows)
-                
-                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-                ret, corners = cv2.findChessboardCorners(gray, chessboard_size, None)
-                
-                if ret:
-                    # Draw the corners on the frame
-                    frame_with_corners = frame.copy()
-                    cv2.drawChessboardCorners(frame_with_corners, chessboard_size, corners, ret)
-                    # Add green border to indicate detection
-                    cv2.rectangle(frame_with_corners, (0, 0), 
-                                (frame_with_corners.shape[1]-1, frame_with_corners.shape[0]-1), 
-                                (0, 255, 0), 5)
-                    # Add text overlay
-                    cv2.putText(frame_with_corners, "CHESSBOARD DETECTED", (10, 30),
-                              cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
-                    self.display_frame(frame_with_corners)
-                else:
-                    self.display_frame(frame)
+            cols = self.spin_cols.value()
+            rows = self.spin_rows.value()
+            chessboard_size = (cols, rows)
+
+            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            ret, corners = cv2.findChessboardCorners(gray, chessboard_size, None)
+
+            if ret:
+                frame_with_corners = frame.copy()
+                cv2.drawChessboardCorners(
+                    frame_with_corners, chessboard_size, corners, ret
+                )
+                cv2.rectangle(
+                    frame_with_corners,
+                    (0, 0),
+                    (frame_with_corners.shape[1] - 1, frame_with_corners.shape[0] - 1),
+                    (0, 255, 0),
+                    5,
+                )
+                cv2.putText(
+                    frame_with_corners,
+                    "CHESSBOARD DETECTED",
+                    (10, 30),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    1,
+                    (0, 255, 0),
+                    2,
+                )
+                self.display_frame(frame_with_corners)
             else:
                 self.display_frame(frame)
 
@@ -299,8 +409,7 @@ class IntrinsicCalibrationPage(QWidget):
         self.counter += 1
 
         self.add_thumbnail(filename)
-        self.counter_label.setText(f"Images captured: {len(self.captured_images)}")
-        self.btn_calibrate.setEnabled(True)
+        self.refresh_step_state()
 
     def add_thumbnail(self, filepath):
         img = cv2.imread(str(filepath))
@@ -378,9 +487,7 @@ class IntrinsicCalibrationPage(QWidget):
             self.add_thumbnail_rebuild(filepath)  # Use rebuild method to avoid issues
 
         self.counter = len(self.captured_images)
-        self.counter_label.setText(f"Images captured: {self.counter}")
-        if self.counter > 0:
-            self.btn_calibrate.setEnabled(True)
+        self.refresh_step_state()
 
     def preview_image(self, filepath):
         """Show full-size preview of image with detected corners"""
@@ -469,12 +576,7 @@ class IntrinsicCalibrationPage(QWidget):
             # Remove widget from UI
             container_widget.deleteLater()
             
-            # Update counter
-            self.counter_label.setText(f"Images captured: {len(self.captured_images)}")
-            
-            # Disable calibrate button if no images left
-            if len(self.captured_images) == 0:
-                self.btn_calibrate.setEnabled(False)
+            self.refresh_step_state()
             
             # Rebuild thumbnail grid to fix layout
             self.rebuild_thumbnail_grid()
@@ -570,8 +672,7 @@ class IntrinsicCalibrationPage(QWidget):
 
         self.captured_images.clear()
         self.counter = 0
-        self.counter_label.setText("Images captured: 0")
-        self.btn_calibrate.setEnabled(False)
+        self.refresh_step_state()
 
         while self.thumbnail_layout.count():
             self.thumbnail_layout.takeAt(0).widget().deleteLater()
@@ -651,13 +752,115 @@ class IntrinsicCalibrationPage(QWidget):
                 )
                 return
 
+            target_profile_name = self.profile_name
+            target_profile_dir = self.profile_dir
+            profile = None
+            if self.config:
+                profiles = self.config.get_camera_profiles()
+                if profiles:
+                    profile_names = sorted(profiles, key=str.lower)
+                    active_name = self.config.get_active_camera_profile()
+                    current_index = (
+                        profile_names.index(active_name)
+                        if active_name in profile_names
+                        else 0
+                    )
+                    target_profile_name, accepted = QInputDialog.getItem(
+                        self,
+                        "Save Intrinsic Calibration",
+                        "Save calibration results to profile:",
+                        profile_names,
+                        current_index,
+                        False,
+                    )
+                    if not accepted:
+                        return
+
+                    safe_name = re.sub(
+                        r"[^A-Za-z0-9._-]+", "_", target_profile_name
+                    ).strip("._")
+                    target_profile_dir = (
+                        Path("calibration_data")
+                        / "profiles"
+                        / (safe_name or "profile")
+                    )
+                    profile = profiles.get(target_profile_name, {})
+
+            if target_profile_name and self.config:
+                profile = profile or self.config.get_camera_profiles().get(
+                    target_profile_name, {}
+                )
+                expected_width = profile.get("resolution_width")
+                expected_height = profile.get("resolution_height")
+                if expected_width and expected_height:
+                    expected_size = (int(expected_width), int(expected_height))
+                    if image_size != expected_size:
+                        QMessageBox.warning(
+                            self,
+                            "Profile Resolution Mismatch",
+                            f'Profile "{target_profile_name}" expects '
+                            f"{expected_size[0]}x{expected_size[1]}, but the snapshots are "
+                            f"{image_size[0]}x{image_size[1]}.\n\n"
+                            "Connect the profile at its saved resolution and capture a new set.",
+                        )
+                        return
+
             ret, mtx, dist, rvecs, tvecs = cv2.calibrateCamera(
                 objpoints, imgpoints, gray.shape[::-1], None, None
             )
 
-            np.save("calibration_data/camera_matrix.npy", mtx)
-            np.save("calibration_data/dist_coeffs.npy", dist)
-            np.save("calibration_data/image_size.npy", np.array(image_size))
+            legacy_dir = Path("calibration_data")
+            legacy_dir.mkdir(parents=True, exist_ok=True)
+            np.save(legacy_dir / "camera_matrix.npy", mtx)
+            np.save(legacy_dir / "dist_coeffs.npy", dist)
+            np.save(legacy_dir / "image_size.npy", np.array(image_size))
+
+            profile_files = None
+            if target_profile_name and self.config and target_profile_dir is not None:
+                intrinsic_dir = target_profile_dir / "intrinsic"
+                intrinsic_dir.mkdir(parents=True, exist_ok=True)
+                matrix_path = intrinsic_dir / "camera_matrix.npy"
+                dist_path = intrinsic_dir / "dist_coeffs.npy"
+                size_path = intrinsic_dir / "image_size.npy"
+                metadata_path = intrinsic_dir / "metadata.json"
+
+                np.save(matrix_path, mtx)
+                np.save(dist_path, dist)
+                np.save(size_path, np.array(image_size))
+
+                created_at = datetime.now().isoformat()
+                metadata = {
+                    "profile": target_profile_name,
+                    "camera_index": profile.get("camera_index") if profile else None,
+                    "image_width": int(image_size[0]),
+                    "image_height": int(image_size[1]),
+                    "reprojection_error": float(ret),
+                    "chessboard_size": [int(cols), int(rows)],
+                    "images_used": int(len(objpoints)),
+                    "images_available": int(len(self.captured_images)),
+                    "created_at": created_at,
+                }
+                with open(metadata_path, "w") as f:
+                    json.dump(metadata, f, indent=2)
+
+                profile_files = {
+                    "camera_matrix_file": matrix_path.as_posix(),
+                    "dist_coeffs_file": dist_path.as_posix(),
+                    "image_size_file": size_path.as_posix(),
+                    "metadata_file": metadata_path.as_posix(),
+                    "width": int(image_size[0]),
+                    "height": int(image_size[1]),
+                    "reprojection_error": float(ret),
+                    "chessboard_size": [int(cols), int(rows)],
+                    "images_used": int(len(objpoints)),
+                    "created_at": created_at,
+                }
+                if not self.config.set_profile_intrinsic(
+                    target_profile_name, profile_files
+                ):
+                    raise RuntimeError("Could not update the camera profile")
+            elif self.config:
+                self.config.update_calibration_date("intrinsic")
 
             # Format the calibration results
             results_text = "Calibration Complete!\n\n"
@@ -677,6 +880,13 @@ class IntrinsicCalibrationPage(QWidget):
             results_text += f"  p2 = {dist[0, 3]:.6f}\n"
             results_text += f"  k3 = {dist[0, 4]:.6f}\n\n"
             results_text += "Files saved:\n"
+            if profile_files:
+                results_text += f"  Profile: {target_profile_name}\n"
+                results_text += f"  • {profile_files['camera_matrix_file']}\n"
+                results_text += f"  • {profile_files['dist_coeffs_file']}\n"
+                results_text += f"  • {profile_files['image_size_file']}\n"
+                results_text += f"  • {profile_files['metadata_file']}\n\n"
+                results_text += "Legacy compatibility copies:\n"
             results_text += "  • calibration_data/camera_matrix.npy\n"
             results_text += "  • calibration_data/dist_coeffs.npy\n"
             results_text += "  • calibration_data/image_size.npy"
@@ -686,6 +896,8 @@ class IntrinsicCalibrationPage(QWidget):
                 "Calibration Results",
                 results_text
             )
+            self.btn_go_extrinsic.setEnabled(True)
+            self.btn_go_control.setEnabled(True)
 
         except Exception as e:
             QMessageBox.critical(self, "Calibration Error", str(e))
@@ -697,8 +909,19 @@ class IntrinsicCalibrationPage(QWidget):
     # ------------------------------------------------------------------
 
     def go_back(self):
+        self.timer.stop()
         if self.go_back_callback:
             self.go_back_callback()
+
+    def go_to_extrinsic(self):
+        self.timer.stop()
+        if self.go_extrinsic_callback:
+            self.go_extrinsic_callback()
+
+    def go_to_control(self):
+        self.timer.stop()
+        if self.go_control_callback:
+            self.go_control_callback()
 
     def closeEvent(self, event):
         self.timer.stop()

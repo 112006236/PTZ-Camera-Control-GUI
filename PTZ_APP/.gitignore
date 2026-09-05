@@ -1,0 +1,4 @@
+# Large local model checkpoints. Keep the lightweight source in Git and
+# distribute trained weights separately or through Git LFS.
+models/dinocalib/*.pth
+

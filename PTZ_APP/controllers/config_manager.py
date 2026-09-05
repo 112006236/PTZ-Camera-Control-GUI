@@ -1,15 +1,19 @@
 # controllers/config_manager.py
 import json
 import os
+from PyQt6.QtCore import QObject, pyqtSignal
 
 
-class ConfigManager:
+class ConfigManager(QObject):
     """
     Manages application configuration using JSON file storage.
     Handles loading, saving, and providing default values for all settings.
     """
 
+    active_profile_changed = pyqtSignal(str)
+
     def __init__(self, config_file='config.json'):
+        super().__init__()
         self.config_file = config_file
         self.config = self.load_config()
 
@@ -66,8 +70,6 @@ class ConfigManager:
                 "ip": "192.168.1.50",
                 "port": 1259,
                 "listen_ip": "0.0.0.0",
-                "auto_connect": False,
-                "raw_visca": False,          # --- NEW ---
                 "command_profile": "default",
                 "manual_left_limit_angle": None,
                 "manual_right_limit_angle": None,
@@ -81,17 +83,20 @@ class ConfigManager:
             "calibration": {
                 "last_intrinsic_date": None,
                 "last_extrinsic_date": None,
-                "active_camera_json": "camera.json"
-            }
+                "active_camera_json": "camera.json",
+                "active_camera_profile": None
+            },
+            "camera_profiles": {}
         }
 
     # ==================== VISCA Configuration ====================
 
     def get_visca_config(self):
         config = self.config.get("visca", self.default_config()["visca"])
-        # Guarantee the key exists for older config.json files that predate
-        # this field — _merge_defaults handles new sessions but belt-and-braces here
-        config.setdefault("raw_visca", False)   # --- NEW ---
+        # Ignore legacy transport/startup flags. The application always uses
+        # VISCA-over-IP and connects only when the user requests it.
+        config.pop("auto_connect", None)
+        config.pop("raw_visca", None)
         config.setdefault("listen_ip", "0.0.0.0")
         config.setdefault("command_profile", "default")
         config.setdefault("manual_left_limit_angle", None)
@@ -108,8 +113,6 @@ class ConfigManager:
             "ip": str(ip),
             "port": int(port),
             "listen_ip": str(listen_ip or existing.get("listen_ip") or "0.0.0.0"),
-            "auto_connect": bool(auto_connect),
-            "raw_visca": bool(raw_visca),        # --- NEW ---
             "command_profile": str(command_profile or "default"),
             "manual_left_limit_angle": existing.get("manual_left_limit_angle"),
             "manual_right_limit_angle": existing.get("manual_right_limit_angle"),
@@ -146,6 +149,133 @@ class ConfigManager:
             "resolution_width": int(width),
             "resolution_height": int(height)
         }
+        return self.save_config()
+
+    # ==================== Camera Profiles ====================
+
+    def get_camera_profiles(self):
+        profiles = self.config.get("camera_profiles")
+        if not isinstance(profiles, dict):
+            profiles = {}
+            self.config["camera_profiles"] = profiles
+        return profiles
+
+    def save_camera_profile(self, name, profile):
+        name = str(name).strip()
+        if not name:
+            raise ValueError("Profile name cannot be empty")
+        profiles = self.get_camera_profiles()
+        merged = dict(profiles.get(name, {}))
+        merged.update(profile)
+        profiles[name] = merged
+        return self.save_config()
+
+    def delete_camera_profile(self, name):
+        name = str(name).strip()
+        profiles = self.get_camera_profiles()
+        if name not in profiles:
+            return False
+
+        del profiles[name]
+        calibration = self.config.setdefault("calibration", {})
+        removed_active_profile = calibration.get("active_camera_profile") == name
+        if removed_active_profile:
+            calibration["active_camera_profile"] = None
+        saved = self.save_config()
+        if saved and removed_active_profile:
+            self.active_profile_changed.emit("")
+        return saved
+
+    def get_active_camera_profile(self):
+        return self.get_calibration_config().get("active_camera_profile")
+
+    def set_active_camera_profile(self, name):
+        if name is not None:
+            name = str(name).strip()
+            if name not in self.get_camera_profiles():
+                raise ValueError(f"Unknown camera profile: {name}")
+        self.config.setdefault("calibration", {})["active_camera_profile"] = name
+        saved = self.save_config()
+        if saved:
+            self.active_profile_changed.emit(name or "")
+        return saved
+
+    def get_profile_intrinsic(self, name=None):
+        name = name or self.get_active_camera_profile()
+        if not name:
+            return None
+        profile = self.get_camera_profiles().get(name)
+        if not profile:
+            return None
+        intrinsic = profile.get("intrinsic")
+        return intrinsic if isinstance(intrinsic, dict) else None
+
+    def set_profile_intrinsic(self, name, intrinsic):
+        profiles = self.get_camera_profiles()
+        if name not in profiles:
+            raise ValueError(f"Unknown camera profile: {name}")
+        profiles[name]["intrinsic"] = dict(intrinsic)
+        self.config.setdefault("calibration", {})["active_camera_profile"] = name
+        self.config["calibration"]["last_intrinsic_date"] = __import__(
+            "datetime"
+        ).datetime.now().isoformat()
+        saved = self.save_config()
+        if saved:
+            self.active_profile_changed.emit(name)
+        return saved
+
+    def register_profile_extrinsic(self, name, calibration_name, filepath, metadata=None):
+        profiles = self.get_camera_profiles()
+        if name not in profiles:
+            raise ValueError(f"Unknown camera profile: {name}")
+
+        entry = {"file": str(filepath)}
+        if metadata:
+            entry.update(dict(metadata))
+        extrinsics = profiles[name].setdefault("extrinsics", {})
+        extrinsics[str(calibration_name)] = entry
+        profiles[name]["active_extrinsic"] = str(filepath)
+
+        calibration = self.config.setdefault("calibration", {})
+        calibration["active_camera_profile"] = name
+        calibration["active_camera_json"] = str(filepath)
+        calibration["last_extrinsic_date"] = __import__(
+            "datetime"
+        ).datetime.now().isoformat()
+        saved = self.save_config()
+        if saved:
+            self.active_profile_changed.emit(name)
+        return saved
+
+    def set_profile_active_extrinsic(self, name, filepath):
+        profiles = self.get_camera_profiles()
+        if name not in profiles:
+            raise ValueError(f"Unknown camera profile: {name}")
+        requested_path = __import__("pathlib").Path(filepath)
+        requested_key = str(requested_path.resolve()).casefold()
+        known_files = {
+            str(__import__("pathlib").Path(entry.get("file")).resolve()).casefold():
+            str(entry.get("file"))
+            for entry in profiles[name].get("extrinsics", {}).values()
+            if isinstance(entry, dict) and entry.get("file")
+        }
+        if requested_key not in known_files:
+            raise ValueError("Calibration does not belong to this camera profile")
+        filepath = known_files[requested_key]
+        profiles[name]["active_extrinsic"] = filepath
+        calibration = self.config.setdefault("calibration", {})
+        calibration["active_camera_profile"] = name
+        calibration["active_camera_json"] = filepath
+        saved = self.save_config()
+        if saved:
+            self.active_profile_changed.emit(name)
+        return saved
+
+    def set_camera_profile_notes(self, name, notes):
+        profiles = self.get_camera_profiles()
+        if name not in profiles:
+            raise ValueError(f"Unknown camera profile: {name}")
+        profiles[name]["notes"] = str(notes)
         return self.save_config()
 
     # ==================== Calibration Configuration ====================

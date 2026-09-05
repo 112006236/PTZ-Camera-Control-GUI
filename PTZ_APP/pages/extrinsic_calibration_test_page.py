@@ -121,7 +121,7 @@ class ExtrinsicCalibrationTestPage(QWidget):
         self.gallery = QListWidget()
         self.gallery.setViewMode(QListWidget.ViewMode.IconMode)
         self.gallery.setIconSize(QSize(240, 135))
-        self.gallery.setGridSize(QSize(270, 205))
+        self.gallery.setGridSize(QSize(270, 225))
         self.gallery.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.gallery.setMovement(QListWidget.Movement.Static)
         self.gallery.setItemDelegate(CalibrationItemDelegate(self.gallery))
@@ -232,9 +232,12 @@ class ExtrinsicCalibrationTestPage(QWidget):
 
         pan_group = QGroupBox("PTZ Projection Test")
         pan = QHBoxLayout(pan_group)
-        self.btn_left = QPushButton("Pan Left")
-        self.btn_center = QPushButton("Center")
-        self.btn_right = QPushButton("Pan Right")
+        self.btn_left = QPushButton("←")
+        self.btn_center = QPushButton("⌾")
+        self.btn_right = QPushButton("→")
+        self.btn_left.setToolTip("Pan left")
+        self.btn_center.setToolTip("Center camera")
+        self.btn_right.setToolTip("Pan right")
         self.btn_left.pressed.connect(lambda: self._send(self.visca.pan_left(speed="06")))
         self.btn_left.released.connect(self.stop_pan)
         self.btn_center.clicked.connect(lambda: self._send(self.visca.abs_center()))
@@ -285,6 +288,17 @@ class ExtrinsicCalibrationTestPage(QWidget):
         for label, entry, path in sorted(entries, reverse=True):
             error = entry.get("mean_reprojection_error")
             error_text = f"{float(error):.2f} px" if error is not None else "--"
+            start_angle = entry.get("init_angle")
+            if start_angle is None:
+                try:
+                    with path.open("r", encoding="utf-8") as handle:
+                        start_angle = json.load(handle).get("init_angle")
+                except (OSError, ValueError, TypeError):
+                    start_angle = None
+            try:
+                angle_text = f"{float(np.asarray(start_angle).reshape(-1)[0]):.2f} deg"
+            except (TypeError, ValueError, IndexError):
+                angle_text = "--"
             status = []
             if self._path_key(path) == active_key:
                 status.append("ACTIVE")
@@ -292,7 +306,9 @@ class ExtrinsicCalibrationTestPage(QWidget):
                 status.append("MODIFIED")
             prefix = " | ".join(status)
             prefix = f"{prefix}\n" if prefix else ""
-            item = QListWidgetItem(f"{prefix}{label}\nError: {error_text}")
+            item = QListWidgetItem(
+                f"{prefix}{label}\nStart angle: {angle_text}\nError: {error_text}"
+            )
             image = entry.get("preview_image") or entry.get("source_frame")
             if image and Path(image).is_file():
                 item.setIcon(QIcon(str(image)))

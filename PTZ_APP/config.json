@@ -3,21 +3,688 @@
     "ip": "192.168.1.168",
     "port": 52381,
     "listen_ip": "192.168.1.100",
-    "auto_connect": false,
-    "raw_visca": false,
     "command_profile": "default",
     "manual_left_limit_angle": null,
     "manual_right_limit_angle": null,
-    "last_connected": "2026-08-16T18:16:15.927733"
+    "last_connected": "2026-09-05T13:51:22.417571"
   },
   "usb_camera": {
     "device_index": 0,
-    "resolution_width": 640,
-    "resolution_height": 480
+    "resolution_width": 1920,
+    "resolution_height": 1080
   },
   "calibration": {
-    "last_intrinsic_date": null,
-    "last_extrinsic_date": "2026-08-16T18:42:09.722029",
-    "active_camera_json": "C:/Users/MSI Taiwan/PTZ_camera_control_tasks/PTZ-Camera-Control-GUI/PTZ_APP/calibration_data/8-12-2026-prev-0725-5.json"
+    "last_intrinsic_date": "2026-09-04T15:47:37.682380",
+    "last_extrinsic_date": "2026-09-05T13:51:20.396053",
+    "active_camera_json": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-11-30.json",
+    "active_camera_profile": "AVer_1"
+  },
+  "camera_profiles": {
+    "AVer_1": {
+      "camera_index": 0,
+      "resolution_width": 1920,
+      "resolution_height": 1080,
+      "camera_ip": "192.168.1.168",
+      "visca_port": 52381,
+      "listen_ip": "192.168.1.100",
+      "intrinsic": {
+        "camera_matrix_file": "calibration_data/profiles/AVer_1/intrinsic/camera_matrix.npy",
+        "dist_coeffs_file": "calibration_data/profiles/AVer_1/intrinsic/dist_coeffs.npy",
+        "image_size_file": "calibration_data/profiles/AVer_1/intrinsic/image_size.npy",
+        "metadata_file": "calibration_data/profiles/AVer_1/intrinsic/metadata.json",
+        "width": 1920,
+        "height": 1080,
+        "reprojection_error": 0.8252790498634601,
+        "chessboard_size": [
+          10,
+          7
+        ],
+        "images_used": 30,
+        "created_at": "2026-09-04T15:47:37.681397"
+      },
+      "extrinsics": {
+        "8_23_2026": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/8_23_2026.json",
+          "created_at": "2026-08-23T19:20:28.277412",
+          "mean_reprojection_error": 21.24641227722168,
+          "num_points": 6,
+          "init_angle": 36.24603581732424,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "Comparison_9_1": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/Comparison_9_1.json",
+          "created_at": "2026-09-01T10:37:48.609499",
+          "mean_reprojection_error": 21.181652069091797,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "camera_center": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/camera_center.json",
+          "created_at": "2026-09-01T16:07:55.101252",
+          "mean_reprojection_error": 8.208160400390625,
+          "num_points": 6,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "camera_center_9_1": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/camera_center_9_1.json",
+          "created_at": "2026-09-01T16:23:18.299767",
+          "mean_reprojection_error": 38.85453414916992,
+          "num_points": 7,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "9_1_2026_test1": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/9_1_2026_test1.json",
+          "created_at": "2026-09-01T16:30:09.580756",
+          "mean_reprojection_error": 51.777130126953125,
+          "num_points": 8,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "9_1_2026_readjustment": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/9_1_2026_readjustment.json",
+          "created_at": "2026-09-01T17:08:04.788892",
+          "mean_reprojection_error": 34.5560302734375,
+          "num_points": 10,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "9_1_2026_test2": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/9_1_2026_test2.json",
+          "created_at": "2026-09-01T17:19:17.805278",
+          "mean_reprojection_error": 51.04827117919922,
+          "num_points": 7,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "9_1_2026_testte": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/9_1_2026_testte.json",
+          "created_at": "2026-09-01T17:30:35.600229",
+          "mean_reprojection_error": 7.104939937591553,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "9_1_2026_tstet": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/9_1_2026_tstet.json",
+          "created_at": "2026-09-01T17:45:28.109660",
+          "mean_reprojection_error": 8.812812805175781,
+          "num_points": 6,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "912026test": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/912026test.json",
+          "created_at": "2026-09-01T19:33:46.335330",
+          "mean_reprojection_error": 3.9149742126464844,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "912026_test2": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/912026_test2.json",
+          "created_at": "2026-09-01T20:24:22.140438",
+          "mean_reprojection_error": 10.882461547851562,
+          "num_points": 6,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "9_1_2026_841": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/9_1_2026_841.json",
+          "created_at": "2026-09-01T20:41:14.328553",
+          "mean_reprojection_error": 5.659508228302002,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "9-1-2026-1000": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/9-1-2026-1000.json",
+          "created_at": "2026-09-01T22:00:29.348012",
+          "mean_reprojection_error": 10.106772422790527,
+          "num_points": 6,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "tsetetst": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/tsetetst.json",
+          "created_at": "2026-09-01T22:09:51.788073",
+          "mean_reprojection_error": 3.0129177570343018,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "9-1-2026-qqq": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/9-1-2026-qqq.json",
+          "created_at": "2026-09-01T22:18:23.886075",
+          "mean_reprojection_error": 3.6354031562805176,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "2026-9-1": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-9-1.json",
+          "created_at": "2026-09-01T22:32:42.933632",
+          "mean_reprojection_error": 4.947693347930908,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "aaaa": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/aaaa.json",
+          "created_at": "2026-09-01T22:55:41.877702",
+          "mean_reprojection_error": 3.1383488178253174,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "manualtest": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/manualtest.json",
+          "created_at": "2026-09-01T23:23:13.424092",
+          "mean_reprojection_error": 3.293963670730591,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "idktest": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/idktest.json",
+          "created_at": "2026-09-01T23:28:33.734865",
+          "mean_reprojection_error": 3.984753131866455,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\""
+        },
+        "2026-09-02_14-01-34": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-01-34.json",
+          "created_at": "2026-09-02T14:01:34.191516",
+          "mean_reprojection_error": 2.646969795227051,
+          "num_points": 5,
+          "init_angle": -6.2938151311723995,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-01-34_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-01-34_preview.jpg"
+        },
+        "2026-09-02_14-11-30": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-11-30.json",
+          "created_at": "2026-09-02T14:11:30.498321",
+          "mean_reprojection_error": 25.589996337890625,
+          "num_points": 5,
+          "init_angle": -7.89007311340057,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-11-30_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-11-30_preview.jpg"
+        },
+        "2026-09-02_14-12-36": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-12-36.json",
+          "created_at": "2026-09-02T14:12:36.642598",
+          "mean_reprojection_error": 22.62143325805664,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-12-36_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-12-36_preview.jpg"
+        },
+        "2026-09-02_14-16-01": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-16-01.json",
+          "created_at": "2026-09-02T14:16:01.370433",
+          "mean_reprojection_error": 10.215753555297852,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-16-01_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-16-01_preview.jpg"
+        },
+        "2026-09-02_14-27-57": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-27-57.json",
+          "created_at": "2026-09-02T14:27:57.348992",
+          "mean_reprojection_error": 5.720669746398926,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-27-57_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-27-57_preview.jpg"
+        },
+        "2026-09-02_15-25-49": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-25-49.json",
+          "created_at": "2026-09-02T15:25:49.264250",
+          "mean_reprojection_error": 5.037221908569336,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-25-49_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-25-49_preview.jpg"
+        },
+        "2026-09-02_15-57-32": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-57-32.json",
+          "created_at": "2026-09-02T15:57:32.089299",
+          "mean_reprojection_error": 3.382166624069214,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-57-32_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-57-32_preview.jpg"
+        },
+        "2026-09-02_15-58-40": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-58-40.json",
+          "created_at": "2026-09-02T15:58:40.547702",
+          "mean_reprojection_error": 7.819722652435303,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-58-40_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-58-40_preview.jpg",
+          "modified": true,
+          "modified_from": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_15-57-32.json",
+          "modification_note": "Landmark points adjusted from a saved extrinsic calibration."
+        },
+        "2026-09-02_16-12-00": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-12-00.json",
+          "created_at": "2026-09-02T16:12:00.592239",
+          "mean_reprojection_error": 8.072090148925781,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-12-00_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-12-00_preview.jpg"
+        },
+        "2026-09-02_16-12-45": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-12-45.json",
+          "created_at": "2026-09-02T16:12:45.228455",
+          "mean_reprojection_error": 7.835201263427734,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-12-45_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-12-45_preview.jpg",
+          "modified": true,
+          "modified_from": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-12-00.json",
+          "modification_note": "Landmark points readjusted from a saved extrinsic calibration."
+        },
+        "2026-09-02_16-14-18": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-14-18.json",
+          "created_at": "2026-09-02T16:14:18.308366",
+          "mean_reprojection_error": 5.829264163970947,
+          "num_points": 5,
+          "init_angle": -4.789205685406398,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-14-18_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-14-18_preview.jpg",
+          "modified": true,
+          "modified_from": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-12-45.json",
+          "modification_note": "Landmark points readjusted from a saved extrinsic calibration."
+        },
+        "2026-09-02_16-15-57": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-15-57.json",
+          "created_at": "2026-09-02T16:15:57.070644",
+          "mean_reprojection_error": 8.838212013244629,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-15-57_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-15-57_preview.jpg",
+          "modified": true,
+          "modified_from": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-14-18.json",
+          "modification_note": "Landmark points readjusted from a saved extrinsic calibration."
+        },
+        "2026-09-02_16-17-29": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-17-29.json",
+          "created_at": "2026-09-02T16:17:29.448239",
+          "mean_reprojection_error": 0.9251176118850708,
+          "num_points": 4,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-17-29_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-17-29_preview.jpg",
+          "modified": true,
+          "modified_from": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_16-15-57.json",
+          "modification_note": "Landmark points readjusted from a saved extrinsic calibration."
+        },
+        "2026-09-02_17-44-28": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_17-44-28.json",
+          "created_at": "2026-09-02T17:44:28.219093",
+          "mean_reprojection_error": 1.1878935098648071,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_17-44-28_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_17-44-28_preview.jpg"
+        },
+        "2026-09-03_21-10-24": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-10-24.json",
+          "created_at": "2026-09-03T21:10:24.772034",
+          "mean_reprojection_error": 50.8491096496582,
+          "num_points": 6,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-10-24_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-10-24_preview.jpg"
+        },
+        "2026-09-03_21-11-53": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-11-53.json",
+          "created_at": "2026-09-03T21:11:53.533266",
+          "mean_reprojection_error": 44.64548110961914,
+          "num_points": 6,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-11-53_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-11-53_preview.jpg"
+        },
+        "2026-09-03_21-16-43": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-16-43.json",
+          "created_at": "2026-09-03T21:16:43.473447",
+          "mean_reprojection_error": 7.727507591247559,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-16-43_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-16-43_preview.jpg"
+        },
+        "2026-09-03_21-27-16": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-27-16.json",
+          "created_at": "2026-09-03T21:27:16.337691",
+          "mean_reprojection_error": 4.721938610076904,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-27-16_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-27-16_preview.jpg"
+        },
+        "2026-09-03_21-27-56": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-27-56.json",
+          "created_at": "2026-09-03T21:27:56.459168",
+          "mean_reprojection_error": 4.878647804260254,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-27-56_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-27-56_preview.jpg"
+        },
+        "2026-09-03_21-30-36": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-30-36.json",
+          "created_at": "2026-09-03T21:30:36.502220",
+          "mean_reprojection_error": 5.548765182495117,
+          "num_points": 5,
+          "init_angle": 9.47907823453778,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-30-36_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-03_21-30-36_preview.jpg"
+        },
+        "2026-09-04_14-09-52": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-09-52.json",
+          "created_at": "2026-09-04T14:09:52.323113",
+          "mean_reprojection_error": 5.710813999176025,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-09-52_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-09-52_preview.jpg",
+          "outlier_error_threshold_px": 10.0,
+          "outlier_point_indices": []
+        },
+        "2026-09-04_14-10-41": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-10-41.json",
+          "created_at": "2026-09-04T14:10:41.370762",
+          "mean_reprojection_error": 5.710813999176025,
+          "num_points": 5,
+          "init_angle": -1.583857486716278,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-10-41_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-10-41_preview.jpg",
+          "outlier_error_threshold_px": 10.0,
+          "outlier_point_indices": [],
+          "modified": true,
+          "modified_from": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-09-52.json",
+          "modification_note": "Landmark points readjusted from a saved extrinsic calibration."
+        },
+        "2026-09-04_14-17-00": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-17-00.json",
+          "created_at": "2026-09-04T14:17:00.773395",
+          "mean_reprojection_error": 3.8930892944335938,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-17-00_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-17-00_preview.jpg",
+          "outlier_error_threshold_px": 10.0,
+          "outlier_point_indices": []
+        },
+        "2026-09-04_14-17-48": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-17-48.json",
+          "created_at": "2026-09-04T14:17:48.911111",
+          "mean_reprojection_error": 2.395251750946045,
+          "num_points": 5,
+          "init_angle": -4.783209314269119,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-17-48_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-17-48_preview.jpg",
+          "outlier_error_threshold_px": 10.0,
+          "outlier_point_indices": []
+        },
+        "2026-09-04_14-36-51": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-36-51.json",
+          "created_at": "2026-09-04T14:36:51.597015",
+          "mean_reprojection_error": 4.473568439483643,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-36-51_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-36-51_preview.jpg",
+          "outlier_error_threshold_px": 10.0,
+          "outlier_point_indices": []
+        },
+        "2026-09-04_14-37-37": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-37-37.json",
+          "created_at": "2026-09-04T14:37:37.212976",
+          "mean_reprojection_error": 6.130108833312988,
+          "num_points": 5,
+          "init_angle": 9.497604339208351,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-37-37_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-37-37_preview.jpg",
+          "outlier_error_threshold_px": 10.0,
+          "outlier_point_indices": []
+        },
+        "2026-09-04_14-38-39": {
+          "file": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-38-39.json",
+          "created_at": "2026-09-04T14:38:39.322804",
+          "mean_reprojection_error": 8.386642456054688,
+          "num_points": 5,
+          "init_angle": 0.012616364872833685,
+          "image_size": [
+            1920,
+            1080
+          ],
+          "intrinsic_source": "camera profile \"AVer_1\"",
+          "source_frame": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-38-39_frame.jpg",
+          "preview_image": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-38-39_preview.jpg",
+          "modified": true,
+          "modified_from": "calibration_data/profiles/AVer_1/extrinsic/2026-09-04_14-36-51.json",
+          "modification_note": "Landmark points adjusted from a saved extrinsic calibration."
+        }
+      },
+      "active_extrinsic": "calibration_data/profiles/AVer_1/extrinsic/2026-09-02_14-11-30.json",
+      "notes": "Test"
+    }
   }
 }

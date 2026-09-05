@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from PyQt6.QtWidgets import (
     QWidget, QHBoxLayout, QGroupBox, QVBoxLayout,
     QLabel, QScrollArea, QPushButton
@@ -8,6 +10,7 @@ from widgets.usb_camera_widget import USBCameraWidget
 
 from pages.intrinsic_calibration_page import IntrinsicCalibrationPage
 from pages.extrinsic_calibration_page import ExtrinsicCalibrationPage
+from pages.extrinsic_calibration_test_page import ExtrinsicCalibrationTestPage
 
 
 class CalibrationPage(QWidget):
@@ -23,7 +26,12 @@ class CalibrationPage(QWidget):
 
         video_group = QGroupBox("Live USB Camera Feed")
         video_layout = QVBoxLayout(video_group)
-        video_layout.addWidget(USBCameraWidget(self.usb))
+        self.usb_widget = USBCameraWidget(
+            self.usb,
+            show_resolution_overlay=True,
+            show_controls=False,
+        )
+        video_layout.addWidget(self.usb_widget)
 
         right_panel = QWidget()
         right_layout = QVBoxLayout(right_panel)
@@ -47,10 +55,6 @@ class CalibrationPage(QWidget):
         intrinsic_card = QGroupBox("Intrinsic Calibration")
         intrinsic_layout = QVBoxLayout(intrinsic_card)
 
-        intrinsic_layout.addWidget(QLabel(
-            "Calibrate lens distortion and camera matrix using a chessboard pattern."
-        ))
-
         btn_intrinsic = QPushButton("Start Intrinsic Calibration")
         btn_intrinsic.setStyleSheet("background:#3498db;color:white;padding:12px;")
         btn_intrinsic.clicked.connect(self.open_intrinsic_page)
@@ -62,15 +66,28 @@ class CalibrationPage(QWidget):
         extrinsic_card = QGroupBox("Extrinsic Calibration")
         extrinsic_layout = QVBoxLayout(extrinsic_card)
 
-        extrinsic_layout.addWidget(QLabel(
-            "Calibrate pose between camera and PTZ head."
-        ))
-
-        btn_extrinsic = QPushButton("Start Extrinsic Calibration")
+        btn_extrinsic = QPushButton("Create New Calibration")
         btn_extrinsic.setStyleSheet("background:#e74c3c;color:white;padding:12px;")
         btn_extrinsic.clicked.connect(self.open_extrinsic_page)
 
+        self.extrinsic_status_label = QLabel()
+        self.extrinsic_status_label.setWordWrap(True)
+        self.btn_test_saved_extrinsic = QPushButton("Test Saved Calibration")
+        self.btn_test_saved_extrinsic.setStyleSheet("""
+            QPushButton {
+                background:#16a085; color:white; padding:12px;
+            }
+            QPushButton:disabled {
+                background:#7f8c8d; color:#d5d8dc;
+            }
+        """)
+        self.btn_test_saved_extrinsic.clicked.connect(
+            self.open_saved_extrinsic_page
+        )
+
         extrinsic_layout.addWidget(btn_extrinsic)
+        extrinsic_layout.addWidget(self.btn_test_saved_extrinsic)
+        extrinsic_layout.addWidget(self.extrinsic_status_label)
         extrinsic_layout.addStretch()
 
         scroll_layout.addWidget(intrinsic_card)
@@ -83,6 +100,7 @@ class CalibrationPage(QWidget):
 
         main_layout.addWidget(video_group, 4)
         main_layout.addWidget(right_panel, 2)
+        self._update_saved_extrinsic_state()
 
     # ---- visca status ----
 
@@ -113,13 +131,62 @@ class CalibrationPage(QWidget):
     def showEvent(self, event):
         super().showEvent(event)
         self._update_visca_info()
+        self._update_saved_extrinsic_state()
+
+    def _active_profile_extrinsic(self):
+        if not self.config:
+            return None, None
+        profile_name = self.config.get_active_camera_profile()
+        if not profile_name:
+            return None, None
+        profile = self.config.get_camera_profiles().get(profile_name, {})
+        path_value = profile.get("active_extrinsic")
+        path = Path(path_value) if path_value else None
+        return profile_name, path
+
+    def _update_saved_extrinsic_state(self):
+        profile_name, path = self._active_profile_extrinsic()
+        available = path is not None and path.is_file()
+        profile = (
+            self.config.get_camera_profiles().get(profile_name, {})
+            if self.config and profile_name
+            else {}
+        )
+        has_saved_choices = any(
+            Path(entry.get("file", "")).is_file()
+            for entry in profile.get("extrinsics", {}).values()
+            if isinstance(entry, dict)
+        )
+        self.btn_test_saved_extrinsic.setEnabled(has_saved_choices)
+        if available:
+            self.extrinsic_status_label.setText(
+                f'Active profile: {profile_name}\nSaved calibration: {path.name}'
+            )
+            self.btn_test_saved_extrinsic.setToolTip(
+                "Choose a saved calibration preview and open its live projection test"
+            )
+        elif profile_name:
+            self.extrinsic_status_label.setText(
+                f'Active profile: {profile_name}\nNo saved extrinsic calibration.'
+            )
+            self.btn_test_saved_extrinsic.setToolTip(
+                "Create an extrinsic calibration for this profile first"
+            )
+        else:
+            self.extrinsic_status_label.setText("No active camera profile.")
+            self.btn_test_saved_extrinsic.setToolTip(
+                "Select a camera profile first"
+            )
 
     # ---- navigation ----
     def open_intrinsic_page(self):
         parent = self.parent()
         page = IntrinsicCalibrationPage(
             self.usb,
-            go_back_callback=lambda: parent.setCurrentWidget(self)
+            self.config,
+            go_back_callback=lambda: parent.setCurrentWidget(self),
+            go_extrinsic_callback=self.open_extrinsic_page,
+            go_control_callback=lambda: parent.setCurrentIndex(1),
         )
 
         parent.addWidget(page)
@@ -132,8 +199,21 @@ class CalibrationPage(QWidget):
             self.visca,
             self.config,
             go_back_callback=lambda: parent.setCurrentWidget(self),
-            go_control_callback=lambda: parent.setCurrentIndex(1)
+            go_control_callback=lambda: parent.setCurrentIndex(1),
+            go_saved_test_callback=self.open_saved_extrinsic_page,
         )
 
+        parent.addWidget(page)
+        parent.setCurrentWidget(page)
+
+    def open_saved_extrinsic_page(self):
+        parent = self.parent()
+        page = ExtrinsicCalibrationTestPage(
+            self.usb,
+            self.visca,
+            self.config,
+            go_back_callback=lambda: parent.setCurrentWidget(self),
+            go_control_callback=lambda: parent.setCurrentIndex(1),
+        )
         parent.addWidget(page)
         parent.setCurrentWidget(page)
