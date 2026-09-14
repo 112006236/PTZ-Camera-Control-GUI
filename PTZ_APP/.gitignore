@@ -2,3 +2,5 @@
 # distribute trained weights separately or through Git LFS.
 models/dinocalib/*.pth
 
+# Local restore archives created before major reworks.
+backups/

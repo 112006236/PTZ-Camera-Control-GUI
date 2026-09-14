@@ -52,11 +52,16 @@ class ConfigPage(QWidget):
         self.profile_selector = QComboBox()
         self.profile_selector.addItem("No saved profiles")
         self.profile_selector.currentIndexChanged.connect(self.load_selected_profile)
+        self.active_profile_status_label = QLabel("Active profile: none")
+        self.active_profile_status_label.setWordWrap(True)
 
         self.save_profile_button = QPushButton("Save Profile")
         self.save_profile_button.setEnabled(False)
         self.save_profile_button.clicked.connect(self.save_profile)
-        self.update_profile_button = QPushButton("Update Profile")
+        self.update_profile_button = QPushButton("Update Selected Profile")
+        self.update_profile_button.setToolTip(
+            "Update the selected camera profile without replacing its calibration results or notes"
+        )
         self.update_profile_button.clicked.connect(self.update_profile)
         self.delete_profile_button = QPushButton("Delete Profile")
         self.delete_profile_button.clicked.connect(self.delete_profile)
@@ -99,6 +104,7 @@ class ConfigPage(QWidget):
         profile_layout.addSpacing(12)
         profile_layout.addWidget(QLabel("Select Profile"))
         profile_layout.addWidget(self.profile_selector)
+        profile_layout.addWidget(self.active_profile_status_label)
         profile_layout.addLayout(profile_actions)
         profile_layout.addWidget(self.load_profile_button)
         profile_layout.addStretch()
@@ -107,20 +113,6 @@ class ConfigPage(QWidget):
 
         # USB Camera Group
         usb_group = QGroupBox("USB Camera Configuration")
-        usb_group.setStyleSheet("""
-            QGroupBox {
-                font-weight: bold;
-                border: 2px solid #3498db;
-                border-radius: 5px;
-                margin-top: 10px;
-                padding-top: 10px;
-            }
-            QGroupBox::title {
-                subcontrol-origin: margin;
-                left: 10px;
-                padding: 0 5px;
-            }
-        """)
         usb_layout = QVBoxLayout(usb_group)
         self.usb_widget = USBCameraWidget(
             self.usb_controller,
@@ -142,7 +134,61 @@ class ConfigPage(QWidget):
         camera_layout.addWidget(visca_group, 2)
         layout.addLayout(camera_layout, 1)
 
+        save_configuration_row = QHBoxLayout()
+        save_configuration_row.addStretch()
+        self.save_configuration_button = QPushButton("Save All Configuration")
+        self.save_configuration_button.setMinimumHeight(42)
+        self.save_configuration_button.setMinimumWidth(240)
+        self.save_configuration_button.setToolTip(
+            "Save the USB camera, resolution, VISCA network, and pan-limit settings"
+        )
+        self.save_configuration_button.clicked.connect(self.save_configuration)
+        save_configuration_row.addWidget(self.save_configuration_button)
+        layout.addLayout(save_configuration_row)
+
         self.refresh_profiles()
+        self.config_manager.active_profile_changed.connect(
+            self.sync_active_profile
+        )
+        self.sync_active_profile(
+            self.config_manager.get_active_camera_profile() or ""
+        )
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.sync_active_profile(
+            self.config_manager.get_active_camera_profile() or ""
+        )
+
+    def sync_active_profile(self, profile_name):
+        """Refresh profile fields and controls after another page connects."""
+        profile = self.config_manager.get_camera_profiles().get(profile_name, {})
+        self.refresh_profiles(profile_name or None)
+        if profile:
+            self.visca_widget.set_profile_settings(profile)
+            self.usb_widget.set_profile_settings(profile)
+
+        usb_connected = bool(
+            getattr(self.usb_controller, "cap", None) is not None
+            and self.usb_controller.cap.isOpened()
+        )
+        visca_connected = bool(
+            self.visca_controller and self.visca_controller.sock is not None
+        )
+        profile_text = profile_name or "none"
+        self.active_profile_status_label.setText(
+            f"Active profile: {profile_text} | "
+            f"USB: {'connected' if usb_connected else 'not connected'} | "
+            f"VISCA: {'connected' if visca_connected else 'not connected'}"
+        )
+        self.active_profile_status_label.setStyleSheet(
+            "background:#e8f5ed; color:#20613c; border:1px solid #83c59d; "
+            "padding:7px; font-weight:bold;"
+            if profile_name and usb_connected and visca_connected
+            else "background:#f2f3f4; color:#4d5656; border:1px solid #c7cdd1; "
+                 "padding:7px; font-weight:bold;"
+        )
+        self.visca_widget.sync_connection_state()
 
     def refresh_profiles(self, selected_name=None):
         names = sorted(self.config_manager.get_camera_profiles(), key=str.lower)
@@ -207,12 +253,47 @@ class ConfigPage(QWidget):
             )
             return
 
-        self.pending_profile_name = name
-        self.new_profile_label.setText(f"New profile: {name}")
-        self.save_profile_button.setEnabled(True)
-        self.profile_selector.setCurrentIndex(0)
+        empty_profile = {
+            "camera_index": None,
+            "resolution_width": None,
+            "resolution_height": None,
+            "camera_ip": None,
+            "visca_port": None,
+            "listen_ip": None,
+            "manual_left_limit_angle": None,
+            "manual_right_limit_angle": None,
+            "intrinsic": None,
+            "active_extrinsic": None,
+            "extrinsics": {},
+            "notes": "",
+        }
+        if not self.config_manager.save_camera_profile(name, empty_profile):
+            QMessageBox.warning(
+                self, "Create Failed", "The new camera profile could not be created."
+            )
+            return
+        if not self.config_manager.set_active_camera_profile(name):
+            QMessageBox.warning(
+                self, "Activation Failed", "The profile was created but could not be activated."
+            )
+            return
+
+        self.pending_profile_name = None
+        self.new_profile_label.setText(f"Active new profile: {name}")
+        self.save_profile_button.setEnabled(False)
         self.visca_widget.clear_profile_settings()
         self.usb_widget.clear_profile_settings()
+        self.refresh_profiles(name)
+        self.sync_active_profile(name)
+        QMessageBox.information(
+            self,
+            "New Profile Active",
+            f"'{name}' is now the active camera profile.\n\n"
+            "Camera configuration: None\n"
+            "Intrinsic calibration: None\n"
+            "Extrinsic calibration: None\n\n"
+            "Configure the camera and network settings next, then update this profile.",
+        )
 
     def _collect_profile(self):
         visca = self.visca_widget.get_profile_settings()
@@ -235,6 +316,8 @@ class ConfigPage(QWidget):
             "camera_ip": visca["camera_ip"],
             "visca_port": port,
             "listen_ip": visca["listen_ip"],
+            "manual_left_limit_angle": visca.get("manual_left_limit_angle"),
+            "manual_right_limit_angle": visca.get("manual_right_limit_angle"),
         })
         return profile
 
@@ -272,21 +355,89 @@ class ConfigPage(QWidget):
     def update_profile(self):
         name = self.profile_selector.currentData()
         if not name:
-            QMessageBox.warning(self, "Select Profile", "Choose a profile to update first.")
+            QMessageBox.warning(
+                self, "Select Profile",
+                "Choose the profile where the current configuration should be saved.",
+            )
             return
 
         profile = self._collect_profile()
         if profile is None:
             return
         if not self.config_manager.save_camera_profile(name, profile):
-            QMessageBox.warning(self, "Update Failed", "The camera profile could not be updated.")
+            QMessageBox.warning(
+                self, "Save Failed", "The configuration could not be saved to the profile."
+            )
             return
 
         self.refresh_profiles(name)
         QMessageBox.information(
             self,
-            "Profile Updated",
-            self._profile_summary(name, profile),
+            "Configuration Saved",
+            "The current configuration was saved to this profile.\n"
+            "Existing intrinsic calibration, extrinsic calibrations, and notes "
+            "were preserved.\n\n"
+            + self._profile_summary(name, profile),
+        )
+
+    def save_configuration(self):
+        """Persist every editable device setting shown on this page."""
+        settings = self._collect_profile()
+        if settings is None:
+            return
+
+        width = settings.get("resolution_width")
+        height = settings.get("resolution_height")
+        if width is None or height is None:
+            connected_resolution = self.usb_controller.get_resolution()
+            width, height = connected_resolution or (640, 480)
+
+        usb_saved = self.config_manager.set_usb_camera_config(
+            settings["camera_index"], width, height
+        )
+        visca_saved = self.config_manager.set_visca_config(
+            settings["camera_ip"],
+            settings["visca_port"],
+            listen_ip=settings["listen_ip"],
+            command_profile="default",
+        )
+        left_saved = self.config_manager.set_manual_pan_limit(
+            "left", settings.get("manual_left_limit_angle")
+        )
+        right_saved = self.config_manager.set_manual_pan_limit(
+            "right", settings.get("manual_right_limit_angle")
+        )
+
+        active_profile = self.config_manager.get_active_camera_profile()
+        profile_saved = True
+        if active_profile:
+            profile_saved = self.config_manager.save_camera_profile(
+                active_profile, settings
+            )
+
+        if not all((usb_saved, visca_saved, left_saved, right_saved, profile_saved)):
+            QMessageBox.warning(
+                self,
+                "Save Failed",
+                "One or more configuration settings could not be saved.",
+            )
+            return
+
+        if active_profile:
+            self.refresh_profiles(active_profile)
+
+        QMessageBox.information(
+            self,
+            "Configuration Saved",
+            "All Configuration page settings were saved successfully.\n\n"
+            f"Camera index: {settings['camera_index']}\n"
+            f"Resolution: {width} x {height}\n"
+            f"Camera IP: {settings['camera_ip']}\n"
+            f"VISCA port: {settings['visca_port']}\n"
+            f"Laptop listen IP: {settings['listen_ip']}\n"
+            f"Left pan limit: {settings.get('manual_left_limit_angle')}\n"
+            f"Right pan limit: {settings.get('manual_right_limit_angle')}\n"
+            f"Camera profile: {active_profile or 'No active profile'}",
         )
 
     def delete_profile(self):
@@ -347,7 +498,13 @@ class ConfigPage(QWidget):
             self.visca_widget.disconnect()
             return
 
+        for side in ("left", "right"):
+            key = f"manual_{side}_limit_angle"
+            if key in profile:
+                self.config_manager.set_manual_pan_limit(side, profile.get(key))
+
         resolution = self.usb_controller.get_resolution()
+        self.sync_active_profile(name)
         QMessageBox.information(
             self,
             "Profile Connected",
@@ -547,6 +704,10 @@ class ConfigPage(QWidget):
             f"VISCA port: {profile.get('visca_port', '--')}",
             f"Laptop listen IP: {profile.get('listen_ip', '--')}",
             f"Saved resolution: {saved_resolution}",
+            "Left pan limit: "
+            f"{profile.get('manual_left_limit_angle', '--')}",
+            "Right pan limit: "
+            f"{profile.get('manual_right_limit_angle', '--')}",
         ]
         if actual_resolution:
             lines.append(f"Connected resolution: {actual_resolution[0]} x {actual_resolution[1]}")

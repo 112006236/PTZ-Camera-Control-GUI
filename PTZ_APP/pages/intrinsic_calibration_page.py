@@ -3,6 +3,7 @@ import os
 import glob
 import json
 import re
+import shutil
 from datetime import datetime
 import numpy as np
 import cv2
@@ -676,6 +677,117 @@ class IntrinsicCalibrationPage(QWidget):
 
         while self.thumbnail_layout.count():
             self.thumbnail_layout.takeAt(0).widget().deleteLater()
+
+    def import_profile_snapshots(self):
+        """Replace this profile's snapshots with copies from another profile."""
+        if not self.config or not self.profile_name:
+            QMessageBox.warning(
+                self,
+                "Camera Profile Required",
+                "Select an active camera profile before importing snapshots.",
+            )
+            return
+
+        available_sources = []
+        for name in sorted(self.config.get_camera_profiles(), key=str.lower):
+            if name == self.profile_name:
+                continue
+            safe_name = re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("._")
+            source_dir = Path("calibration_data") / "profiles" / (safe_name or "profile")
+            snapshots = sorted((source_dir / "snapshots").glob("*.jpg"))
+            if snapshots:
+                available_sources.append((name, source_dir, snapshots))
+
+        if not available_sources:
+            QMessageBox.information(
+                self,
+                "No Snapshots Available",
+                "No other camera profile has saved chessboard snapshots to import.",
+            )
+            return
+
+        source_names = [entry[0] for entry in available_sources]
+        source_name, accepted = QInputDialog.getItem(
+            self,
+            "Import Intrinsic Snapshots",
+            f"Copy snapshots into {self.profile_name} from:",
+            source_names,
+            0,
+            False,
+        )
+        if not accepted:
+            return
+
+        source_entry = next(
+            entry for entry in available_sources if entry[0] == source_name
+        )
+        _, source_profile_dir, source_snapshots = source_entry
+        existing_count = len(self.captured_images)
+        message = (
+            f'Import {len(source_snapshots)} snapshots from "{source_name}" into '
+            f'"{self.profile_name}"?\n\n'
+        )
+        if existing_count:
+            message += (
+                f"This will replace the target profile's {existing_count} existing "
+                "snapshots. The source profile will not be changed."
+            )
+        else:
+            message += "The source profile will not be changed."
+
+        answer = QMessageBox.question(
+            self,
+            "Confirm Snapshot Import",
+            message,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+
+        try:
+            for path in self.snapshot_dir.glob("*.jpg"):
+                path.unlink()
+
+            self.captured_images.clear()
+            while self.thumbnail_layout.count():
+                item = self.thumbnail_layout.takeAt(0)
+                if item.widget():
+                    item.widget().deleteLater()
+
+            for index, source_path in enumerate(source_snapshots):
+                target_path = self.snapshot_dir / f"snapshot_{index:03d}.jpg"
+                shutil.copy2(source_path, target_path)
+                self.captured_images.append(target_path)
+                self.add_thumbnail_rebuild(target_path)
+
+            self.counter = len(self.captured_images)
+
+            metadata_path = source_profile_dir / "intrinsic" / "metadata.json"
+            if metadata_path.is_file():
+                with metadata_path.open("r", encoding="utf-8") as handle:
+                    metadata = json.load(handle)
+                chessboard_size = metadata.get("chessboard_size")
+                if isinstance(chessboard_size, list) and len(chessboard_size) >= 2:
+                    self.spin_cols.setValue(int(chessboard_size[0]))
+                    self.spin_rows.setValue(int(chessboard_size[1]))
+
+            self.refresh_step_state()
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            QMessageBox.critical(
+                self,
+                "Snapshot Import Failed",
+                f"The snapshots could not be imported:\n\n{exc}",
+            )
+            return
+
+        QMessageBox.information(
+            self,
+            "Snapshots Imported",
+            f'Imported {len(source_snapshots)} snapshots from "{source_name}".\n\n'
+            "Press Calculate Calibration to create new intrinsic values for "
+            f'"{self.profile_name}" from the imported images.',
+        )
 
     # ------------------------------------------------------------------
     # CALIBRATION (IDENTICAL TO SIMPLE SCRIPT)

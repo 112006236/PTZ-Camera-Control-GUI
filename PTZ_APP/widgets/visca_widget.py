@@ -32,32 +32,13 @@ class ViscaWidget(QWidget):
         layout = QVBoxLayout(self)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
-        section_style = """
-            QGroupBox {
-                font-weight: 700;
-                font-size: 13px;
-                border: 1px solid #3498db;
-                border-radius: 5px;
-                margin-top: 10px;
-                padding-top: 10px;
-            }
-            QGroupBox::title {
-                subcontrol-origin: margin;
-                left: 8px;
-                padding: 0 4px;
-            }
-        """
-
         network_group = QGroupBox("Network Connection")
-        network_group.setStyleSheet(section_style)
         network_form = QFormLayout(network_group)
 
         manual_group = QGroupBox("Manual Controls")
-        manual_group.setStyleSheet(section_style)
         manual_layout = QVBoxLayout(manual_group)
 
         other_group = QGroupBox("Pan Limits")
-        other_group.setStyleSheet(section_style)
         other_layout = QVBoxLayout(other_group)
         
         self.ip_input = QLineEdit()
@@ -209,12 +190,35 @@ class ViscaWidget(QWidget):
             "camera_ip": self.ip_input.text().strip(),
             "visca_port": self.port_input.text().strip(),
             "listen_ip": self._listen_ip(),
+            "manual_left_limit_angle": self.manual_left_limit_angle,
+            "manual_right_limit_angle": self.manual_right_limit_angle,
         }
 
     def set_profile_settings(self, settings):
-        self.ip_input.setText(str(settings.get("camera_ip", "")))
-        self.port_input.setText(str(settings.get("visca_port", "")))
-        self.listen_ip_input.setText(str(settings.get("listen_ip", "0.0.0.0")))
+        self.ip_input.setText(str(settings.get("camera_ip") or ""))
+        self.port_input.setText(str(settings.get("visca_port") or ""))
+        self.listen_ip_input.setText(str(settings.get("listen_ip") or ""))
+        self.manual_left_limit_angle = settings.get("manual_left_limit_angle")
+        self.manual_right_limit_angle = settings.get("manual_right_limit_angle")
+        self._refresh_limit_labels()
+
+    def sync_connection_state(self):
+        """Mirror connections opened from another page into this widget."""
+        connected = bool(self.visca and self.visca.sock is not None)
+        self._manual_commands_enabled = connected
+        self._disconnected_by_user = not connected
+        if connected:
+            self.status_label.setText("● Connected")
+            self.status_label.setStyleSheet("color: #27ae60; font-weight: bold;")
+            self.output.setText(
+                "Connected through the active camera profile\n"
+                f"IP: {self.visca.camera_ip}\n"
+                f"Port: {self.visca.port}\n"
+                "Manual controls are ready"
+            )
+        else:
+            self.status_label.setText("● Not Connected")
+            self.status_label.setStyleSheet("color: #e74c3c; font-weight: bold;")
 
     def clear_profile_settings(self):
         self.ip_input.clear()

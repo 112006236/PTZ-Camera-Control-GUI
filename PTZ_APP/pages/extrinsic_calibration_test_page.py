@@ -120,10 +120,16 @@ class ExtrinsicCalibrationTestPage(QWidget):
         self.profile_label = QLabel()
         self.gallery = QListWidget()
         self.gallery.setViewMode(QListWidget.ViewMode.IconMode)
-        self.gallery.setIconSize(QSize(240, 135))
-        self.gallery.setGridSize(QSize(270, 225))
+        self.gallery.setIconSize(QSize(190, 107))
+        self.gallery.setGridSize(QSize(215, 180))
         self.gallery.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.gallery.setMovement(QListWidget.Movement.Static)
+        self.gallery.setWrapping(True)
+        self.gallery.setWordWrap(True)
+        self.gallery.setSpacing(4)
+        self.gallery.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
         self.gallery.setItemDelegate(CalibrationItemDelegate(self.gallery))
         self.gallery.currentItemChanged.connect(self.load_selection)
         self.gallery.itemClicked.connect(self.activate_selection)

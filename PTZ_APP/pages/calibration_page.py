@@ -2,10 +2,9 @@ from pathlib import Path
 
 from PyQt6.QtWidgets import (
     QWidget, QHBoxLayout, QGroupBox, QVBoxLayout,
-    QLabel, QScrollArea, QPushButton
+    QLabel, QScrollArea, QPushButton, QFrame
 )
-from PyQt6.QtGui import QFont
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QTimer, Qt
 from widgets.usb_camera_widget import USBCameraWidget
 
 from pages.intrinsic_calibration_page import IntrinsicCalibrationPage
@@ -34,12 +33,13 @@ class CalibrationPage(QWidget):
         video_layout.addWidget(self.usb_widget)
 
         right_panel = QWidget()
+        right_panel.setObjectName("calibrationToolsPanel")
+        right_panel.setStyleSheet(
+            "QWidget#calibrationToolsPanel { background:#f7f8fa; }"
+        )
         right_layout = QVBoxLayout(right_panel)
-
-        title = QLabel("Calibration Tools")
-        title.setFont(QFont("Arial", 20, QFont.Weight.Bold))
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        right_layout.addWidget(title)
+        right_layout.setContentsMargins(8, 8, 8, 8)
+        right_layout.setSpacing(12)
 
         # VISCA connection info
         self.visca_info_label = QLabel()
@@ -48,7 +48,18 @@ class CalibrationPage(QWidget):
         right_layout.addWidget(self.visca_info_label)
 
         scroll = QScrollArea()
+        scroll.setObjectName("calibrationScroll")
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setStyleSheet(
+            "QScrollArea#calibrationScroll { background:#f7f8fa; border:none; }"
+            "QScrollArea#calibrationScroll > QWidget > QWidget { "
+            "background:#f7f8fa; }"
+        )
         scroll_content = QWidget()
+        scroll_content.setObjectName("calibrationScrollContent")
+        scroll_content.setStyleSheet(
+            "QWidget#calibrationScrollContent { background:#f7f8fa; }"
+        )
         scroll_layout = QVBoxLayout(scroll_content)
 
         # ---------- Intrinsic ----------
@@ -59,7 +70,16 @@ class CalibrationPage(QWidget):
         btn_intrinsic.setStyleSheet("background:#3498db;color:white;padding:12px;")
         btn_intrinsic.clicked.connect(self.open_intrinsic_page)
 
+        btn_import_intrinsic = QPushButton("Import Intrinsic Snapshots")
+        btn_import_intrinsic.setToolTip(
+            "Copy chessboard snapshots from another profile into the active profile"
+        )
+        btn_import_intrinsic.clicked.connect(
+            lambda: self.open_intrinsic_page(import_snapshots=True)
+        )
+
         intrinsic_layout.addWidget(btn_intrinsic)
+        intrinsic_layout.addWidget(btn_import_intrinsic)
         intrinsic_layout.addStretch()
 
         # ---------- Extrinsic ----------
@@ -179,7 +199,7 @@ class CalibrationPage(QWidget):
             )
 
     # ---- navigation ----
-    def open_intrinsic_page(self):
+    def open_intrinsic_page(self, checked=False, import_snapshots=False):
         parent = self.parent()
         page = IntrinsicCalibrationPage(
             self.usb,
@@ -191,6 +211,9 @@ class CalibrationPage(QWidget):
 
         parent.addWidget(page)
         parent.setCurrentWidget(page)
+        if import_snapshots:
+            page.set_step(1)
+            QTimer.singleShot(0, page.import_profile_snapshots)
     
     def open_extrinsic_page(self):
         parent = self.parent()

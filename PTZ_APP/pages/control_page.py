@@ -10,11 +10,12 @@ from datetime import datetime
 from pathlib import Path
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
-    QGroupBox, QMessageBox, QCheckBox, QPlainTextEdit, QListWidget,
-    QScrollArea
+    QGroupBox, QMessageBox, QCheckBox, QPlainTextEdit, QComboBox,
+    QGridLayout
 )
 from PyQt6.QtCore import QTimer, Qt, pyqtSlot
 from PyQt6.QtGui import QImage, QPixmap, QFont
+from ui_theme import apply_button_role
 
 
 class ControlPage(QWidget):
@@ -86,8 +87,8 @@ class ControlPage(QWidget):
 
     def build_ui(self):
         main_layout = QVBoxLayout(self)
-        main_layout.setSpacing(10)
-        main_layout.setContentsMargins(10, 10, 10, 10)
+        main_layout.setSpacing(18)
+        main_layout.setContentsMargins(28, 22, 28, 24)
 
         title = QLabel("PTZ Camera Control & Recording")
         title.setFont(QFont("Arial", 16, QFont.Weight.Bold))
@@ -104,40 +105,48 @@ class ControlPage(QWidget):
 
         self.video_label = QLabel("Camera Feed")
         self.video_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.video_label.setStyleSheet("background: black; color: white; border: 3px solid #34495e;")
+        self.video_label.setStyleSheet(
+            "background:#101113; color:white; border:3px solid #ff9f3d; "
+            "border-radius:10px;"
+        )
         self.video_label.setMinimumSize(480, 400)
 
         self.profile_group = QGroupBox("Camera Profiles")
-        self.profile_group.setMinimumWidth(240)
-        self.profile_group.setMaximumWidth(310)
+        self.profile_group.setMinimumWidth(0)
+        self.profile_group.setMaximumWidth(16777215)
+        self.profile_group.setStyleSheet(self._card_style())
         profile_layout = QVBoxLayout(self.profile_group)
-        profile_help = QLabel("Select a profile to connect it for tracking.")
-        profile_help.setWordWrap(True)
-        self.profile_list = QListWidget()
-        self.profile_list.setMinimumHeight(150)
-        self.profile_list.itemClicked.connect(self._confirm_profile_connection)
-        readiness_title = QLabel("Auto Tracking Readiness")
-        readiness_title.setStyleSheet("font-weight:bold; padding-top:8px;")
-        self.readiness_label = QLabel()
-        self.readiness_label.setWordWrap(True)
-        self.readiness_label.setAlignment(
-            Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop
+        profile_row = QHBoxLayout()
+        profile_row.addWidget(QLabel("Camera Profile:"))
+        self.profile_selector = QComboBox()
+        self.profile_selector.setMinimumHeight(34)
+        self.profile_selector.activated.connect(
+            self._connect_selected_profile
         )
-        self.readiness_scroll = QScrollArea()
-        self.readiness_scroll.setWidgetResizable(True)
-        self.readiness_scroll.setHorizontalScrollBarPolicy(
-            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        profile_row.addWidget(self.profile_selector, 1)
+        self.btn_profile_details = QPushButton("Camera Info")
+        self.btn_profile_details.setMinimumHeight(38)
+        self.btn_profile_details.setStyleSheet(
+            "QPushButton { background:#a6afb4; color:white; border:none; "
+            "border-radius:7px; padding:8px 14px; font-weight:bold; }"
+            "QPushButton:hover { background:#939da3; }"
         )
-        self.readiness_scroll.setMinimumHeight(180)
-        self.readiness_scroll.setWidget(self.readiness_label)
-        profile_layout.addWidget(profile_help)
-        profile_layout.addWidget(self.profile_list, 1)
-        profile_layout.addWidget(readiness_title)
-        profile_layout.addWidget(self.readiness_scroll, 1)
+        self.btn_profile_details.clicked.connect(self.show_profile_status)
+        connection_row = QHBoxLayout()
+        connection_row.addWidget(QLabel("Connected Status:"))
+        connection_row.addStretch(1)
+        self.connection_status_dot = QLabel()
+        self.connection_status_dot.setFixedSize(18, 18)
+        connection_row.addWidget(self.connection_status_dot)
+        profile_layout.addLayout(profile_row)
+        profile_layout.addWidget(self.btn_profile_details)
+        profile_layout.addSpacing(8)
+        profile_layout.addLayout(connection_row)
+        profile_layout.addStretch(1)
         self._refresh_profile_list()
 
         self.telemetry_group = QGroupBox("PTZ Command Log")
-        self.telemetry_group.setStyleSheet("QGroupBox { font-weight: bold; font-size: 14px; }")
+        self.telemetry_group.setStyleSheet(self._card_style())
         telemetry_layout = QVBoxLayout(self.telemetry_group)
         telemetry_header = QHBoxLayout()
         self.telemetry_log = QPlainTextEdit()
@@ -164,9 +173,8 @@ class ControlPage(QWidget):
         self.content_layout = QHBoxLayout(content_panel)
         self.content_layout.setContentsMargins(0, 0, 0, 0)
         self.content_layout.setSpacing(10)
-        self.content_layout.addWidget(self.profile_group)
         self.content_layout.addWidget(self.video_label, 3)
-        self.content_layout.addWidget(self.telemetry_group, 2)
+        self.content_layout.addWidget(self.telemetry_group, 1)
 
         self.status_label = QLabel("⚫ Not Recording")
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -178,8 +186,8 @@ class ControlPage(QWidget):
         self.angle_label = QLabel("Current Angle: --")
         self.angle_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.angle_label.setStyleSheet(
-            "background: #17202a; color: #f4d03f; padding: 6px; "
-            "font-size: 14px; font-weight: bold;"
+            "background:#a6afb4; color:white; padding:8px; "
+            "font-size:14px; font-weight:bold; border-radius:7px;"
         )
 
         self.frame_counter_label = QLabel("Frames: 0")
@@ -187,13 +195,15 @@ class ControlPage(QWidget):
         self.frame_counter_label.setStyleSheet("font-size: 14px; color: #7f8c8d; padding: 5px;")
 
         control_panel = QWidget()
-        control_layout = QHBoxLayout(control_panel)
-        control_layout.setSpacing(15)
+        control_layout = QGridLayout(control_panel)
+        control_layout.setContentsMargins(0, 0, 0, 0)
+        control_layout.setHorizontalSpacing(18)
+        control_layout.setVerticalSpacing(0)
 
         # AI Controls group
         ai_group = QGroupBox("AI Tracking")
-        ai_group.setStyleSheet("QGroupBox { font-weight: bold; font-size: 14px; }")
-        ai_layout = QHBoxLayout()
+        ai_group.setStyleSheet(self._card_style())
+        ai_layout = QVBoxLayout()
         self.btn_ai = QPushButton("▶ Start AI Tracking")
         self.btn_ai.setStyleSheet(self._btn_style("#27ae60", "#1e8449"))
         self.btn_ai.clicked.connect(self.toggle_ai)
@@ -216,20 +226,29 @@ class ControlPage(QWidget):
         )
         self.chk_no_calib.toggled.connect(self._on_no_calib_toggled)
         ai_layout.addWidget(self.btn_ai)
+        ai_layout.addSpacing(4)
         ai_layout.addWidget(self.chk_debug)
         ai_layout.addWidget(self.chk_filter)
         ai_layout.addWidget(self.chk_no_calib)
+        ai_layout.addStretch(1)
         ai_group.setLayout(ai_layout)
 
         manual_group = QGroupBox("Manual Control")
-        manual_group.setStyleSheet(
-            "QGroupBox { font-weight: bold; font-size: 14px; }"
-        )
+        manual_group.setStyleSheet(self._card_style())
         manual_layout = QVBoxLayout(manual_group)
         manual_buttons = QHBoxLayout()
-        self.btn_manual_left = QPushButton("← Left")
-        self.btn_manual_center = QPushButton("Center")
-        self.btn_manual_right = QPushButton("Right →")
+        self.btn_manual_left = QPushButton("◀")
+        self.btn_manual_center = QPushButton("●")
+        self.btn_manual_right = QPushButton("▶")
+        for button in (
+            self.btn_manual_left, self.btn_manual_center, self.btn_manual_right
+        ):
+            button.setMinimumSize(52, 42)
+            button.setStyleSheet(
+                "QPushButton { background:#eceff2; color:#ff9f3d; "
+                "border:none; border-radius:7px; font-size:24px; font-weight:bold; }"
+                "QPushButton:hover { background:#fff1df; }"
+            )
         self.btn_manual_left.setToolTip("Hold to pan left; release to stop")
         self.btn_manual_right.setToolTip("Hold to pan right; release to stop")
         self.btn_manual_left.pressed.connect(
@@ -249,9 +268,9 @@ class ControlPage(QWidget):
 
         # Recording controls group
         recording_group = QGroupBox("Recording Controls")
-        recording_group.setStyleSheet("QGroupBox { font-weight: bold; font-size: 14px; }")
+        recording_group.setStyleSheet(self._card_style())
         recording_layout = QVBoxLayout(recording_group)
-        recording_buttons = QHBoxLayout()
+        recording_buttons = QVBoxLayout()
         self.btn_record = QPushButton("🔴 Start Recording")
         self.btn_record.setStyleSheet(self._btn_style("#e74c3c", "#c0392b", min_width=180))
         self.btn_record.clicked.connect(self.toggle_recording)
@@ -263,10 +282,11 @@ class ControlPage(QWidget):
         recording_layout.addWidget(self.status_label)
         recording_layout.addLayout(recording_buttons)
 
-        control_layout.addWidget(ai_group)
-        control_layout.addWidget(manual_group)
-        control_layout.addWidget(recording_group)
-        control_layout.addStretch()
+        cards = (self.profile_group, ai_group, manual_group, recording_group)
+        for column, card in enumerate(cards):
+            card.setMinimumHeight(205)
+            control_layout.addWidget(card, 0, column)
+            control_layout.setColumnStretch(column, 1)
 
         main_layout.addWidget(content_panel, 1)
         main_layout.addWidget(self.frame_counter_label)
@@ -277,11 +297,35 @@ class ControlPage(QWidget):
         w = f"min-width: {min_width}px;" if min_width else ""
         return f"""
             QPushButton {{
-                background-color: {bg}; color: white;
+                background-color: #8f999e; color: white;
                 padding: 10px 20px; font-size: 13px;
-                font-weight: bold; border-radius: 5px; {w}
+                font-weight: bold; border-radius: 7px; {w}
             }}
-            QPushButton:hover {{ background-color: {hover}; }}
+            QPushButton:hover {{ background-color: #ff9f3d; }}
+            QPushButton:pressed {{ background-color: #e98522; }}
+            QPushButton:disabled {{ background-color: #9ca5aa; color:#e9ecef; }}
+        """
+
+    @staticmethod
+    def _card_style():
+        return """
+            QGroupBox {
+                background: #ffffff;
+                color: #1f2328;
+                border: 1px solid #d4d8dd;
+                border-radius: 10px;
+                margin-top: 14px;
+                padding-top: 8px;
+                font-size: 14px;
+                font-weight: 700;
+            }
+            QGroupBox::title {
+                subcontrol-origin: margin;
+                subcontrol-position: top center;
+                padding: 0 14px;
+                background: #f7f8fa;
+                color: #1f2328;
+            }
         """
 
     # ------------------------------------------------------------------
@@ -289,23 +333,24 @@ class ControlPage(QWidget):
     # ------------------------------------------------------------------
 
     def _refresh_profile_list(self, _profile_name=None):
-        if not hasattr(self, "profile_list"):
+        if not hasattr(self, "profile_selector"):
             return
         active_name = self.config.get_active_camera_profile() if self.config else None
         profiles = self.config.get_camera_profiles() if self.config else {}
-        self.profile_list.clear()
-        active_item = None
+        self.profile_selector.blockSignals(True)
+        self.profile_selector.clear()
+        self.profile_selector.addItem("Select a profile...", None)
         for name in sorted(profiles, key=str.lower):
-            self.profile_list.addItem(name)
-            item = self.profile_list.item(self.profile_list.count() - 1)
-            if name == active_name:
-                active_item = item
-        if active_item is not None:
-            self.profile_list.setCurrentItem(active_item)
+            self.profile_selector.addItem(name, name)
+        active_index = self.profile_selector.findData(active_name)
+        self.profile_selector.setCurrentIndex(max(0, active_index))
+        self.profile_selector.blockSignals(False)
         self._update_tracking_readiness()
 
-    def _confirm_profile_connection(self, item):
-        profile_name = item.text()
+    def _connect_selected_profile(self, _index):
+        profile_name = self.profile_selector.currentData()
+        if not profile_name:
+            return
         if self.ai_running:
             QMessageBox.warning(
                 self, "Stop Tracking First",
@@ -314,8 +359,9 @@ class ControlPage(QWidget):
             self._refresh_profile_list()
             return
         answer = QMessageBox.question(
-            self, "Connect Camera Profile",
-            f'Connect to camera profile "{profile_name}"?',
+            self,
+            "Use Camera Profile",
+            f'Do you want to connect using camera profile "{profile_name}"?',
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.Yes,
         )
@@ -400,11 +446,6 @@ class ControlPage(QWidget):
         self._update_visca_info()
         self._update_calib_info()
         self._refresh_profile_list()
-        QMessageBox.information(
-            self, "Profile Connected",
-            f'Camera profile "{profile_name}" is connected at '
-            f"{actual_resolution[0]} x {actual_resolution[1]}.",
-        )
         return True
 
     # ------------------------------------------------------------------
@@ -413,7 +454,7 @@ class ControlPage(QWidget):
         return bool(path_value and Path(path_value).is_file())
 
     def _update_tracking_readiness(self):
-        if not hasattr(self, "readiness_label"):
+        if not hasattr(self, "connection_status_dot"):
             return
         profile_name = self.config.get_active_camera_profile() if self.config else None
         profiles = self.config.get_camera_profiles() if self.config else {}
@@ -440,7 +481,7 @@ class ControlPage(QWidget):
             and self.visca.camera_ip == profile.get("camera_ip")
             and self.visca.port == int(profile.get("visca_port", 0) or 0)
         )
-        intrinsic = profile.get("intrinsic", {})
+        intrinsic = profile.get("intrinsic") or {}
         intrinsic_ready = all(
             self._existing_file(intrinsic.get(key))
             for key in ("camera_matrix_file", "dist_coeffs_file", "image_size_file")
@@ -465,6 +506,14 @@ class ControlPage(QWidget):
         calibration_name = (
             Path(active_extrinsic).name if active_extrinsic else "not selected"
         )
+        camera_matrix_name = (
+            Path(intrinsic.get("camera_matrix_file")).name
+            if intrinsic.get("camera_matrix_file") else "not available"
+        )
+        distortion_name = (
+            Path(intrinsic.get("dist_coeffs_file")).name
+            if intrinsic.get("dist_coeffs_file") else "not available"
+        )
         checks = (
             (bool(profile_name), f"Profile: {profile_name or 'not selected'}"),
             (usb_ready, f"USB camera: {actual_size_text}"),
@@ -480,22 +529,36 @@ class ControlPage(QWidget):
         lines.append(f"{'Set' if limits_ready else 'Optional'}: Pan-angle limits")
         details = (
             "CONNECTION DETAILS\n"
+            f"Camera profile: {profile_name or 'not selected'}\n"
             f"Camera index: {profile.get('camera_index', '--')}\n"
             f"Saved resolution: {saved_size_text}\n"
             f"Connected resolution: {actual_size_text}\n"
             f"Camera IP: {profile.get('camera_ip', '--')}\n"
             f"VISCA port: {profile.get('visca_port', '--')}\n"
             f"Listen IP: {profile.get('listen_ip', '--')}\n"
-            f"Calibration: {calibration_name}"
+            f"Camera matrix: {camera_matrix_name}\n"
+            f"Distortion coefficients: {distortion_name}\n"
+            f"Active extrinsic calibration: {calibration_name}"
         )
         fully_ready = all(ready for ready, _label in checks)
         heading = "READY FOR AUTO TRACKING" if fully_ready else "SETUP REQUIRED"
-        color = "#1e8449" if fully_ready else "#784212"
-        self.readiness_label.setText(
+        self.readiness_details = (
             heading + "\n\n" + "\n".join(lines) + "\n\n" + details
         )
-        self.readiness_label.setStyleSheet(
-            f"background:{color}; color:white; padding:10px; font-weight:bold;"
+        dot_color = "#2ecc71" if fully_ready else "#aeb6bf"
+        border_color = "#239b56" if fully_ready else "#7f8c8d"
+        self.connection_status_dot.setStyleSheet(
+            f"background:{dot_color}; border:2px solid {border_color}; "
+            "border-radius:9px;"
+        )
+        self.connection_status_dot.setToolTip(heading)
+
+    def show_profile_status(self):
+        self._update_tracking_readiness()
+        QMessageBox.information(
+            self,
+            "Camera Profile Status",
+            getattr(self, "readiness_details", "No camera profile information."),
         )
 
     # PAGE VISIBILITY — camera acquire / release  [FIX-4]
@@ -766,6 +829,7 @@ class ControlPage(QWidget):
 
         self.ai_running = True
         self.btn_ai.setText("⏹ Stop AI Tracking")
+        apply_button_role(self.btn_ai)
         self.btn_ai.setStyleSheet(self._btn_style("#e74c3c", "#c0392b"))
         self.chk_no_calib.setEnabled(False)   # lock mode while running
         print(f"✓ AI tracking started  |  calibration: {active_json}")
@@ -789,6 +853,7 @@ class ControlPage(QWidget):
 
         self.ai_running = False
         self.btn_ai.setText("▶ Start AI Tracking")
+        apply_button_role(self.btn_ai)
         self.btn_ai.setStyleSheet(self._btn_style("#27ae60", "#1e8449"))
         self.chk_filter.setEnabled(not self.no_calib_mode)
         self.chk_no_calib.setEnabled(True)
@@ -1189,6 +1254,7 @@ class ControlPage(QWidget):
         self.is_recording = True
         self.frame_count  = 0
         self.btn_record.setText("⏹ Stop Recording")
+        apply_button_role(self.btn_record)
         self.btn_record.setStyleSheet(self._btn_style("#95a5a6", "#7f8c8d", min_width=180))
         self.status_label.setText(f"🔴 Recording: {self.recording_session_dir.name}/{filename}")
         self.status_label.setStyleSheet("""
@@ -1231,6 +1297,7 @@ class ControlPage(QWidget):
         self.recording_started_at = None
         self.recording_started_wall = None
         self.btn_record.setText("🔴 Start Recording")
+        apply_button_role(self.btn_record)
         self.btn_record.setStyleSheet(self._btn_style("#e74c3c", "#c0392b", min_width=180))
         self.status_label.setText("⚫ Not Recording")
         self.status_label.setStyleSheet("""

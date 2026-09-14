@@ -9,7 +9,7 @@ import numpy as np
 import cv2
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
-    QGroupBox, QScrollArea, QMessageBox,
+    QGroupBox, QScrollArea, QMessageBox, QFrame,
     QButtonGroup, QDialog, QFileDialog, QSizePolicy, QStackedWidget
 )
 from PyQt6.QtCore import QTimer, Qt, pyqtSignal, pyqtSlot
@@ -27,6 +27,7 @@ from dinocalib_overlay import (
     draw_full_court as draw_saved_court,
 )
 from utils import pan as calculate_panned_extrinsics
+from ui_theme import apply_button_role
 
 
 class ClickableImageLabel(QLabel):
@@ -40,6 +41,31 @@ class ClickableImageLabel(QLabel):
         super().__init__()
         self.setCursor(Qt.CursorShape.CrossCursor)
         self.setMouseTracking(True)
+        self._letterbox_source = None
+
+    def set_letterboxed_pixmap(self, pixmap):
+        """Display the complete image and leave unused label space black."""
+        self._letterbox_source = pixmap
+        self._refresh_letterboxed_pixmap()
+
+    def _refresh_letterboxed_pixmap(self):
+        if self._letterbox_source is None or self._letterbox_source.isNull():
+            return
+        target = self.contentsRect().size()
+        if target.width() <= 0 or target.height() <= 0:
+            return
+        QLabel.setPixmap(
+            self,
+            self._letterbox_source.scaled(
+                target,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            ),
+        )
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._refresh_letterboxed_pixmap()
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
@@ -455,6 +481,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.points_2d = []
         self.points_3d = []
         self.point_indices = []
+        self.point_sources = []
 
         # ================= STATE =================
         self.current_frame = None   # always the latest live frame
@@ -588,7 +615,11 @@ class ExtrinsicCalibrationPage(QWidget):
         self.video_label.setStyleSheet(
             "background:black; color:white; border: 2px solid #3498db;"
         )
-        self.video_label.setFixedSize(800, 450)
+        self.video_label.setMinimumSize(480, 270)
+        self.video_label.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Expanding,
+        )
         self.video_label.clicked.connect(self.on_image_click)
         self.video_label.pointer_pressed.connect(
             lambda x, y: self._start_point_drag(self.video_label, x, y)
@@ -897,6 +928,10 @@ class ExtrinsicCalibrationPage(QWidget):
         sidebar_layout.addStretch()
 
         wizard_content = QWidget()
+        wizard_content.setObjectName("extrinsicWorkflowContent")
+        wizard_content.setStyleSheet(
+            "QWidget#extrinsicWorkflowContent { background:#f7f8fa; }"
+        )
         content_layout = QVBoxLayout(wizard_content)
         content_layout.setContentsMargins(5, 5, 5, 5)
         content_layout.setSpacing(8)
@@ -908,8 +943,17 @@ class ExtrinsicCalibrationPage(QWidget):
         content_layout.addWidget(self.camera_source_label)
 
         self.guided_stack = QStackedWidget()
+        self.guided_stack.setObjectName("extrinsicGuidedStack")
+        self.guided_stack.setStyleSheet(
+            "QStackedWidget#extrinsicGuidedStack { "
+            "background:#f7f8fa; border:none; }"
+        )
 
         step_one = QWidget()
+        step_one.setObjectName("extrinsicStepOne")
+        step_one.setStyleSheet(
+            "QWidget#extrinsicStepOne { background:#f7f8fa; }"
+        )
         step_one_layout = QVBoxLayout(step_one)
         # Kept only for legacy internal enable/disable calls. Reparent it so
         # Qt does not delete it with the discarded pre-wizard right panel.
@@ -919,6 +963,11 @@ class ExtrinsicCalibrationPage(QWidget):
         self.guided_stack.addWidget(step_one)
 
         step_two_content = QWidget()
+        step_two_content.setObjectName("extrinsicStepTwoContent")
+        step_two_content.setStyleSheet(
+            "QWidget#extrinsicStepTwoContent { background:#f7f8fa; color:#1f2328; }"
+            "QWidget#extrinsicStepTwoContent QLabel { color:#1f2328; }"
+        )
         step_two_layout = QVBoxLayout(step_two_content)
         step_two_layout.addWidget(title)
         step_two_layout.addWidget(self.intrinsic_status_label)
@@ -997,6 +1046,13 @@ class ExtrinsicCalibrationPage(QWidget):
         step_two_layout.addStretch()
 
         step_two_scroll = QScrollArea()
+        step_two_scroll.setObjectName("extrinsicStepScroll")
+        step_two_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        step_two_scroll.setStyleSheet(
+            "QScrollArea#extrinsicStepScroll { background:#f7f8fa; border:none; }"
+            "QScrollArea#extrinsicStepScroll > QWidget > QWidget { "
+            "background:#f7f8fa; }"
+        )
         step_two_scroll.setWidget(step_two_content)
         step_two_scroll.setWidgetResizable(True)
         step_two_scroll.setHorizontalScrollBarPolicy(
@@ -1005,6 +1061,10 @@ class ExtrinsicCalibrationPage(QWidget):
         self.guided_stack.addWidget(step_two_scroll)
 
         step_four = QWidget()
+        step_four.setObjectName("extrinsicStepThree")
+        step_four.setStyleSheet(
+            "QWidget#extrinsicStepThree { background:#f7f8fa; }"
+        )
         step_four_layout = QVBoxLayout(step_four)
         step_four_help = QLabel(
             "Load a saved extrinsic calibration and pan the camera to verify "
@@ -1083,20 +1143,22 @@ class ExtrinsicCalibrationPage(QWidget):
         workflow_layout = QHBoxLayout()
         workflow_layout.setSpacing(12)
         camera_column = QWidget()
+        camera_column.setObjectName("extrinsicCameraColumn")
+        camera_column.setStyleSheet(
+            "QWidget#extrinsicCameraColumn { background:#f7f8fa; }"
+        )
         camera_column_layout = QVBoxLayout(camera_column)
         camera_column_layout.setContentsMargins(0, 0, 0, 0)
         camera_column_layout.setSpacing(8)
-        camera_column_layout.addWidget(
-            self.video_label,
-            0,
-            Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter,
-        )
+        # Let the preview claim all remaining stage space. The label renders
+        # with KeepAspectRatio, so any unused area becomes a black letterbox.
+        camera_column_layout.addWidget(self.video_label, 1)
         camera_column_layout.addWidget(self.ptz_group)
         camera_column_layout.addWidget(self.final_test_controls)
-        camera_column_layout.addStretch()
-        workflow_layout.addWidget(camera_column, 1)
-        self.guided_stack.setMinimumWidth(400)
-        workflow_layout.addWidget(self.guided_stack, 1)
+        workflow_layout.addWidget(camera_column, 3)
+        self.guided_stack.setMinimumWidth(380)
+        self.guided_stack.setMaximumWidth(540)
+        workflow_layout.addWidget(self.guided_stack, 2)
         content_layout.addLayout(workflow_layout, 1)
 
         navigation_layout = QHBoxLayout()
@@ -1153,19 +1215,12 @@ class ExtrinsicCalibrationPage(QWidget):
         for index, button in enumerate(self.guided_step_buttons):
             active = index == step
             button.setChecked(active)
-            button.setStyleSheet(
-                "QPushButton { text-align:left; padding:10px; "
-                + (
-                    "background:#2980b9; color:white; font-weight:bold; }"
-                    if active
-                    else "background:#7f8c8d; color:white; }"
-                )
-            )
 
         last_step = self.guided_stack.count() - 1
         self.btn_previous_step.setVisible(step > 0 and step != last_step)
         self.btn_next_step.setVisible(step < self.guided_stack.count() - 1)
         self.btn_next_step.setText("Test Calibration" if step == 1 else "Next")
+        apply_button_role(self.btn_next_step)
         if step in (0, 2):
             self.setFocus(Qt.FocusReason.OtherFocusReason)
         return True
@@ -1259,6 +1314,13 @@ class ExtrinsicCalibrationPage(QWidget):
         self.points_2d = restored_2d.astype(float).tolist()
         self.points_3d = restored_3d.astype(float).tolist()
         self.point_indices = restored_indices
+        restored_sources = saved.get("point_sources")
+        self.point_sources = (
+            [str(source) for source in restored_sources]
+            if isinstance(restored_sources, list)
+            and len(restored_sources) == len(self.point_indices)
+            else ["saved"] * len(self.point_indices)
+        )
         self.K = np.asarray(saved["K"], dtype=float).reshape(3, 3)
         self.dist = np.asarray(
             saved.get("dist", np.zeros((1, 5))), dtype=float
@@ -1292,10 +1354,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.is_marking_mode = True
         self.calibration_completed = False
         self.btn_lock_position.setText("🔓 Unlock & Re-pan")
-        self.btn_lock_position.setStyleSheet(
-            "QPushButton { background:#8e44ad; color:white; padding:12px; "
-            "font-weight:bold; } QPushButton:hover { background:#71368a; }"
-        )
+        apply_button_role(self.btn_lock_position)
         self.btn_large_view.setEnabled(True)
         self.court_diagram.setEnabled(True)
         self.btn_calibrate.setEnabled(len(self.points_2d) >= 4)
@@ -1596,10 +1655,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.btn_fast_right_view.setEnabled(False)
         self.btn_lock_position.setEnabled(True)
         self.btn_lock_position.setText("🔓 Unlock & Re-pan")
-        self.btn_lock_position.setStyleSheet(
-            "QPushButton { background:#8e44ad; color:white; padding:12px; "
-            "font-weight:bold; } QPushButton:hover { background:#71368a; }"
-        )
+        apply_button_role(self.btn_lock_position)
 
         # Enable point marking and unlock button
         self.court_diagram.setEnabled(True)
@@ -1634,6 +1690,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.points_2d.clear()
         self.points_3d.clear()
         self.point_indices.clear()
+        self.point_sources.clear()
         self.frozen_frame = None
         self.test_image_path = None
         self.auto_detection_overlay = None
@@ -1675,15 +1732,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.btn_fast_right_view.setEnabled(True)
         self.btn_lock_position.setEnabled(True)
         self.btn_lock_position.setText("🔒 Lock Position & Start Calibration")
-        self.btn_lock_position.setStyleSheet("""
-            QPushButton {
-                background-color: #27ae60;
-                color: white;
-                padding: 12px;
-                font-weight: bold;
-            }
-            QPushButton:hover { background-color: #229954; }
-        """)
+        apply_button_role(self.btn_lock_position)
         self.btn_unlock.setEnabled(False)
         self.btn_large_view.setEnabled(False)
         self.btn_auto_detection.setEnabled(False)
@@ -1759,6 +1808,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.points_2d.clear()
         self.points_3d.clear()
         self.point_indices.clear()
+        self.point_sources.clear()
         self.dragged_point_position = None
         self.active_adjustment_position = None
         self.drag_start_point = None
@@ -1793,10 +1843,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.btn_fast_right_view.setEnabled(False)
         self.btn_lock_position.setEnabled(True)
         self.btn_lock_position.setText("🔓 Unlock & Re-pan")
-        self.btn_lock_position.setStyleSheet(
-            "QPushButton { background:#8e44ad; color:white; padding:12px; "
-            "font-weight:bold; } QPushButton:hover { background:#71368a; }"
-        )
+        apply_button_role(self.btn_lock_position)
         self.btn_unlock.setEnabled(True)
         self.btn_large_view.setEnabled(True)
         self.btn_auto_detection.setEnabled(True)
@@ -1876,15 +1923,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.btn_fast_right_view.setEnabled(True)
         self.btn_lock_position.setEnabled(True)
         self.btn_lock_position.setText("🔒 Lock Position & Start Calibration")
-        self.btn_lock_position.setStyleSheet("""
-            QPushButton {
-                background-color: #27ae60;
-                color: white;
-                padding: 12px;
-                font-weight: bold;
-            }
-            QPushButton:hover { background-color: #229954; }
-        """)
+        apply_button_role(self.btn_lock_position)
         self.btn_unlock.setEnabled(False)
         self.btn_large_view.setEnabled(False)
         self.btn_auto_detection.setEnabled(False)
@@ -2140,12 +2179,7 @@ class ExtrinsicCalibrationPage(QWidget):
         h, w, ch = rgb.shape
         qt_image = QImage(rgb.data, w, h, ch * w, QImage.Format.Format_RGB888)
         pixmap = QPixmap.fromImage(qt_image)
-        scaled = pixmap.scaled(
-            self.video_label.size(),
-            Qt.AspectRatioMode.KeepAspectRatio,
-            Qt.TransformationMode.SmoothTransformation
-        )
-        self.video_label.setPixmap(scaled)
+        self.video_label.set_letterboxed_pixmap(pixmap)
 
     def _redraw_frozen_frame(self):
         """
@@ -2280,24 +2314,14 @@ class ExtrinsicCalibrationPage(QWidget):
         if mode == self.detection_mode:
             self._apply_detection_mode_ui()
             return
-        if self.points_2d:
-            answer = QMessageBox.question(
-                self,
-                "Change Detection Mode",
-                "Changing detection mode will clear the currently marked "
-                "landmarks. Continue?",
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                QMessageBox.StandardButton.No,
-            )
-            if answer != QMessageBox.StandardButton.Yes:
-                self.btn_mode_automatic.setChecked(
-                    self.detection_mode == "automatic"
-                )
-                self.btn_mode_manual.setChecked(self.detection_mode == "manual")
-                return
-        self._clear_marked_points()
         self.detection_mode = mode
         self._apply_detection_mode_ui()
+        if mode == "manual" and self.points_2d:
+            missing = 14 - len(set(self.point_indices))
+            self.click_status_label.setText(
+                f"Kept {len(self.points_2d)} detected landmarks. "
+                f"Select and mark the {missing} missing court point(s) manually."
+            )
 
     def _apply_detection_mode_ui(self):
         automatic = self.detection_mode == "automatic"
@@ -2312,20 +2336,15 @@ class ExtrinsicCalibrationPage(QWidget):
         self.btn_auto_detection.setEnabled(
             self.is_marking_mode and automatic
         )
-        self.btn_mode_automatic.setStyleSheet(
-            "background:#2980b9; color:white; font-weight:bold;"
-            if automatic else ""
-        )
-        self.btn_mode_manual.setStyleSheet(
-            "background:#2980b9; color:white; font-weight:bold;"
-            if not automatic else ""
-        )
+        self.btn_mode_automatic.setStyleSheet("")
+        self.btn_mode_manual.setStyleSheet("")
         self.update_marked_points_display()
 
     def _clear_marked_points(self):
         self.points_2d.clear()
         self.points_3d.clear()
         self.point_indices.clear()
+        self.point_sources.clear()
         self.position_undo_stack.clear()
         self.current_point_index = None
         self.active_adjustment_position = None
@@ -2343,11 +2362,13 @@ class ExtrinsicCalibrationPage(QWidget):
             self._redraw_frozen_frame()
 
     def _undo_last_manual_point(self):
-        if self.detection_mode != "manual" or not self.points_2d:
+        if self.detection_mode != "manual" or "manual" not in self.point_sources:
             return
-        point_index = self.point_indices.pop()
-        self.points_2d.pop()
-        self.points_3d.pop()
+        position = len(self.point_sources) - 1 - self.point_sources[::-1].index("manual")
+        point_index = self.point_indices.pop(position)
+        self.points_2d.pop(position)
+        self.points_3d.pop(position)
+        self.point_sources.pop(position)
         self.current_point_index = None
         self.active_adjustment_position = None
         self.court_diagram.restore_point(point_index)
@@ -2359,7 +2380,7 @@ class ExtrinsicCalibrationPage(QWidget):
         )
 
     def _clear_manual_points(self):
-        if self.detection_mode != "manual" or not self.points_2d:
+        if self.detection_mode != "manual" or "manual" not in self.point_sources:
             return
         answer = QMessageBox.question(
             self,
@@ -2369,9 +2390,24 @@ class ExtrinsicCalibrationPage(QWidget):
             QMessageBox.StandardButton.No,
         )
         if answer == QMessageBox.StandardButton.Yes:
-            self._clear_marked_points()
+            manual_positions = [
+                position for position, source in enumerate(self.point_sources)
+                if source == "manual"
+            ]
+            for position in reversed(manual_positions):
+                point_index = self.point_indices.pop(position)
+                self.points_2d.pop(position)
+                self.points_3d.pop(position)
+                self.point_sources.pop(position)
+                self.court_diagram.restore_point(point_index)
+            self.current_point_index = None
+            self.active_adjustment_position = None
+            self.btn_calibrate.setEnabled(len(self.points_2d) >= 4)
+            self.update_marked_points_display()
+            self._refresh_adjusted_court_overlay()
+            self._redraw_frozen_frame()
             self.click_status_label.setText(
-                "Select a court landmark, then click its position in the image."
+                "Manual points cleared. Automatically detected landmarks were kept."
             )
 
     _POINT_DESCRIPTIONS = [
@@ -2608,6 +2644,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.points_2d.clear()
         self.points_3d.clear()
         self.point_indices.clear()
+        self.point_sources.clear()
         self.position_undo_stack.clear()
         self.drag_start_point = None
         self.court_diagram.reset_points()
@@ -2618,6 +2655,7 @@ class ExtrinsicCalibrationPage(QWidget):
             self.points_2d.append([int(round(pixel[0])), int(round(pixel[1]))])
             self.points_3d.append(self.points_3d_all[index].astype(float).tolist())
             self.point_indices.append(index)
+            self.point_sources.append("automatic")
             self.court_diagram.mark_point(index)
 
         self.active_adjustment_position = None
@@ -2634,6 +2672,9 @@ class ExtrinsicCalibrationPage(QWidget):
         self.points_2d.append([frame_x, frame_y])
         self.points_3d.append(self.points_3d_all[self.current_point_index].tolist())
         self.point_indices.append(self.current_point_index)
+        self.point_sources.append(
+            "manual" if self.detection_mode == "manual" else "automatic"
+        )
         self.active_adjustment_position = len(self.points_2d) - 1
 
         self.court_diagram.mark_point(self.current_point_index)
@@ -2746,10 +2787,10 @@ class ExtrinsicCalibrationPage(QWidget):
         has_points = bool(self.points_2d)
         if hasattr(self, "btn_undo_manual_point"):
             self.btn_undo_manual_point.setEnabled(
-                has_points and self.detection_mode == "manual"
+                "manual" in self.point_sources and self.detection_mode == "manual"
             )
             self.btn_clear_manual_points.setEnabled(
-                has_points and self.detection_mode == "manual"
+                "manual" in self.point_sources and self.detection_mode == "manual"
             )
             self.btn_preview_manual_overlay.setEnabled(
                 len(self.points_2d) >= 4
@@ -2759,15 +2800,34 @@ class ExtrinsicCalibrationPage(QWidget):
         if not self.points_2d:
             self.marked_points_display.setText("0 / 14 points marked")
             return
-        lines = [f"{len(self.points_2d)} / 14 points marked", ""]
+        automatic_count = self.point_sources.count("automatic")
+        manual_count = self.point_sources.count("manual")
+        saved_count = self.point_sources.count("saved")
+        source_counts = []
+        if automatic_count:
+            source_counts.append(f"{automatic_count} automatic")
+        if manual_count:
+            source_counts.append(f"{manual_count} manual")
+        if saved_count:
+            source_counts.append(f"{saved_count} saved")
+        count_details = f" ({', '.join(source_counts)})" if source_counts else ""
+        lines = [
+            f"{len(self.points_2d)} / 14 points marked{count_details}", ""
+        ]
         marked_points = sorted(
-            zip(self.point_indices, self.points_2d),
+            zip(self.point_indices, self.points_2d, self.point_sources),
             key=lambda item: item[0],
         )
-        for point_index, pixel in marked_points:
+        for point_index, pixel, source in marked_points:
             name = self._POINT_DISPLAY_NAMES[point_index]
+            source_label = {
+                "automatic": "Auto",
+                "manual": "Manual",
+                "saved": "Saved",
+            }.get(source, source.title())
             lines.append(
-                f"#{point_index} {name} -> ({pixel[0]:.0f}, {pixel[1]:.0f})"
+                f"#{point_index} [{source_label}] {name} -> "
+                f"({pixel[0]:.0f}, {pixel[1]:.0f})"
             )
         self.marked_points_display.setText("\n".join(lines))
 
@@ -2783,6 +2843,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.points_2d.pop(position)
         self.points_3d.pop(position)
         self.point_indices.pop(position)
+        self.point_sources.pop(position)
         self.position_undo_stack = [
             change
             for change in self.position_undo_stack
@@ -3156,11 +3217,12 @@ class ExtrinsicCalibrationPage(QWidget):
         errors = np.linalg.norm(pts2d - projected, axis=1)
 
         correspondences = []
-        for point_index, world_point, clicked_pixel, projected_pixel, error in zip(
-            self.point_indices, pts3d, pts2d, projected, errors
+        for point_index, source, world_point, clicked_pixel, projected_pixel, error in zip(
+            self.point_indices, self.point_sources, pts3d, pts2d, projected, errors
         ):
             correspondences.append({
                 "point_index": int(point_index),
+                "source": str(source),
                 "world_point_3d": [float(value) for value in world_point],
                 "clicked_pixel_2d": [float(value) for value in clicked_pixel],
                 "projected_pixel_2d": [float(value) for value in projected_pixel],
@@ -3176,6 +3238,7 @@ class ExtrinsicCalibrationPage(QWidget):
             "init_angle":    self.camera_angle,
             "num_points":    len(self.points_2d),
             "point_indices": self.point_indices,
+            "point_sources": self.point_sources,
             "points_3d": pts3d.tolist(),
             "points_2d": pts2d.tolist(),
             "projected_points_2d": projected.tolist(),
@@ -3465,6 +3528,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.points_2d.clear()
         self.points_3d.clear()
         self.point_indices.clear()
+        self.point_sources.clear()
         self.auto_detection_overlay = None
         self.auto_detection_result = None
         self.loaded_detection_homography = None
@@ -3481,15 +3545,7 @@ class ExtrinsicCalibrationPage(QWidget):
         self.btn_fast_right_view.setEnabled(True)
         self.btn_lock_position.setEnabled(True)
         self.btn_lock_position.setText("🔒 Lock Position & Start Calibration")
-        self.btn_lock_position.setStyleSheet("""
-            QPushButton {
-                background-color: #27ae60;
-                color: white;
-                padding: 12px;
-                font-weight: bold;
-            }
-            QPushButton:hover { background-color: #229954; }
-        """)
+        apply_button_role(self.btn_lock_position)
         self.btn_unlock.setEnabled(False)
         self.btn_large_view.setEnabled(False)
         self.btn_auto_detection.setEnabled(False)
